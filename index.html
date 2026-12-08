@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Başkan: Süper Lig</title>
 <meta name="claude:search" content="Kulüp başkanı olarak bir Süper Lig takımını yönettiğin, New Star Soccer ve Football Chairman tarzında bir futbol menajerlik oyunu. Gün gün ilerleyen bir takvimde lig, Avrupa ve Türkiye Kupası maçları oynanır; transfer pazarlığı yapar, teknik direktör atar, bilet fiyatı belirler, taraftar ve kongreyi memnun tutar, sezon sonunda seçime girersin. Oyuncular yaşa ve süreye göre gelişir ya da geriler; kadro editörüyle isimler düzenlenebilir. Gece stadyumu havasında, koyu yeşil zeminli, kulüp renkleriyle mobil öncelikli bir arayüz.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07140d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Başkan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: maç gecesi, tribün gürültüsü, ama ekranda net bir başkan masası
@@ -1061,5 +1069,6 @@ render();
 window.__show=showMatch;window.__stmt=statement;window.__B={get S(){return S;},ACT,newGame,stepDay,get Q(){return Q;},clearQ:()=>{Q=[];closeModal();},myStr,table,avgXI,sqValue,nextQ};
 }
 </script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}</script>
 </body>
 </html>
