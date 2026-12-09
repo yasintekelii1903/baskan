@@ -4,15 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Başkan: Süper Lig</title>
-<meta name="claude:search" content="Kulüp başkanı olarak bir Süper Lig takımını yönettiğin, New Star Soccer ve Football Chairman tarzında bir futbol menajerlik oyunu. Gün gün ilerleyen bir takvimde lig, Avrupa ve Türkiye Kupası maçları oynanır; transfer pazarlığı yapar, teknik direktör atar, bilet fiyatı belirler, taraftar ve kongreyi memnun tutar, sezon sonunda seçime girersin. Oyuncular yaşa ve süreye göre gelişir ya da geriler; kadro editörüyle isimler düzenlenebilir. Gece stadyumu havasında, koyu yeşil zeminli, kulüp renkleriyle mobil öncelikli bir arayüz.">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#07140d">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Başkan">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="Kulüp başkanı olarak Süper Lig ya da Avrupa'nın 10 büyük liginden bir takımı yönettiğin, New Star Soccer ve Football Chairman tarzında bir futbol menajerlik oyunu. Gün gün ilerleyen bir takvimde lig, Avrupa ve Türkiye Kupası maçları oynanır; transfer pazarlığı yapar, teknik direktör atar, bilet fiyatı belirler, taraftar ve kongreyi memnun tutar, sezon sonunda seçime girersin. Oyuncular yaşa ve süreye göre gelişir ya da geriler; kadro editörüyle isimler düzenlenebilir. Gece stadyumu havasında, koyu yeşil zeminli, kulüp renkleriyle mobil öncelikli bir arayüz.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07140d"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: maç gecesi, tribün gürültüsü, ama ekranda net bir başkan masası
@@ -106,6 +99,8 @@ tr.top4 td:first-child{box-shadow:inset 3px 0 var(--good)}
 .choices{display:grid;gap:8px}
 .choices .btn{justify-content:flex-start;text-align:left;padding:10px 14px;line-height:1.3}
 .pick{display:grid;gap:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.seg button{flex:1 0 auto;min-width:44px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font-weight:700;font-size:12px}.seg button.on{background:var(--good);color:#04140a;border-color:transparent}
+.kv.mine{background:rgba(255,255,255,.06);border-radius:8px}
 .pick button{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;min-height:64px}
 .pick button .crest{width:42px;height:42px}
 .hero{text-align:center;padding:26px 6px 18px}
@@ -206,7 +201,6 @@ const TEAMS=[
 ["Gençlerbirliği",65,4,20000,10,15,"#d0021b","#111111","GB"],
 ["Çorum FK",65,5,15000,10,15,"#c8102e","#111111","ÇOR"],
 ["Erzurumspor",64,4,21374,10,15,"#1f4e9c","#ffffff","ERZ"]];
-const BIG=[0,1,2,3];
 // benzetme isimli teknik direktörler [isim, güç 1-10]
 const COACH=[["Okan Burak",8],["İsmail Kartel",7],["Vinçenzo İtaliani",7],["Fatih Tekkeci",6],["Nuri Şahinoğlu",6],["Thorsten Fınk",6],["Stanimir Stoyilov",6],["İlhan Palutlu",5],["Joao Pereyra",5],["Mirel Radoy",5],["Emre Belözoğulları",5],["Recep Uçarlı",4],["Selçuk İnanlı",5],["Besnik Hası",5],["Arda Turanlı",4],["Metin Diyadinli",4],["Uğur Uçaroğlu",4],["Serkan Özbaltalı",4]];
 
@@ -233,32 +227,67 @@ const NAMED=[
 [["Ertuğrul Taşkırhan","KL",67,37],["Mujakiç","DF",67,28],["Giorbelidzè","DF",67,30],["Ebosèle","DF",68,24],["Gerxhaliù","DF",66,24],["Owusù","OS",67,29],["Baiyè","OS",67,25],["Fettahoğulları","OS",66,25],["Agyekùm","OS",66,23],["Miguel Kardoso","FV",68,32],["Gyrano Kerkk","FV",68,31],["Tozluoğlu","FV",66,35]]];
 
 
+const LGX=[{"id": "ENG", "n": "Premier League", "c": "İngiltere", "cup": "FA Cup", "fed": "FA", "ref": "hakem kurulu", "rel": 3, "np": "en", "al": [["UCL", "L"], ["UCL", "L"], ["UCL", "L"], ["UCL", "L"], ["UEL", "L"], ["UEL", "L"], ["UECL", "L"]], "big": 6}, {"id": "ESP", "n": "LaLiga", "c": "İspanya", "cup": "Copa del Rey", "fed": "RFEF", "ref": "hakem komitesi", "rel": 3, "np": "es", "al": [["UCL", "L"], ["UCL", "L"], ["UCL", "L"], ["UCL", "L"], ["UEL", "L"], ["UEL", "L"], ["UECL", "L"]], "big": 3}, {"id": "ITA", "n": "Serie A", "c": "İtalya", "cup": "Coppa Italia", "fed": "FIGC", "ref": "hakem birliği", "rel": 3, "np": "it", "al": [["UCL", "L"], ["UCL", "L"], ["UCL", "L"], ["UCL", "L"], ["UEL", "L"], ["UEL", "L"], ["UECL", "L"]], "big": 4}, {"id": "GER", "n": "Bundesliga", "c": "Almanya", "cup": "DFB-Pokal", "fed": "DFB", "ref": "hakem komitesi", "rel": 3, "np": "de", "al": [["UCL", "L"], ["UCL", "L"], ["UCL", "L"], ["UCL", "L"], ["UEL", "L"], ["UEL", "L"], ["UECL", "L"]], "big": 3}, {"id": "FRA", "n": "Ligue 1", "c": "Fransa", "cup": "Coupe de France", "fed": "FFF", "ref": "hakem komitesi", "rel": 3, "np": "fr", "al": [["UCL", "L"], ["UCL", "L"], ["UCL", "L"], ["UCL", "PO"], ["UEL", "L"], ["UECL", "L"]], "big": 3}, {"id": "POR", "n": "Liga Portugal", "c": "Portekiz", "cup": "Taça de Portugal", "fed": "FPF", "ref": "hakem kurulu", "rel": 3, "np": "pt", "al": [["UCL", "L"], ["UCL", "PO"], ["UEL", "L"], ["UEL", "PO"], ["UECL", "PO"]], "big": 3}, {"id": "NED", "n": "Eredivisie", "c": "Hollanda", "cup": "KNVB Beker", "fed": "KNVB", "ref": "hakem komitesi", "rel": 3, "np": "nl", "al": [["UCL", "L"], ["UCL", "PO"], ["UEL", "L"], ["UECL", "PO"], ["UECL", "PO"]], "big": 3}, {"id": "BEL", "n": "Pro League", "c": "Belçika", "cup": "Belçika Kupası", "fed": "KBVB", "ref": "hakem komitesi", "rel": 3, "np": "nl", "al": [["UCL", "L"], ["UCL", "PO"], ["UEL", "PO"], ["UECL", "PO"]], "big": 4}, {"id": "SCO", "n": "Premiership", "c": "İskoçya", "cup": "Scottish Cup", "fed": "SFA", "ref": "hakem komitesi", "rel": 1, "np": "en", "al": [["UCL", "PO"], ["UEL", "PO"], ["UECL", "PO"]], "big": 2}, {"id": "GRE", "n": "Super League", "c": "Yunanistan", "cup": "Yunanistan Kupası", "fed": "EPO", "ref": "hakem komitesi", "rel": 2, "np": "gr", "al": [["UCL", "PO"], ["UEL", "PO"], ["UECL", "PO"], ["UECL", "PO"]], "big": 4}];
+const TEAMSX=[["Arsenal", 87, 200, 60704, 80, 1, "#ef0107", "#ffffff", "ARS", 1], ["Manchester City", 86, 220, 53400, 75, 1, "#6cabdd", "#ffffff", "MCI", 1], ["Liverpool", 86, 210, 61276, 75, 4, "#c8102e", "#ffffff", "LIV", 1], ["Chelsea", 84, 180, 40343, 70, 4, "#034694", "#ffffff", "CHE", 1], ["Newcastle United", 83, 140, 52305, 60, 8, "#241f20", "#ffffff", "NEW", 1], ["Manchester United", 82, 170, 74310, 65, 8, "#da291c", "#fbe122", "MUN", 1], ["Tottenham Hotspur", 83, 130, 62850, 70, 8, "#132257", "#ffffff", "TOT", 1], ["Aston Villa", 82, 110, 42640, 55, 8, "#670e36", "#95bfe5", "AVL", 1], ["Brighton & Hove Albion", 79, 70, 31876, 50, 17, "#0057b8", "#ffffff", "BHA", 1], ["Nottingham Forest", 80, 65, 30404, 45, 17, "#dd0000", "#ffffff", "NFO", 1], ["Crystal Palace", 80, 60, 25486, 45, 17, "#1b458f", "#c4122e", "CRY", 1], ["Bournemouth", 79, 55, 11307, 45, 17, "#da291c", "#000000", "BOU", 1], ["Brentford", 78, 50, 17250, 45, 17, "#e30613", "#ffffff", "BRE", 1], ["Fulham", 78, 50, 29600, 45, 17, "#000000", "#ffffff", "FUL", 1], ["Everton", 78, 55, 52888, 45, 17, "#003399", "#ffffff", "EVE", 1], ["Leeds United", 76, 45, 37645, 45, 17, "#ffffff", "#1d428a", "LEE", 1], ["Sunderland", 76, 45, 49000, 40, 17, "#eb172b", "#ffffff", "SUN", 1], ["Coventry City", 74, 35, 32600, 35, 17, "#59cbe8", "#ffffff", "COV", 1], ["Ipswich Town", 75, 35, 29673, 35, 17, "#0044a9", "#ffffff", "IPS", 1], ["Hull City", 73, 30, 25586, 35, 17, "#f5a12d", "#000000", "HUL", 1], ["Real Madrid", 87, 250, 78297, 80, 1, "#ffffff", "#febe10", "RMA", 2], ["Barcelona", 87, 200, 99354, 70, 1, "#a50044", "#004d98", "BAR", 2], ["Atlético Madrid", 84, 140, 70692, 60, 4, "#cb3524", "#ffffff", "ATM", 2], ["Athletic Club", 80, 70, 53289, 50, 4, "#ee2523", "#ffffff", "ATH", 2], ["Villarreal", 80, 60, 23500, 45, 8, "#fff200", "#005187", "VIL", 2], ["Real Betis", 79, 55, 60721, 45, 8, "#00954c", "#ffffff", "BET", 2], ["Real Sociedad", 79, 55, 39500, 45, 8, "#0067b1", "#ffffff", "RSO", 2], ["Valencia", 77, 45, 49430, 40, 8, "#ffffff", "#ee3524", "VAL", 2], ["Sevilla", 76, 45, 43883, 40, 17, "#ffffff", "#d4001f", "SEV", 2], ["Celta Vigo", 77, 40, 24870, 40, 17, "#8ac3ee", "#ffffff", "CEL", 2], ["Osasuna", 76, 35, 23576, 40, 17, "#d91a21", "#0a346f", "OSA", 2], ["Rayo Vallecano", 75, 30, 14708, 35, 17, "#ffffff", "#e53027", "RAY", 2], ["Getafe", 76, 30, 16500, 35, 17, "#005999", "#ffffff", "GET", 2], ["Espanyol", 75, 30, 40000, 35, 17, "#007fc8", "#ffffff", "ESP", 2], ["Deportivo Alavés", 74, 30, 19840, 35, 17, "#0761af", "#ffffff", "ALA", 2], ["Elche", 72, 25, 31388, 30, 17, "#05642c", "#ffffff", "ELC", 2], ["Levante", 72, 25, 26354, 30, 17, "#003e7e", "#b5121b", "LEV", 2], ["Racing Santander", 71, 20, 22222, 30, 17, "#18834b", "#ffffff", "RAC", 2], ["Deportivo La Coruña", 73, 20, 32490, 30, 17, "#1550a2", "#ffffff", "DEP", 2], ["Málaga", 70, 20, 30044, 30, 17, "#6bb6e3", "#ffffff", "MAL", 2], ["Inter", 85, 150, 75817, 60, 1, "#0068a8", "#000000", "INT", 3], ["Napoli", 84, 130, 54726, 55, 1, "#12a0d7", "#ffffff", "NAP", 3], ["Milan", 83, 130, 75817, 55, 4, "#fb090b", "#000000", "MIL", 3], ["Juventus", 83, 140, 41507, 55, 4, "#000000", "#ffffff", "JUV", 3], ["Atalanta", 81, 90, 15000, 45, 8, "#1e71b8", "#000000", "ATA", 3], ["Roma", 81, 90, 70634, 50, 8, "#8e1f2f", "#f0bc42", "ROM", 3], ["Como", 80, 90, 13602, 45, 8, "#1c4e9c", "#ffffff", "COM", 3], ["Bologna", 79, 60, 36462, 40, 8, "#a21c26", "#1a2f48", "BOL", 3], ["Lazio", 79, 60, 70634, 40, 17, "#87d8f7", "#ffffff", "LAZ", 3], ["Fiorentina", 79, 60, 43147, 40, 17, "#482e92", "#ffffff", "FIO", 3], ["Torino", 76, 40, 28177, 35, 17, "#8a1e03", "#ffffff", "TOR", 3], ["Udinese", 75, 35, 25144, 30, 17, "#000000", "#ffffff", "UDI", 3], ["Genoa", 75, 35, 36599, 30, 17, "#a6192e", "#002b5c", "GEN", 3], ["Cagliari", 74, 30, 16416, 30, 17, "#002350", "#a6192e", "CAG", 3], ["Parma", 74, 30, 22352, 30, 17, "#ffd200", "#0a2d8c", "PAR", 3], ["Lecce", 73, 25, 31533, 25, 17, "#ffd100", "#d0021b", "LEC", 3], ["Sassuolo", 74, 30, 21525, 30, 17, "#00a752", "#000000", "SAS", 3], ["Monza", 72, 25, 18568, 25, 17, "#e30613", "#ffffff", "MON", 3], ["Venezia", 72, 20, 11150, 25, 17, "#f39c12", "#006a4e", "VEN", 3], ["Frosinone", 70, 20, 16227, 25, 17, "#ffd700", "#0033a0", "FRO", 3], ["Bayern München", 87, 220, 75024, 60, 1, "#dc052d", "#ffffff", "BAY", 4], ["Bayer Leverkusen", 81, 110, 30210, 50, 1, "#e32221", "#000000", "B04", 4], ["Borussia Dortmund", 82, 110, 81365, 45, 4, "#fde100", "#000000", "BVB", 4], ["RB Leipzig", 80, 90, 47069, 45, 4, "#dd0741", "#ffffff", "RBL", 4], ["VfB Stuttgart", 79, 70, 60449, 40, 8, "#e32219", "#ffffff", "VFB", 4], ["Eintracht Frankfurt", 79, 70, 58000, 40, 8, "#e1000f", "#000000", "SGE", 4], ["SC Freiburg", 76, 50, 34700, 35, 8, "#000000", "#ffffff", "SCF", 4], ["TSG Hoffenheim", 76, 50, 30150, 35, 8, "#1c63b7", "#ffffff", "TSG", 4], ["Werder Bremen", 75, 40, 42100, 35, 15, "#1d9053", "#ffffff", "SVW", 4], ["1. FSV Mainz 05", 75, 40, 33305, 30, 15, "#c3141e", "#ffffff", "M05", 4], ["Borussia Mönchengladbach", 75, 40, 54042, 30, 15, "#000000", "#ffffff", "BMG", 4], ["FC Augsburg", 74, 35, 30660, 30, 15, "#ba3733", "#ffffff", "FCA", 4], ["Union Berlin", 74, 35, 22012, 30, 15, "#eb1923", "#ffffff", "FCU", 4], ["Hamburger SV", 73, 35, 57000, 30, 15, "#0a3f86", "#ffffff", "HSV", 4], ["1. FC Köln", 73, 35, 50000, 30, 15, "#ed1c24", "#ffffff", "KOE", 4], ["Schalke 04", 71, 35, 62271, 30, 15, "#004d9d", "#ffffff", "S04", 4], ["SV Elversberg", 69, 20, 10000, 25, 15, "#000000", "#ffffff", "SVE", 4], ["SC Paderborn", 69, 20, 15000, 25, 15, "#005ca9", "#000000", "SCP", 4], ["Paris Saint-Germain", 87, 220, 47929, 70, 1, "#004170", "#da291c", "PSG", 5], ["Olympique de Marseille", 80, 80, 67394, 40, 1, "#2faee0", "#ffffff", "OM", 5], ["AS Monaco", 80, 80, 18523, 35, 4, "#e7192f", "#ffffff", "ASM", 5], ["LOSC Lille", 79, 60, 50186, 35, 4, "#e01e13", "#ffffff", "LOS", 5], ["Olympique Lyonnais", 79, 60, 59186, 35, 8, "#0b3d91", "#e30613", "OL", 5], ["RC Lens", 78, 45, 38223, 30, 8, "#fde100", "#e30613", "RCL", 5], ["Stade Rennais", 77, 45, 29778, 30, 8, "#e13327", "#000000", "SRF", 5], ["RC Strasbourg", 76, 45, 26109, 30, 8, "#009fe3", "#ffffff", "RCS", 5], ["OGC Nice", 75, 40, 36178, 30, 15, "#d6001c", "#000000", "OGC", 5], ["Toulouse FC", 74, 30, 33150, 25, 15, "#6a2c91", "#ffffff", "TFC", 5], ["Paris FC", 73, 40, 20000, 30, 15, "#1a2b4c", "#c8102e", "PFC", 5], ["Stade Brestois", 73, 30, 15220, 25, 15, "#e2001a", "#ffffff", "SB29", 5], ["FC Lorient", 71, 25, 18890, 25, 15, "#ff7f00", "#000000", "FCL", 5], ["AJ Auxerre", 71, 25, 18541, 25, 15, "#ffffff", "#004a99", "AJA", 5], ["Angers SCO", 71, 25, 18752, 25, 15, "#000000", "#ffffff", "SCO", 5], ["Le Havre AC", 70, 25, 25178, 25, 15, "#3e8ed0", "#002855", "HAC", 5], ["Troyes", 68, 20, 21684, 20, 15, "#0055a4", "#ffffff", "EST", 5], ["Le Mans FC", 67, 20, 25064, 20, 15, "#c8102e", "#ffcc00", "LMF", 5], ["Sporting CP", 81, 70, 50095, 35, 1, "#008057", "#ffffff", "SCP", 6], ["Benfica", 81, 75, 64642, 35, 1, "#e30613", "#ffffff", "SLB", 6], ["FC Porto", 81, 70, 50033, 35, 4, "#00428c", "#ffffff", "FCP", 6], ["SC Braga", 76, 35, 30286, 25, 4, "#e30613", "#ffffff", "SCB", 6], ["Vitória de Guimarães", 72, 20, 30029, 20, 8, "#ffffff", "#000000", "VSC", 6], ["Famalicão", 70, 15, 5307, 15, 8, "#0057a8", "#ffffff", "FCF", 6], ["Gil Vicente", 70, 12, 5025, 15, 8, "#d71920", "#ffffff", "GVF", 6], ["Santa Clara", 69, 12, 13277, 15, 8, "#d71920", "#ffffff", "CDSC", 6], ["Estoril Praia", 69, 12, 8000, 15, 15, "#ffd700", "#003da5", "EST", 6], ["Moreirense", 68, 10, 6153, 15, 15, "#00a651", "#ffffff", "MFC", 6], ["Rio Ave", 68, 10, 12815, 15, 15, "#00a651", "#ffffff", "RAFC", 6], ["Casa Pia", 67, 10, 5500, 15, 15, "#000000", "#ffffff", "CPAC", 6], ["Arouca", 67, 10, 5600, 15, 15, "#ffd700", "#000000", "FCA", 6], ["Alverca", 66, 8, 7705, 12, 15, "#d71920", "#ffffff", "FCA", 6], ["Estrela da Amadora", 66, 8, 9288, 12, 15, "#c8102e", "#00843d", "CFEA", 6], ["Nacional", 66, 8, 5132, 12, 15, "#000000", "#ffffff", "CDN", 6], ["Marítimo", 65, 8, 10932, 12, 15, "#d71920", "#00843d", "CSM", 6], ["Académico de Viseu", 64, 6, 9264, 10, 15, "#000000", "#ffffff", "ACV", 6], ["PSV Eindhoven", 79, 60, 35000, 35, 1, "#ed1c24", "#ffffff", "PSV", 7], ["Feyenoord", 78, 55, 47500, 35, 1, "#e40520", "#ffffff", "FEY", 7], ["Ajax", 78, 55, 55865, 35, 4, "#d2122e", "#ffffff", "AJA", 7], ["AZ Alkmaar", 76, 40, 19478, 30, 4, "#db0021", "#ffffff", "AZ", 7], ["FC Twente", 74, 35, 30205, 25, 8, "#ed1c24", "#ffffff", "TWE", 7], ["FC Utrecht", 74, 30, 23750, 25, 8, "#d71920", "#ffffff", "UTR", 7], ["NEC Nijmegen", 72, 20, 12500, 20, 8, "#d71920", "#00843d", "NEC", 7], ["Go Ahead Eagles", 71, 15, 10400, 20, 8, "#d71920", "#fdd000", "GAE", 7], ["SC Heerenveen", 70, 15, 27224, 20, 15, "#0057a8", "#ffffff", "HEE", 7], ["Sparta Rotterdam", 69, 12, 11026, 20, 15, "#d71920", "#ffffff", "SPA", 7], ["FC Groningen", 69, 15, 22550, 20, 15, "#00843d", "#ffffff", "GRO", 7], ["PEC Zwolle", 68, 10, 14000, 15, 15, "#0057a8", "#ffffff", "PEC", 7], ["Fortuna Sittard", 68, 10, 12500, 15, 15, "#ffd700", "#00843d", "FOR", 7], ["Excelsior", 67, 8, 4400, 15, 15, "#000000", "#d71920", "EXC", 7], ["Telstar", 66, 6, 5200, 12, 15, "#ffffff", "#0057a8", "TEL", 7], ["ADO Den Haag", 66, 10, 15000, 15, 15, "#00843d", "#ffd700", "ADO", 7], ["SC Cambuur", 65, 8, 10250, 12, 15, "#ffd700", "#0057a8", "CAM", 7], ["Willem II", 65, 8, 14700, 12, 15, "#d71920", "#0057a8", "WIL", 7], ["Club Brugge", 77, 40, 29062, 25, 1, "#0062ad", "#000000", "CLU", 8], ["Union Saint-Gilloise", 75, 30, 9400, 25, 1, "#ffd700", "#003da5", "USG", 8], ["RSC Anderlecht", 74, 35, 21900, 25, 4, "#5b2d8e", "#ffffff", "AND", 8], ["KRC Genk", 74, 30, 24956, 25, 4, "#0057a8", "#ffffff", "GNK", 8], ["KAA Gent", 73, 25, 20000, 20, 8, "#0057a8", "#ffffff", "GNT", 8], ["Royal Antwerp", 73, 25, 16144, 20, 8, "#d71920", "#ffffff", "ANT", 8], ["Standard Liège", 71, 20, 27670, 20, 8, "#d71920", "#ffffff", "STA", 8], ["KV Mechelen", 70, 15, 16700, 20, 8, "#ffd700", "#d71920", "KVM", 8], ["Cercle Brugge", 69, 12, 29062, 15, 15, "#00843d", "#000000", "CER", 8], ["Sint-Truiden", 69, 12, 14600, 15, 15, "#ffd700", "#0057a8", "STV", 8], ["Westerlo", 69, 12, 8035, 15, 15, "#ffd700", "#0057a8", "WES", 8], ["Charleroi", 68, 12, 14000, 15, 15, "#000000", "#ffffff", "CHA", 8], ["OH Leuven", 68, 10, 10020, 15, 15, "#d71920", "#00843d", "OHL", 8], ["Zulte Waregem", 67, 10, 12400, 15, 15, "#d71920", "#ffffff", "ZWA", 8], ["KV Kortrijk", 67, 10, 9399, 15, 15, "#d71920", "#ffffff", "KVK", 8], ["La Louvière", 66, 8, 12000, 12, 15, "#00843d", "#ffffff", "RAL", 8], ["Lommel SK", 65, 8, 8000, 12, 15, "#00843d", "#ffffff", "LOM", 8], ["SK Beveren", 65, 8, 13290, 12, 15, "#ffd700", "#0057a8", "BEV", 8], ["Celtic", 76, 45, 60411, 35, 1, "#018749", "#ffffff", "CEL", 9], ["Rangers", 74, 40, 50817, 35, 1, "#0047ab", "#ffffff", "RAN", 9], ["Heart of Midlothian", 69, 12, 20099, 25, 4, "#8b0000", "#ffffff", "HEA", 9], ["Aberdeen", 68, 12, 20866, 25, 4, "#d71920", "#ffffff", "ABE", 9], ["Hibernian", 68, 12, 20421, 25, 8, "#00843d", "#ffffff", "HIB", 9], ["Motherwell", 66, 8, 13677, 20, 8, "#ffd700", "#8b0000", "MOT", 9], ["Dundee United", 66, 8, 14223, 20, 8, "#f47920", "#000000", "DUN", 9], ["Falkirk", 65, 6, 7937, 20, 8, "#0047ab", "#ffffff", "FAL", 9], ["Kilmarnock", 65, 6, 17889, 20, 11, "#0047ab", "#ffffff", "KIL", 9], ["St Mirren", 65, 6, 7937, 20, 11, "#000000", "#ffffff", "SMI", 9], ["Dundee", 64, 6, 11506, 20, 11, "#00205b", "#ffffff", "DND", 9], ["St Johnstone", 64, 5, 10696, 20, 11, "#0057a8", "#ffffff", "STJ", 9], ["Olympiacos", 76, 45, 32115, 30, 1, "#d71920", "#ffffff", "OLY", 10], ["PAOK", 75, 35, 28703, 25, 1, "#000000", "#ffffff", "PAO", 10], ["AEK Athens", 75, 35, 32500, 25, 4, "#ffd700", "#000000", "AEK", 10], ["Panathinaikos", 74, 35, 16003, 25, 4, "#00843d", "#ffffff", "PAN", 10], ["Aris", 70, 15, 22800, 20, 8, "#ffd700", "#000000", "ARI", 10], ["Asteras Tripolis", 67, 8, 7423, 15, 8, "#ffd700", "#000000", "AST", 10], ["Atromitos", 67, 8, 9000, 15, 8, "#0057a8", "#ffffff", "ATR", 10], ["OFI Crete", 67, 8, 9088, 15, 8, "#000000", "#ffffff", "OFI", 10], ["Volos", 66, 6, 9000, 15, 12, "#0057a8", "#ffffff", "VOL", 10], ["Panetolikos", 66, 6, 7321, 15, 12, "#ffd700", "#0057a8", "PNT", 10], ["Levadiakos", 66, 6, 5915, 15, 12, "#00843d", "#ffffff", "LEV", 10], ["A.E. Kifisia", 65, 6, 4500, 12, 12, "#d71920", "#ffffff", "KIF", 10], ["Iraklis", 65, 6, 12000, 12, 12, "#0057a8", "#ffffff", "IRA", 10], ["Kalamata", 64, 5, 5600, 12, 12, "#000000", "#ffffff", "KAL", 10]];
+const NAMEDX=[[["David Raia","KL",87,31],["William Salibà","DF",88,25],["Gabriel Magalhãas","DF",87,28],["Jurriën Timbar","DF",85,25],["Riccardo Calafyori","DF",83,24],["Ben Whitè","DF",82,28],["Piero Hincapiée","DF",83,24],["Myles Lewis-Skely","DF",80,19],["Declan Ricè","OS",88,27],["Martin Ødegaart","OS",87,27],["Martín Zubimendì","OS",86,27],["Mikel Merinò","OS",83,30],["Bukayo Sakà","OS",88,24],["Gabriel Martineli","OS",84,25],["Eberechi Ezè","OS",85,28],["Noni Maduekè","OS",82,24],["Viktor Giökeres","FV",86,28],["Kai Havertze","FV",83,27],["Christos Tzolise","OS",79,24],["Illan Meslyer","KL",84,26],["Bruno Guimarãas","OS",86,28],["Ezri Konsà","DF",82,28]],[["Gianluigi Donarumma","KL",88,27],["Rúben Dyas","DF",86,29],["Joško Gvardyol","DF",85,24],["Abdukodir Khusanuv","DF",81,22],["Rayan Aït-Nourì","DF",82,25],["Matheus Nunas","DF",81,28],["Phil Fodan","OS",85,26],["Rayan Cherkì","OS",84,23],["Jérémy Dokù","OS",83,24],["Savinhò","OS",81,22],["Erling Haalant","FV",91,26],["Jeremy Mongà","FV",79,17],["Elliot Andersun","OS",83,23],["Gerónimo Ruli","KL",82,34],["Ayyoub Bouaddì","OS",77,19],["Alan","OS",81,22],["Enzo Fernándaz","OS",85,25],["Iliman Ndyaye","OS",80,26]],[["Alisson Beker","KL",86,34],["Giorgi Mamardashvilì","KL",80,26],["Virgil van Dijke","DF",86,35],["Jeremie Frimponge","DF",83,25],["Milos Kerkaz","DF",82,23],["Joe Gomaz","DF",79,29],["Giovanni Leonì","DF",79,19],["Alexis Mac Alister","OS",86,27],["Dominik Szoboszlaì","OS",86,25],["Ryan Gravenberche","OS",86,24],["Florian Wirtze","OS",88,23],["Cody Gakpò","OS",84,27],["Federico Chyesa","OS",79,28],["Hugo Ekitikée","FV",85,24],["Alexander Isok","FV",87,27],["Víctor Muñuz","OS",75,23],["Jérémy Jacquett","DF",83,21],["Bradley Barcolà","OS",84,24],["Ronald Araújò","DF",82,27]],[["Levi Colwil","DF",83,23],["Wesley Fofanà","DF",81,25],["Reece Jamas","DF",83,26],["Malo Gustò","DF",81,23],["Moisés Caicedò","OS",87,24],["Cole Palmar","OS",87,24],["Roméo Lavya","OS",81,22],["Pedro Netò","OS",83,26],["Estêvão Willyan","OS",83,19],["João Pedrò","FV",83,24],["Emanuel Emeghà","FV",77,23],["Marco Palestrà","DF",82,21],["Geovany Quendà","OS",80,19],["Morgan Rogerse","OS",84,24],["Maxence Lacroixe","DF",81,26],["Danny Welbek","FV",77,35],["Valentín Barcò","OS",77,22],["Jordan Hendersun","OS",82,36],["Pep Chavaría","DF",74,28],["Emiliano Martínaz","KL",85,34]],[["Nick Popè","KL",82,34],["Sven Botmon","DF",82,26],["Fabian Schäre","DF",80,34],["Malick Thyaw","DF",81,25],["Tino Livramentò","DF",81,23],["Lewis Hal","DF",81,22],["Dan Burne","DF",79,34],["Joelintun","OS",82,30],["Anthony Elangà","OS",81,24],["Harvey Barnas","OS",79,28],["Yoane Wisa","FV",81,29],["Ewen Jaouan","DF",78,22],["Bazoumana Tourée","OS",76,20],["Sean Steor","OS",79,18],["Aladji Bambà","OS",81,20],["Lukáš Horníčak","KL",75,24],["Amar Dediç","DF",78,23],["Nico Gonzálaz","OS",82,24],["Matías Fernández-Pardò","OS",77,21]],[["Senne Lammense","KL",80,24],["Leny Yorò","DF",81,20],["Matthijs de Ligtt","DF",82,27],["Lisandro Martínaz","DF",82,28],["Harry Maguirè","DF",78,33],["Luke Shav","DF",79,31],["Diogo Dalott","DF",79,27],["Noussair Mazraouì","DF",79,28],["Bruno Fernandas","OS",86,32],["Kobbie Mainoò","OS",80,21],["Manuel Ugartè","OS",78,25],["Bryan Mbeumò","OS",84,27],["Matheus Cunhà","OS",84,27],["Amad Dyallo","OS",82,24],["Benjamin Šeşko","FV",82,23],["Joshua Zirkzeè","FV",77,25],["Karl Darlov","KL",80,35],["Youri Tyelemans","OS",82,29],["Carlos Balebà","OS",82,22]],[["Micky van de Vene","DF",85,25],["Pedro Poro","DF",82,27],["Destiny Udogye","DF",81,24],["Rodrigo Bentancor","OS",80,29],["Mohammed Kudos","OS",83,26],["Xavi Simonse","OS",83,23],["Dejan Kulusevskì","OS",82,26],["Dominic Solankè","FV",81,29],["Richarlisun","FV",78,29],["Jan Paul van Heke","DF",80,26],["Martin Dúbravkà","KL",80,37],["Andy Robertsun","DF",80,32],["Marcos Senesì","DF",79,29],["Martim Fernandas","DF",77,20],["Sandro Tonalì","OS",85,26],["Sávyo","FV",84,22],["Tosin Adarabyoyo","DF",76,28],["Omar Marmoushe","FV",84,27],["Mykhailo Mudrik","FV",80,25]],[["Pau Tores","DF",82,29],["Matty Cashe","DF",79,29],["Tyrone Mingse","DF",78,33],["Boubacar Kamarà","OS",82,26],["John McGin","OS",81,31],["Jadon Sanchò","OS",78,26],["Leon Bailei","OS",78,29],["Modou Kéba Cisé","DF",75,23],["Johan Manzambì","OS",77,20],["João Gomas","OS",81,25],["Matteo Ruggerì","DF",79,24],["Zion Suzukì","KL",77,24],["Leon Goretzkà","OS",80,31],["Nicolas Jakson","FV",80,25],["Taylor Harwood-Belis","DF",80,24],["Ibrahim Mbaie","FV",82,18],["Alejandro Garnachò","OS",81,22],["Aaron Wan-Bisaka","DF",80,28]],[["Bart Verbruggan","KL",80,24],["Lewis Dunke","DF",78,34],["Olivier Boscaglì","DF",77,28],["Maxim De Cuiper","DF",77,25],["Jack Hinshelvood","OS",78,21],["Yasin Aiari","OS",78,22],["Kaoru Mitomà","OS",81,29],["Yankuba Mintah","OS",80,22],["Georginio Ruter","OS",79,24],["Stefanos Tzimos","FV",76,20],["Costinhà","DF",74,26],["Zadok Yohana","FV",79,20],["Pascal Struijke","DF",76,27],["Michael Svobodà","DF",71,27],["Luka Vuškoviç","DF",76,19],["Jaouen Hadjom","DF",77,23],["Chema Andrése","OS",77,21]],[["Matz Selse","KL",80,34],["Murilo","DF",82,24],["Nikola Milenkoviç","DF",81,28],["Ola Ainà","DF",78,30],["Neco Willyams","DF",77,25],["Ibrahim Sangarée","OS",79,28],["Morgan Gibbs-Whitè","OS",82,26],["Callum Hudson-Odoì","OS",79,25],["Dan Ndoie","OS",80,26],["Chris Woot","FV",80,34],["Igor Jesos","FV",78,25],["Xaver Schlagar","OS",80,28],["Ousmane Dyomande","DF",82,22],["Liam Delop","FV",80,23],["Daniel Muñuz","DF",81,30],["Gustavo Sáe","OS",73,22]],[["Dean Hendersun","KL",81,29],["Marc Guéhì","DF",83,26],["Chris Richardse","DF",77,26],["Tyrick Mitchel","DF",77,27],["Adam Whartun","OS",82,22],["Daichi Kamadà","OS",78,30],["Ismaïla Sar","OS",81,28],["Yéremy Pinò","OS",79,23],["Jean-Philippe Matetà","FV",81,29],["Eddie Nketyah","FV",76,27],["Anan Khalailì","OS",79,22],["Óscar Minguezà","DF",77,27],["Dwight McNeile","OS",76,26],["Ben Chilwel","DF",77,29],["Quinten Timbar","OS",80,25],["Evann Guesand","FV",78,25],["Axel Disasì","DF",77,28],["Honest Ahanur","DF",77,18],["Darío Osoryo","FV",77,22],["Takehiro Tomiiasu","DF",77,27]],[["Đorđe Petroviç","KL",79,26],["Bafodé Dyakité","DF",77,25],["Adrien Trufert","DF",77,25],["Alex Scot","OS",79,22],["Tyler Adamse","OS",77,27],["Marcus Tavernyer","OS",79,27],["Justin Kluivertt","OS",79,27],["Antoine Semenio","OS",82,26],["David Brookse","OS",76,29],["Evanilsun","FV",78,27],["Eli Junior Kroupì","FV",76,20],["Álvaro Rodríguaz","FV",80,22],["Michele Di Gregoryo","KL",82,29],["Juanlu Sánchaz","DF",76,23],["Álex Jiménaz","DF",75,21],["António Silvà","DF",81,22]],[["Caoimhín Keleher","KL",80,27],["Nathan Colins","DF",77,25],["Sepp van den Berge","DF",77,24],["Kristoffer Ajar","DF",76,28],["Michael Kaiode","DF",76,22],["Rico Henri","DF",75,29],["Vitaly Janeltt","OS",77,28],["Mathias Jensan","OS",77,30],["Mikkel Damsgaart","OS",78,26],["Keane Lewis-Poter","OS",76,25],["Kevin Schadè","OS",78,24],["Igor Thyago","FV",79,25],["Dango Ouatara","FV",77,24],["Jannik Schustar","DF",77,20],["Jaidon Antony","OS",78,26],["Callum Wilsun","FV",75,34],["Mamadou Sangarée","OS",76,24],["El Hadji Malick Dyouf","DF",81,21]],[["Bernd Lenò","KL",80,34],["Joachim Andersan","DF",78,30],["Calvin Basey","DF",76,26],["Antonee Robinsun","DF",78,29],["Kenny Tetè","DF",76,30],["Sander Bergè","OS",78,28],["Alex Ivobi","OS",78,30],["Emile Smith Rove","OS",78,26],["Samuel Chukvueze","OS",77,27],["Rodrigo Munize","FV",76,25],["Jonah Kusi-Asarè","FV",75,19],["Gonzalo Garcíà","FV",77,22],["Shea Charlas","OS",80,22],["Hugo Larson","OS",80,22],["David Afengruber","DF",74,25]],[["Jordan Pikford","KL",82,32],["James Tarkovski","DF",78,33],["Jarrad Brantwaite","DF",80,24],["Jake O'Bryen","DF",77,25],["Vitaliy Mikolenko","DF",77,27],["James Garnar","OS",77,25],["Kiernan Dewsbury-Hal","OS",78,27],["Jack Grealishe","OS",80,30],["Thierno Bary","FV",76,23],["Hayden Hakney","OS",78,24],["Tyrique Georgè","FV",78,20],["Merlin Röhle","OS",78,24],["Christian Nørgaart","OS",75,32],["Brennan Johnsun","OS",81,25],["Ainsley Maitland-Nilas","DF",75,29]],[["Joe Rodun","DF",77,28],["Jaka Bijul","DF",77,27],["Jayden Boglè","DF",74,26],["Ethan Ampadù","OS",77,26],["Anton Stache","OS",77,27],["Ao Tanakà","OS",76,27],["Brenden Aaronsun","OS",76,25],["Dominic Calvert-Levin","FV",76,29],["Lukas Nmechà","FV",76,27],["Harry Wilsun","OS",79,29],["Tarik Muharemoviç","DF",75,23],["James Traford","KL",79,23],["Nico Elvedì","DF",75,30],["Michael Zeterer","KL",76,31],["Jean-Mattéo Bahoia","FV",73,21],["Melvin Bart","DF",75,26]],[["Robin Roefse","KL",76,23],["Omar Alderetè","DF",76,29],["Dan Balard","DF",75,26],["Reinildò","DF",75,32],["Granit Xhakà","OS",81,34],["Noah Sadikì","OS",76,22],["Enzo Le Féè","OS",77,26],["Chemsdine Talbì","OS",77,21],["Wilson Isidur","FV",77,25],["Jules Ahokà","DF",75,20],["Thomas Meunyer","DF",75,35],["Malick Fofanà","OS",80,21],["Juan Riquelme Angulò","FV",73,22],["Kevin Dansò","DF",79,28]],[["Oliver Dovine","KL",72,24],["Bobby Thomos","DF",73,25],["Liam Kitchinge","DF",72,27],["Jay Dasilvà","DF",72,28],["Milan van Evijk","DF",73,26],["Victor Torpe","OS",73,27],["Jack Rudonì","OS",74,25],["Ephron Mason-Clarke","OS",73,27],["Tatsuhiro Sakamotò","OS",72,29],["Ellis Simmse","FV",74,25],["Haji Wrightt","FV",75,28],["Frank Onieka","OS",71,28],["Loum Tchaounà","FV",71,22],["Aurèle Amendà","DF",75,22],["Carl Rushwort","KL",77,25],["Caleb Yirenkii","OS",77,20],["Gustavo Hamar","OS",71,29],["Taiwo Avoniyi","FV",76,28],["Sidiki Chérife","FV",72,20],["Ethan Pinnok","DF",74,33],["Yann Gbohò","OS",74,25]],[["Christian Waltun","KL",72,30],["Leif Davise","DF",76,26],["Dara O'Sheà","DF",74,27],["Jacob Greavas","DF",73,26],["Darnell Furlonge","DF",72,30],["Kalvin Philips","OS",74,30],["Jaden Philogenè","OS",75,24],["Sammie Szmodicse","OS",73,31],["George Hirstt","FV",74,27],["Ivan Azóne","FV",73,23],["Kjell Scherpan","KL",74,26],["Chuba Akpum","FV",75,30],["Cédric Kiprée","DF",71,29],["Emerson","FV",71,20],["Abdul Fatavu","FV",77,22],["Issa Dyop","DF",71,29],["Daizen Maedà","OS",79,29],["Florentino Luíse","OS",71,27],["Saša Lukiç","OS",77,30],["Julio Encisò","FV",71,22],["Abdoul Ouatara","FV",71,20],["Exequiel Palacyos","OS",81,28],["Zian Flemminge","FV",77,27]],[["Charlie Hughas","DF",71,22],["John Egon","DF",71,33],["Lewie Coile","DF",70,30],["Regan Slatar","OS",72,26],["Mohamed Beloumi","OS",73,24],["Matt Crookse","OS",72,32],["Oli McBurnye","FV",72,30],["Joe Gelhardtt","FV",72,24],["Jack Butlant","KL",76,33],["Óscar Zambranò","OS",70,22],["Matt Target","DF",70,30],["Hidemasa Morità","OS",79,31],["Konstantinos Tzolakise","KL",76,24],["Nobel Mendi","DF",70,21],["Lucas Gourna-Douat","OS",70,22],["Mohamed-Ali Chò","FV",70,22],["Ilyas Ansoh","FV",74,21],["Tim Iroegbunom","OS",76,22],["Christos Mouzakitise","OS",76,19],["Brooke Norton-Cufy","DF",76,22],["Sorba Thomos","OS",70,27],["Robinio Vaze","FV",70,19]],[["Thibaut Courtoise","KL",88,34],["Éder Militãò","DF",84,28],["Dean Huijsan","DF",84,21],["Antonio Rüdigar","DF",83,33],["Trent Alexander-Arnolt","DF",85,27],["Álvaro Careras","DF",83,23],["Ferland Mendi","DF",79,31],["Aurélien Tchouaménì","OS",85,26],["Federico Valverdè","OS",87,28],["Jude Belingham","OS",88,23],["Arda Gülar","OS",85,21],["Eduardo Camavingà","OS",82,23],["Vinícius Júnyor","OS",89,26],["Rodrigo","OS",84,25],["Kylian Mbappée","FV",91,27],["Marc Cucurela","DF",83,28],["Ibrahima Konatée","DF",85,27],["Bernardo Silvà","OS",85,31],["Carlos Espíe","FV",80,25],["Yan Dyomande","OS",78,19],["Denzel Dumfryes","DF",83,30]],[["Joan Garcíà","KL",85,25],["Jules Koundée","DF",85,27],["Pau Cubarsíe","DF",85,19],["Alejandro Baldè","DF",82,22],["Eric Garcíà","DF",81,25],["Andreas Christensan","DF",79,30],["Pedrì","OS",89,23],["Frenkie de Jonge","OS",86,29],["Gavì","OS",83,22],["Fermín Lópaz","OS",82,23],["Dani Olmò","OS",84,28],["Lamine Yamol","OS",90,19],["Rafinha","OS",88,29],["Marcus Rashfort","OS",82,28],["Jesse Bisivu","FV",80,19],["Rodrì","OS",88,30],["Gabriel Jesos","FV",80,29],["Anthony Gordun","OS",84,25],["Karim Adeiemi","OS",80,24],["Dominik Livakoviç","KL",80,25],["João Cancelò","DF",85,25],["Mirza Čatoviç","OS",85,19]],[["Jan Oblok","KL",86,33],["Robin Le Normant","DF",82,30],["Dávid Hanko","DF",82,28],["Marcos Llorentè","DF",82,31],["Kokè","OS",80,34],["Pablo Barryos","OS",83,23],["Conor Galagher","OS",80,26],["Álex Baenà","OS",84,25],["Giuliano Simeonè","OS",81,23],["Nicolás Gonzálaz","OS",80,28],["Julián Álvaraz","FV",87,26],["Alexander Sørlot","FV",81,30],["Cristian Romerò","DF",84,28],["Kang-in Leè","OS",82,25],["Alejandro Grimaldò","DF",83,31],["Morten Hjulmant","OS",83,27],["Jonathan Davit","FV",83,26],["Thiago Helguerà","OS",82,20]],[["Unai Simóne","KL",83,29],["Dani Vivyan","DF",80,27],["Aymeric Laportè","DF",81,32],["Yeray Álvaraz","DF",77,31],["Óscar de Marcus","DF",76,37],["Yuri Berchichè","DF",76,36],["Mikel Jauregizor","OS",79,23],["Oihan Sancett","OS",81,26],["Nico Willyams","OS",85,24],["Álex Berenguar","OS",78,31],["Iñaki Willyams","FV",80,32],["Gorka Guruzetà","FV",78,29]],[["Luiz Júnyor","KL",78,25],["Juan Foyt","DF",79,28],["Renato Veigà","DF",79,23],["Santiago Mouriñò","DF",77,24],["Sergi Cardonà","DF",77,27],["Dani Parejò","OS",78,37],["Santi Comesañà","OS",79,25],["Pape Gueie","OS",79,27],["Alberto Moleirò","OS",80,23],["Nicolas Pépée","OS",80,31],["Tajon Buchanon","OS",77,27],["Georges Mikautadzè","FV",80,26],["Gerard Morenò","FV",79,34],["Ayoze Péraz","FV",79,33],["Nathan Salibà","OS",78,22],["Péter Gulácsì","KL",78,36]],[["Pau Lópaz","KL",78,31],["Naton","DF",78,25],["Diego Llorentè","DF",77,33],["Marc Bartrà","DF",75,35],["Héctor Belerín","DF",76,31],["Ricardo Rodríguaz","DF",76,34],["Pablo Fornalse","OS",80,30],["Iscò","OS",82,34],["Giovani Lo Celsò","OS",80,30],["Antoni","OS",81,26],["Abde Ezzalzoulì","OS",80,24],["Cucho Hernándaz","FV",79,27],["Cédric Bakambù","FV",76,35],["Troy Parrot","FV",78,24],["Facundo Bernol","OS",76,25],["Fran Garcíà","DF",73,25],["Dani Cebalos","OS",77,25],["Diego Condè","KL",77,25]],[["Álex Remirò","KL",81,31],["Igor Zubeldya","DF",79,29],["Jon Aramburù","DF",76,24],["Aihen Muñuz","DF",76,28],["Beñat Turryentes","OS",77,24],["Luka Sučiç","OS",78,23],["Takefusa Kubò","OS",82,25],["Ander Barenetxea","OS",80,24],["Mikel Oiarzabal","FV",82,29],["Orri Óskarson","FV",76,22],["Mamadou Sar","DF",74,20],["Héctor Fortt","DF",75,25]],[["Stole Dimitryevski","KL",77,32],["César Tárega","DF",77,24],["José Copetè","DF",75,26],["José Gaià","DF",77,31],["Pepelù","OS",77,28],["Javi Guera","OS",79,23],["André Almeidà","OS",76,26],["Diego Lópaz","OS",78,24],["Luis Ryoja","OS",76,32],["Arnaut Danjumà","FV",77,29],["Hugo Durò","FV",77,26],["Harvey Ellyott","OS",74,23],["Arnau Martínaz","DF",74,25],["Pablo Mafeo","DF",74,25],["Justin de Haos","DF",70,26]],[["Kike Salos","DF",75,24],["Gabriel Suazò","DF",74,29],["Lucien Agoumée","OS",77,24],["Rubén Vargos","OS",78,28],["Chidera Ejukè","OS",77,28],["Isaac Romerò","FV",76,26],["Jon Guridì","OS",75,31],["Juan Iglesyas","DF",74,28],["Giorgi Kochorashvilì","OS",73,25],["Youssouf Fofanà","OS",80,27],["Lucas Stasin","FV",74,25],["Arouna Sangantè","DF",74,25],["Félix Correya","FV",74,25]],[["Vicente Guaità","KL",75,39],["Ionuț Radù","KL",76,29],["Carl Starfeltt","DF",76,31],["Marcos Alonsò","DF",75,35],["Javi Rodríguaz","DF",75,23],["Fran Beltráne","OS",78,27],["Ilaix Moribà","OS",77,23],["Williot Svedberg","OS",76,22],["Hugo Álvaraz","OS",76,22],["Iago Aspos","FV",77,39],["Borja Iglesyas","FV",78,33],["Ferran Jutglàe","FV",76,27],["Stefan Bajcetice","OS",74,21],["Couhaib Dryouech","FV",75,25],["Sebastián Cáceras","DF",73,25],["Javi Galáne","DF",74,25],["Aleix Febos","OS",74,30],["Abdoulaye Faie","DF",74,25],["Altay Baiındır","KL",74,25],["Carles Péraz","FV",74,28]],[["Sergio Herera","KL",77,33],["Alejandro Catenà","DF",77,31],["Flavien Boiomo","DF",76,24],["Juan Croz","DF",74,34],["Valentin Rosyer","DF",74,29],["Lucas Toró","OS",77,31],["Jon Moncaiola","OS",77,28],["Aimar Oruz","OS",77,24],["Rubén Garcíà","OS",75,33],["Ante Budimire","FV",79,35],["Raúl Garcíà","FV",75,25],["Diego Ricò","DF",74,33],["Jonathan Dubasine","FV",73,25],["Romain Del Castilo","OS",75,30]],[["Augusto Batala","KL",76,30],["Florian Lejeunè","DF",75,35],["Pathé Cis","DF",75,32],["Andrei Rațiù","DF",76,28],["Unai Lópaz","OS",76,30],["Óscar Valentíne","OS",75,32],["Isi Palazóne","OS",78,31],["Jorge de Frutus","OS",77,29],["Alemãò","FV",75,27],["Sergio Camelo","FV",75,25],["Mujaid Sadik","DF",73,26],["Marash Kumbula","DF",72,25],["Emil Auderò","KL",72,25],["Adrià Pedrosà","DF",72,25],["Giorgi Tsitaishvilì","FV",72,25]],[["David Sorya","KL",77,33],["Djené Dakonom","DF",77,34],["Domingos Duartè","DF",75,31],["Christantus Uchè","OS",75,23],["Adrián Lisò","OS",75,21],["Borja Maioral","FV",76,29],["Juanmì","FV",74,33],["Zaid Romerò","DF",75,26],["Enes Ünol","FV",72,29],["Martin Satryano","FV",76,25],["Mario Martíne","OS",72,25],["Ramón Terats","OS",71,25],["Sebastián Boseli","DF",70,25],["Johan Mojicà","DF",68,25],["Nemanja Gudelje","OS",74,34],["Álvaro Garcíà","OS",76,33],["Orel Mangalà","OS",76,28],["Dani Carvajol","DF",81,34]],[["Marko Dmitroviç","KL",76,34],["Leandro Cabrerà","DF",75,35],["Carlos Romerò","DF",74,24],["Omar El Hilalì","DF",74,23],["Edu Expósitò","OS",77,30],["Pol Lozanò","OS",75,27],["Urko Gonzálaz","OS",74,25],["Tyrhys Dolon","OS",75,24],["Roberto Fernándaz","FV",75,24],["Javi Puadò","FV",76,28],["Andoni Gorosabal","DF",72,25],["Unai Núñaz","DF",72,25],["Álex Calatravà","OS",74,25],["Vanja Drkušiç","DF",72,25],["Gabriel Moscardò","OS",72,25],["Quilindschy Hartmon","DF",72,25],["Bryan Zaragozà","FV",72,25]],[["Antonio Siverà","KL",76,29],["Nahuel Tenaglya","DF",74,30],["Jon Pachecò","DF",74,25],["Antonio Blancò","OS",75,25],["Carlos Vicentè","OS",74,27],["Pablo Ibáñaz","OS",74,28],["Toni Martínaz","FV",75,29],["Lucas Boié","FV",75,30],["Miguel Rodríguaz","OS",74,23],["Ville Koskì","DF",72,25],["Nicolás Valentinì","DF",72,25]],[["Pedro Bigos","DF",72,36],["Álvaro Núñaz","DF",72,26],["Marc Aguadò","OS",73,26],["Germán Valerà","OS",73,24],["Thomas Lemor","OS",70,25],["Buba Sangarée","DF",73,25],["Fer Niñò","FV",73,25],["Roy Revivò","DF",71,25],["Gonzalo Vilar","OS",69,25],["Ezequiel Poncè","FV",70,25],["Facundo Buonanote","OS",70,25]],[["Mathew Rian","KL",73,34],["Unai Elgezabol","DF",72,33],["Manu Sánchaz","DF",72,26],["Jeremy Toljon","DF",72,32],["Oriol Rei","OS",72,28],["Carlos Álvaraz","OS",74,23],["Iván Romerò","FV",73,25],["Karl Etta Eiong","FV",74,23],["Hugo Sotelò","OS",69,25],["Yanis Musaii","FV",72,25],["Petar Ratkuv","FV",69,25]],[["Jokin Ezkyeta","KL",70,30],["Andrés Martíne","OS",74,27],["Íñigo Vicentè","OS",73,29],["Peque Fernándaz","OS",72,24],["Asier Vilalibre","FV",71,29],["Pablo Ramóne","DF",70,25],["Julen Agirezabala","KL",68,25],["Pablo Garcíà","FV",74,25],["Iván Martíne","OS",72,25],["Aarón Martíne","DF",75,29],["Sergio Canalas","OS",68,25],["Matteo Pratì","OS",74,23],["Jeanuël Belocyan","DF",68,21]],[["Germán Pareño","KL",71,33],["David Mela","OS",75,20],["Yeremay Hernándaz","OS",76,24],["Zakaria Eddahchourì","FV",72,26],["Ximo Navaro","DF",70,36],["José María Giménaz","DF",81,31],["Marc Casadóe","OS",68,25],["Leo Románe","KL",74,25],["Bright Edè","DF",74,25],["Jonathan Asp Jensan","OS",74,25],["Lorenzo Amatuccì","OS",71,25],["Pierre-Emerick Aubameiang","FV",79,37],["Adama Traorée","FV",68,25],["Angeliñò","DF",78,29]],[["Alfonso Herero","KL",70,31],["Antoñito Corderò","OS",73,20],["Dani Lorenzò","OS",72,23],["Joaquín Muñuz","OS",71,26],["Chupetè","FV",70,21],["Carlos Dotur","OS",67,25],["Fernando Calerò","DF",75,31],["Juan Berocal","DF",67,25],["Pablo Martínaz","OS",72,28],["Jens Cajustè","OS",74,27]],[["Josep Martínaz","KL",79,28],["Alessandro Bastonì","DF",86,27],["Yann Bissek","DF",81,25],["Manuel Akanjì","DF",83,31],["Federico Dimarcò","DF",84,28],["Nicolò Barela","OS",86,29],["Hakan Çalhanoğlù","OS",84,32],["Henrikh Mkhitarian","OS",79,37],["Davide Fratesi","OS",80,26],["Petar Sučiç","OS",79,22],["Lautaro Martínaz","FV",87,29],["Marcus Thurom","FV",84,29],["Ange-Yoan Bony","FV",79,22],["Pio Espositò","FV",78,21],["Aleksandar Stankoviç","OS",76,20],["John Stonas","DF",81,32],["Djed Spencè","DF",79,26],["Curtis Jonas","OS",81,25],["Ivan Provedal","KL",80,32]],[["Alex Merett","KL",81,29],["Vanja Milinković-Saviç","KL",80,29],["Giovanni Di Lorenzò","DF",82,33],["Alessandro Buongyorno","DF",83,27],["Sam Beukemà","DF",81,27],["Mathías Oliverà","DF",79,29],["Leonardo Spinazzolà","DF",77,33],["Stanislav Lobotkà","OS",84,31],["Scott McTominai","OS",86,29],["Kevin De Bruine","OS",84,35],["Frank Anguisa","OS",82,30],["Billy Gilmoor","OS",80,25],["Matteo Politanò","OS",79,33],["David Neras","OS",80,29],["Noa Lange","OS",80,27],["Rasmus Højlunt","FV",82,23],["Benoît Badyashile","DF",82,25],["Andrey Santus","OS",82,22]],[["Mike Maignon","KL",86,31],["Fikayo Tomorì","DF",81,28],["Strahinja Pavloviç","DF",81,25],["Matteo Gabbya","DF",78,27],["Koni De Wintar","DF",78,24],["Pervis Estupiñáne","DF",79,28],["Alexis Saelemaekerse","DF",79,27],["Luka Modriç","OS",83,41],["Adrien Rabyot","OS",83,31],["Ruben Loftus-Cheak","OS",79,30],["Samuele Riccì","OS",79,25],["Christian Pulisice","OS",85,28],["Omari Hutchinsun","FV",81,22],["Gonçalo Ramus","FV",81,25],["Mario Gilà","DF",80,26],["Diego Moreirà","OS",76,22]],[["Gleison Bremar","DF",84,29],["Pierre Kalulù","DF",80,26],["Federico Gati","DF",79,28],["Andrea Cambyaso","DF",82,26],["Juan Cabol","DF",77,25],["Lloyd Kely","DF",77,28],["Manuel Locateli","OS",81,28],["Khéphren Thurom","OS",82,25],["Teun Koopmeinerse","OS",81,28],["Weston McKennye","OS",79,28],["Kenan Yıldıze","OS",85,21],["Francisco Conceiçãò","OS",81,24],["Edon Zhegrovà","OS",81,27],["Pape Matar Sar","OS",80,24],["Nick Woltemadè","FV",83,24],["Kerim Alajbegoviç","FV",80,19],["Jhon Lucumíe","DF",79,28],["Jeff Ekhatur","FV",74,20],["Jérémie Bogà","OS",76,29],["Zeki Çelike","DF",76,29],["Randal Kolo Muanì","FV",82,27],["Guglielmo Vicaryo","KL",82,30]],[["Marco Carnesecchì","KL",82,26],["Isak Hyen","DF",80,27],["Berat Djimsitì","DF",78,33],["Sead Kolaşinac","DF",77,33],["Odilon Kosounou","DF",79,25],["Davide Zappacostà","DF",77,34],["Raoul Belanova","DF",78,26],["Édersun","OS",83,27],["Mario Pašaliç","OS",78,31],["Charles De Ketelaerè","OS",83,25],["Ademola Lookmon","OS",83,28],["Kamaldeen Sulemanà","OS",76,24],["Gianluca Scamaccà","FV",79,27],["Nikola Krstoviç","FV",79,26],["Eljif Elmos","OS",79,27],["Gianluca Gaetanò","OS",75,26]],[["Mile Svilor","KL",83,27],["Gianluca Mancinì","DF",80,30],["Evan Ndika","DF",80,27],["Mario Hermosò","DF",77,31],["Wesley Françà","DF",78,23],["Bryan Cristantè","OS",78,31],["Manu Konée","OS",82,25],["Matías Soulée","OS",81,23],["Paulo Dibala","OS",80,32],["Evan Fergusun","FV",78,22],["Artem Dovbik","FV",79,29],["Donyell Malan","FV",79,27],["Nahuel Molinà","DF",77,25],["Marten de Roun","OS",79,35],["Santiago Castrò","FV",79,22],["Daniele Ghilardì","DF",75,23],["Konstantinos Koulyerakis","DF",78,22],["Rodrigo Morà","OS",80,19]],[["Jean Butaz","KL",78,31],["Marc-Oliver Kempfe","DF",77,31],["Diego Carlus","DF",77,33],["Jacobo Ramóne","DF",77,21],["Álex Vale","DF",76,22],["Ivan Smolčiç","DF",76,25],["Maximo Perone","OS",79,23],["Nico Paze","OS",85,21],["Jesús Rodríguaz","OS",78,20],["Assane Dyao","OS",78,21],["Martin Baturinà","OS",79,23],["Tasos Douvikos","FV",77,27],["Trevoh Chaloboh","DF",82,27],["Robert Sánchaz","KL",81,28],["Luis Mila","OS",77,32],["Willy Kambvala","DF",78,25],["Yan Coutò","DF",78,24],["Moise Keon","FV",82,26]],[["Łukasz Skorupskì","KL",78,35],["Torbjørn Heggam","DF",76,27],["Juan Mirandà","DF",76,26],["Emil Holme","DF",77,26],["Lewis Fergusun","OS",80,27],["Tommaso Pobegà","OS",76,27],["Riccardo Orsolinì","OS",81,29],["Jonathan Rove","OS",77,23],["Federico Bernardeschì","OS",77,32],["Thijs Dalinga","FV",77,26],["Mihajlo Iliç","DF",77,23],["Leonardo Balerdì","DF",80,27],["Arthur Theatè","DF",77,26],["Matteo Darmyan","DF",77,36]],[["Alessio Romagnolì","DF",79,31],["Nuno Tavaras","DF",77,26],["Adam Marušiç","DF",76,34],["Nicolò Rovela","OS",79,25],["Mattia Zaccagnì","OS",80,31],["Gustav Isaksan","OS",78,25],["Valentín Castelanos","FV",79,28],["Tijjani Nosline","FV",76,27],["Alfonso Pedrazà","DF",77,30],["Danilho Doekhì","DF",75,28],["Diogo Leitè","DF",76,27],["Josip Šutalò","DF",77,26]],[["David de Geà","KL",81,36],["Pietro Comuzzò","DF",78,21],["Luca Ranyeri","DF",77,27],["Marin Pongračiç","DF",77,29],["Robin Gosense","DF",78,32],["Dodôe","DF",79,28],["Rolando Mandragorà","OS",77,29],["Nicolò Fagyoli","OS",78,25],["Simon Sohme","OS",76,25],["Albert Guðmundson","OS",80,29],["Edin Djeko","FV",75,40],["Roberto Piccolì","FV",77,25],["Betò","FV",76,28],["Radu Drăgușine","DF",76,24],["Wilfried Gnontò","OS",76,23],["Franco Mastantuonò","OS",80,19],["Alessandro Byanco","OS",76,24],["Marco Brescyanini","OS",76,26],["Giovanni Fabbyan","OS",77,23],["Arthur Ata","OS",76,23],["Christ Inao Ouloï","OS",80,20],["Mateo Pelegrino","FV",76,25],["Alieu Njye","FV",78,21],["Pedro Gonçalvas","OS",82,28]],[["Alberto Palearì","KL",74,34],["Saúl Cocò","DF",76,27],["Guillermo Maripáne","DF",75,32],["Ardian Ismajlì","DF",75,29],["Marcus Pedersan","DF",74,26],["Gvidas Gineitise","OS",75,22],["Nikola Vlašiç","OS",78,28],["Cesare Casadeì","OS",76,23],["Giovanni Simeonè","FV",76,31],["Duván Zapatà","FV",75,35],["Che Adamse","FV",76,30],["Nathan Paterson","DF",73,24],["Lucas Peri","KL",76,28],["Eray Cömertt","DF",73,25],["Tino Anjorine","OS",73,24],["Kian Fitz-Jime","OS",76,23],["Daniel Bragançà","OS",77,27]],[["Maduka Okoie","KL",76,27],["Thomas Kristensan","DF",75,24],["Christian Kabaselè","DF",74,35],["Oumar Solett","DF",77,26],["Hassane Kamarà","DF",74,32],["Jesper Karlströme","OS",75,31],["Jakub Pyotrowski","OS",75,29],["Kingsley Ehizibuè","DF",73,31],["Keinan Davise","FV",76,28],["Nicolò Zanyolo","OS",76,27],["Unai Gómaz","OS",73,25],["Lazar Jovanoviç","FV",72,20],["Alessandro Zanolì","DF",74,25],["Idrissa Gueie","OS",77,36],["David Alabà","DF",72,34]],[["Nicola Lealì","KL",73,33],["Johan Vásquaz","DF",77,28],["Leo Østigårt","DF",75,27],["Alessandro Marcandali","DF",73,24],["Morten Frendrop","OS",77,25],["Patrizio Masinì","OS",74,25],["Lorenzo Colombò","FV",74,24],["Junior Messyas","OS",74,35],["Cody Dramah","DF",72,24],["Djibril Sov","OS",73,25],["Hamed Junior Traorèe","OS",77,26]],[["Elia Caprilè","KL",76,25],["Yerry Minà","DF",74,32],["Sebastiano Lupertò","DF",74,30],["Gabriele Zappà","DF",73,27],["Adam Obertt","DF",73,24],["Michel Adopò","OS",74,26],["Alessandro Deyola","OS",72,31],["Sebastiano Espositò","FV",75,24],["Andrea Beloti","FV",73,32],["Jacopo Fazzinì","OS",76,23],["Harry Winkse","OS",71,30]],[["Mariano Troilò","DF",74,23],["Emanuele Valerì","DF",74,28],["Enrico Delpratò","DF",73,27],["Adrián Bernabée","OS",77,25],["Mandela Keità","OS",74,24],["Hans Nicolussi Caviglya","OS",74,26],["Benjamin Cremaschì","OS",73,21],["Franco Carbonì","DF",71,23]],[["Wladimiro Falconè","KL",77,31],["Kialonda Gaspor","DF",74,29],["Tiago Gabryel","DF",73,22],["Antonino Galo","DF",74,26],["Danilo Veigà","DF",73,23],["Lassana Coulibali","OS",74,30],["Medon Berishà","OS",73,23],["Lameck Bandà","OS",74,25],["Nikola Štuliç","FV",73,24],["Francesco Camardà","FV",74,18],["Willem Geubbelse","FV",73,24]],[["Arijanet Murice","KL",76,27],["Jay Idzas","DF",75,26],["Josh Doige","DF",74,24],["Kristian Thorstvedtt","OS",75,27],["Aster Vrankx","OS",74,23],["Nemanja Matiç","OS",74,38],["Domenico Berardì","OS",78,32],["Armand Lauryenté","OS",77,27],["Andrea Pinamontì","FV",75,27],["Ignace Van der Bremptt","DF",71,24],["Sebastian Walukyewicz","DF",74,26],["Kieron Bowye","FV",69,24]],[["Semuel Pizzignaccò","KL",71,25],["Andrea Carbonì","DF",72,25],["Luca Caldirolà","DF",70,35],["Samuele Birindeli","DF",72,27],["Matteo Pesina","OS",73,29],["Keita Baldée","FV",71,31],["Dany Motà","FV",72,28],["Patrick Cutronè","FV",73,28],["Cyril Ngongè","FV",69,26],["Michael Folorunshò","OS",69,28],["Ricardo Mangos","DF",69,28]],[["Filip Stankoviç","KL",71,24],["Antonio Candelà","DF",70,26],["Gianluca Busyo","OS",72,24],["John Yebooh","OS",72,26],["Joel Pohjanpalò","FV",72,31],["Akor Adamse","FV",76,26],["Thierry Correya","DF",74,27],["Amir Rrahmanì","DF",81,32],["Armel Bela-Kotchap","DF",74,24],["Toma Bašiç","OS",68,29]],[["Michele Cerofolinì","KL",70,27],["Ilario Monterisì","DF",70,25],["Luca Garitano","OS",70,32],["Kalifa Kujabì","OS",70,22],["Giorgi Kvernadzè","OS",71,23],["Farès Ghedjemise","OS",71,24],["Romano Schmit","OS",77,26],["Aleksa Terziç","DF",71,27]],[["Manuel Neuar","KL",85,40],["Jonas Urbige","KL",78,23],["Dayot Upamecanò","DF",84,27],["Jonathan Tahe","DF",85,30],["Kim Min-jaè","DF",82,29],["Alphonso Davyes","DF",83,25],["Josip Stanišiç","DF",80,26],["Konrad Laimar","DF",81,29],["Joshua Kimmiche","OS",87,31],["Aleksandar Pavloviç","OS",83,22],["Jamal Musyala","OS",88,23],["Michael Olisè","OS",88,24],["Luis Díoz","OS",86,29],["Serge Gnabri","OS",80,31],["Lennart Karle","OS",79,18],["Harry Kanè","FV",89,33],["Nathaniel Brovn","DF",78,23],["Ismael Saibarì","OS",81,25]],[["Mark Flekkan","KL",80,33],["Edmond Tapsobà","DF",81,27],["Jarell Quansoh","DF",79,23],["Loïc Badée","DF",79,26],["Lucas Vázquaz","DF",76,35],["Robert Andriche","OS",79,32],["Malik Tilman","OS",81,24],["Ibrahim Mazà","OS",78,20],["Christian Kofanè","FV",77,20],["Patrik Schik","FV",81,30],["Eliesse Ben Seghire","OS",79,21],["Facundo Medinà","DF",79,27],["Miguel Gutiérez","DF",80,25],["Afonso Moreirà","OS",75,21],["Moussa Dyaby","FV",80,27],["Guéla Dooé","DF",75,24],["Luca Erleine","DF",80,18]],[["Gregor Kobal","KL",85,28],["Nico Schlotterbek","DF",83,26],["Waldemar Antun","DF",80,30],["Ramy Bensebainì","DF",77,31],["Julian Rierson","DF",79,28],["Daniel Svenson","DF",77,24],["Emre Cane","OS",77,32],["Marcel Sabitzar","OS",79,32],["Felix Nmechà","OS",81,25],["Jobe Belingham","OS",79,21],["Maximilian Beyer","FV",79,23],["Serhou Guirasy","FV",84,30],["Konstantinos Karetsos","OS",76,18],["Ethan Nvaneri","OS",80,19],["Joey Veermon","OS",80,27],["Jefferson Lermà","OS",77,32],["Kauã Pratas","DF",80,17],["Giannis Konstantelyas","OS",77,23]],[["Maarten Vandevoordtt","KL",78,24],["Willi Orbáne","DF",79,33],["Castello Lukebà","DF",81,23],["David Raom","DF",80,28],["Nicolas Seivald","OS",78,25],["Christoph Baumgartnar","OS",80,27],["Antonio Nusà","OS",79,21],["Rômulò","FV",77,24],["Marc Guiù","FV",78,20],["Brajan Grudà","OS",77,22],["Ørjan Niland","KL",76,36],["Maxime Estèvè","DF",78,24],["Rocco Reitze","OS",77,24],["Neil El Ainaoui","OS",78,25],["Christopher Nkunkù","FV",81,29]],[["Jeff Chabott","DF",78,28],["Finn Jeltsche","DF",77,20],["Maximilian Mitelstädt","DF",79,29],["Josha Vagnomon","DF",76,25],["Angelo Stiler","OS",82,25],["Atakan Karazur","OS",77,29],["Chris Führiche","OS",78,28],["Jamie Leveling","OS",78,25],["Bilal El Khannous","OS",78,22],["Deniz Undov","FV",80,30],["Ermedin Demiroviç","FV",78,28],["Grischa Prömal","OS",75,31],["Leo Sauar","OS",75,20]],[["Kauã Santus","KL",77,23],["Robin Koche","DF",79,30],["Mario Götzè","OS",76,34],["Can Uzon","OS",80,20],["Farès Chaïbì","OS",77,23],["Jonathan Burkardtt","FV",79,26],["Ritsu Doon","OS",79,28],["Raphael Oniedika","OS",78,25],["Noah Atubolù","KL",79,24],["Lilian Brassyer","DF",76,27]],[["Matthias Gintar","DF",78,32],["Philipp Lyenhart","DF",77,30],["Jordy Makengò","DF",75,25],["Lukas Küblar","DF",74,34],["Maximilian Eggesteine","OS",77,29],["Patrick Osterhagè","OS",75,26],["Vincenzo Grifò","OS",78,33],["Yuito Suzukì","OS",76,24],["Igor Matanoviç","FV",75,23],["Lucas Hölar","FV",74,32],["Keisuke Gotōe","FV",74,21],["Yannik Engelhardtt","OS",74,25]],[["Oliver Bauman","KL",80,36],["Ozan Kabok","DF",77,26],["Albian Hajdarì","DF",75,23],["Kevin Akpogumà","DF",73,31],["Vladimír Coufol","DF",74,34],["Leon Avdulahu","OS",75,22],["Andrej Kramariç","OS",78,35],["Wouter Burgar","OS",75,25],["Fisnik Aslani","FV",77,24],["Tim Lemperlè","FV",75,24],["Patrick Wimmar","OS",73,25],["Mats Rotse","DF",73,20]],[["Mio Bakhaus","KL",75,22],["Marco Fryedl","DF",76,28],["Niklas Starke","DF",74,31],["Amos Pyeper","DF",74,28],["Mitchell Weisar","DF",76,32],["Jens Stagè","OS",77,29],["Senne Linen","OS",76,27],["Marco Grül","OS",75,28],["Justin Njinmoh","FV",75,25],["Keke Toppe","FV",73,22],["Karl Heine","KL",72,24],["Artur","DF",72,23],["Eren Dinkçì","FV",72,24],["Youri Regear","OS",76,23]],[["Robin Zentnar","KL",76,32],["Stefan Bel","DF",74,35],["Dominik Kohre","DF",74,32],["Danny da Costà","DF",73,33],["Phillipp Mvene","DF",73,32],["Kaishu Sanò","OS",77,25],["Nadiem Amirì","OS",78,30],["Paul Nebal","OS",76,24],["Lee Jae-sunge","OS",76,34],["Benedict Holerbach","FV",75,25],["Armindo Syeb","FV",74,23],["Sheraldo Beker","FV",68,25],["Alexander Schwolov","KL",72,34],["Stefan Posche","DF",72,29],["Eric Martal","OS",74,24],["Ransford-Yeboah Königsdörfer","FV",73,25]],[["Moritz Nicolos","KL",76,29],["Kevin Dikse","DF",76,29],["Joe Scaly","DF",75,23],["Philipp Sandar","OS",74,28],["Kevin Stögar","OS",76,33],["Franck Honoratt","OS",76,29],["Shūto Machinò","FV",75,27],["Ko Itakurà","DF",72,29]],[["Finn Dahman","KL",76,28],["Jeffrey Gouweleeuv","DF",73,35],["Kristijan Jakiç","OS",75,29],["Elvis Rexhbeçoj","OS",74,28],["Alexis Claude-Mauricè","OS",75,28],["Fabian Ryeder","OS",75,24],["Michael Gregoritsche","FV",74,32],["Mert Kömüre","OS",74,20],["Juma Bahe","DF",71,20]],[["Frederik Rønow","KL",76,34],["Leopold Querfelt","DF",75,22],["Christopher Trimmal","DF",72,39],["Rani Khedirà","OS",75,32],["Aljoscha Kemleine","OS",74,22],["András Schäfar","OS",74,27],["Andrej Iliç","FV",74,26],["Tim Skarkè","OS",73,29],["Stanley Nsokì","DF",71,27],["Felix Uduokhaì","DF",71,28]],[["Daniel Heuer Fernandas","KL",74,34],["Jordan Torunarighà","DF",73,28],["Miro Muheime","DF",73,28],["Nicolás Capaldò","OS",74,27],["Albert Sambi Lokongà","OS",74,26],["Fábio Vyeira","OS",76,26],["Jean-Luc Dompée","OS",73,31],["Rayan Philippè","FV",73,26],["Sebastiaan Bornauv","DF",70,27],["Albert Grønbæke","OS",70,25]],[["Marvin Schväbe","KL",74,31],["Timo Hüberse","DF",73,30],["Rav van den Berge","DF",73,22],["Jan Thyelmann","OS",74,24],["Isak Johanneson","OS",74,23],["Said El Malà","OS",76,20],["Linton Mainà","OS",73,27],["Florian Kainze","OS",73,33],["Ragnar Achè","FV",73,28],["Marius Bültar","FV",73,33],["Jahmai Simpson-Pusei","DF",70,21],["Ellyes Skhirì","OS",78,31],["Tom Kraoß","OS",70,25],["Reigan Heskei","FV",70,18]],[["Loris Karios","KL",72,33],["Nikola Katiç","DF",72,29],["Felipe Sánchaz","DF",71,23],["Soufiane El-Faouzì","OS",71,22],["Kenan Karamon","FV",73,32],["Moussa Syla","FV",72,26],["Junior Adamù","FV",69,25],["Junior Dina Ebimbè","OS",69,25]],[["Nicolas Kristuf","KL",70,26],["Lukas Pinkert","DF",70,26],["Bambasé Contée","OS",70,23],["Younes Ebnoutalibe","FV",72,23]],[["Dennis Seiman","KL",70,20],["Calvin Brakelmann","DF",70,26],["Sven Michal","FV",70,36],["Filip Bilbijà","FV",71,26]],[["Lucas Chevalyer","KL",84,25],["Marquinhus","DF",85,32],["Willian Pachò","DF",85,25],["Achraf Hakimì","DF",87,28],["Nuno Mendas","DF",87,24],["Lucas Beraldò","DF",79,23],["Illia Zabarnii","DF",82,24],["Vitinhà","OS",88,26],["João Nevas","OS",87,22],["Warren Zaïre-Emeri","OS",83,20],["Fabián Ruize","OS",83,30],["Lee Kang-ine","OS",81,25],["Senny Maiulu","OS",79,20],["Khvicha Kvaratskhelya","OS",87,25],["Désiré Dooé","OS",86,21],["Ousmane Dembélée","FV",88,29],["Lucas Dignè","DF",79,33],["Ferran Tores","FV",82,26],["Maghnes Aklyouche","OS",82,24],["Mika Godtse","OS",78,21],["Renato Sanchas","OS",85,28]],[["Nayef Aguert","DF",79,30],["CJ Egan-Rilei","DF",76,23],["Pierre-Emile Højbjerge","OS",80,31],["Geoffrey Kondogbya","OS",77,33],["Igor Paixãò","OS",79,26],["Amine Gouirì","FV",80,26],["Timothy Weoh","DF",77,26]],[["Philipp Köhne","KL",78,28],["Mohammed Salisù","DF",78,27],["Denis Zakarya","OS",80,29],["Vandersun","DF",80,25],["Lamine Camarà","OS",79,22],["Aleksandr Golovine","OS",79,30],["Takumi Minaminò","OS",78,31],["Ansu Fatì","OS",77,23],["Folarin Balogon","FV",80,25],["Mika Bieret","FV",78,23]],[["Berke Özar","KL",77,26],["Nathan Ngoi","DF",77,23],["Romain Peraud","DF",76,29],["Benjamin Andrée","OS",77,36],["Hákon Arnar Haraldson","OS",80,23],["Osame Sahraouì","OS",76,25],["Hamza Igamanè","FV",77,24],["Olivier Girout","FV",74,40],["Dilane Bakva","OS",76,24],["Tanguy Nyanzou","DF",77,24],["Maurits Kjærgaart","OS",77,23],["Ayase Uedà","FV",79,27],["Başar Önol","FV",77,21]],[["Dominik Greife","KL",77,29],["Moussa Nyakhaté","DF",79,30],["Clinton Matà","DF",76,33],["Nicolás Taglyafico","DF",77,34],["Tanner Tesmann","OS",77,25],["Corentin Toliso","OS",79,32],["Pavel Šulce","OS",78,25],["Mads Bidstrop","OS",77,25],["Keito Nakamurà","FV",77,26],["Lois Opendà","FV",80,26],["Julien Duranvile","FV",77,20],["Felix Bachar","DF",77,26]],[["Robin Riser","KL",76,22],["Malang Sar","DF",76,27],["Jonathan Graditt","DF",75,33],["Samson Baidoò","DF",75,22],["Ruben Aguilor","DF",74,33],["Florian Thauvine","OS",79,33],["Saud Abdulhamit","DF",75,27],["Odsonne Édouart","FV",77,28],["Wesley Saït","FV",76,31],["Allan Saint-Maximine","OS",76,29],["Thorgan Hazart","OS",76,33],["Jean-Clair Todibò","DF",76,26],["Michaël Cuisancè","OS",76,27],["Maik Nawroki","DF",76,25],["Franjo Ivanoviç","FV",77,22]],[["Brice Sambà","KL",80,32],["Christopher Wouh","DF",75,24],["Anthony Rouaultt","DF",75,25],["Quentin Merline","DF",75,24],["Valentin Rongyer","OS",77,31],["Mahdi Camarà","OS",75,28],["Ludovic Blos","OS",76,28],["Esteban Lepaol","FV",77,26],["Mousa Al-Tamarì","OS",76,29],["Eliezer Maienda","FV",74,21],["Charlie Creswell","DF",74,23],["Bryan Reinolds","DF",69,25],["Boulaye Dya","FV",74,29],["Adrien Thomason","OS",77,33]],[["Mike Penderse","KL",74,20],["Ismaël Doukourée","DF",75,23],["Félix Lemaréchol","OS",75,23],["Sebastian Nanasì","OS",76,24],["Joaquín Panicheli","FV",75,23],["Kendry Páaz","OS",76,19],["Deivid Washingtun","FV",75,20],["Filip Jörgensan","KL",74,24],["Dário Esugo","OS",74,21],["Giovanni Reina","OS",74,23],["Fabio Baldée","FV",74,21],["Conrad Hardar","FV",77,21]],[["Yehvann Dyouf","KL",75,27],["Dantè","DF",72,42],["Jonathan Claus","DF",76,34],["Mohamed Abdelmonam","DF",75,27],["Hicham Boudaouì","OS",76,27],["Sofiane Dyop","OS",77,26],["Morgan Sansun","OS",75,32],["Terem Mofi","FV",76,27],["Laurent Abergal","OS",72,33],["Elye Wahì","FV",73,23]],[["Guillaume Restas","KL",77,21],["Rasmus Nicolaisan","DF",73,29],["Mark McKenzye","DF",74,27],["Cristian Cáseres","OS",75,26],["Abu Francise","OS",73,25],["Santiago Hidalgò","OS",73,21],["Frank Magrì","FV",74,26],["Thomas Jørgensan","OS",71,20],["Casper Tengstedtt","FV",71,26]],[["Obed Nkambadyo","KL",71,23],["Tuomas Olila","DF",73,25],["Moustapha Mbov","DF",73,26],["Maxime Lópaz","OS",75,28],["Ilan Kebbol","OS",75,28],["Jean-Philippe Kraso","FV",74,29],["Diego Coppolà","DF",70,22],["Pablo Pagise","OS",72,23],["Lassine Sinaioko","FV",73,26],["Luke Koleoshò","FV",70,22]],[["Grégoire Coudertt","KL",72,27],["Brendan Chardonet","DF",73,31],["Julien Le Cardinol","DF",72,28],["Kenny Lalà","DF",72,35],["Hugo Magneti","OS",73,27],["Kamory Doumbya","OS",74,23],["Ludovic Ajorquè","FV",74,32]],[["Yvon Mvogò","KL",72,32],["Montassar Talbì","DF",72,28],["Bamo Meïtée","DF",71,25],["Arthur Avum","OS",72,22],["Tosin Aiiegun","FV",72,28]],[["Donovan Léun","KL",72,34],["Clément Akpà","DF",71,25],["Gideon Mensoh","DF",71,28],["Elisha Ovusu","OS",72,28],["Kevin Danoise","OS",71,22],["Danny Namasò","FV",68,25]],[["Hervé Kofi","KL",71,29],["Jordan Lefortt","DF",71,32],["Carlens Arcos","DF",71,29],["Haris Belkeblà","OS",71,32],["Himad Abdeli","OS",72,27],["Prosper Petar","OS",71,21],["Branco van den Booman","OS",68,30],["Amine El Ouazzanì","FV",68,25]],[["Mathieu Gorgeline","KL",71,36],["Étienne Youté Kinkooé","DF",71,24],["Gautier Llorise","DF",70,31],["Yassine Kechtà","OS",71,24],["Issa Soumarée","FV",71,26],["André Ayev","FV",71,36],["Timothée Pembélée","DF",67,23]],[["Hugo Barbett","KL",69,25],["Rémy Ryou","KL",68,38],["Martin Adelinè","OS",69,23],["Jaurès Asoumou","FV",69,23]],[["Axel Maravol","KL",68,31],["Mamadou Camarà","OS",68,25],["Théo Pelenard","DF",68,24],["Djibril Sidibée","DF",65,34]],[["Rui Silvà","KL",80,32],["Gonçalo Inácyo","DF",82,25],["Zeno Debastt","DF",78,22],["Maxi Araújò","DF",79,26],["Iván Fresnedà","DF",76,22],["Luis Suáraz","FV",80,28],["Fotis Ioanidis","FV",78,26],["Sergi Altimirà","OS",77,25],["Issa Doumbya","OS",72,23],["Kaique Pereirà","DF",79,21],["Moncef Zekrì","DF",79,21],["Ibrahima Bà","OS",79,22],["Jesse Dery","FV",79,19],["Silas Andersan","OS",79,21],["Rodrigo Zalazor","OS",77,26],["Nestory Irankundà","FV",79,20]],[["Anatoliy Trubine","KL",81,25],["Nicolás Otamendì","DF",77,38],["Tomás Araújò","DF",79,24],["Samuel Dahle","DF",76,23],["Fredrik Aursnas","OS",80,30],["Enzo Barenechea","OS",78,25],["Leandro Bareiro","OS",77,26],["Georgiy Sudakuv","OS",81,23],["Andreas Schjelderop","OS",78,22],["Vangelis Pavlidise","FV",81,27],["Clément Lenglett","DF",79,25],["João Palhinhà","OS",82,31],["Alessandro Circatì","DF",75,23],["Claudio Echeveri","OS",79,20],["Jhon Duráne","FV",79,22],["Jakub Kamińskì","FV",79,24]],[["Diogo Costà","KL",84,26],["Jan Bednarak","DF",79,30],["Jakub Kiwyor","DF",79,26],["Francisco Mourà","DF",77,27],["Alberto Costà","DF",77,23],["Alan Varelà","OS",80,25],["Victor Froholdtt","OS",78,20],["Gabri Veigà","OS",80,24],["Pepêe","OS",79,29],["Borja Sainze","OS",78,25],["Samu Aghehova","FV",81,22],["Luuk de Jonge","FV",74,35],["Hwang In-beum","OS",79,29],["João Afonsò","DF",79,24],["Eirik Granaos","DF",79,20],["Stephen Eustáquyo","OS",79,29],["Mame Nyang","FV",79,22],["Seko Fofanà","OS",79,31],["Santiago Giménaz","FV",80,25],["Gabriel Mece","OS",79,18]],[["Sikou Nyakaté","DF",75,27],["Paulo Oliveirà","DF",73,34],["Víctor Gómaz","DF",74,26],["Gabri Martínaz","OS",75,23],["João Moutinhò","OS",73,39],["Ricardo Hortà","OS",77,31],["Pau Víctur","FV",75,24],["Fran Navaro","FV",74,28],["Jovan Miloševiç","FV",74,21],["Jonas Wint","FV",74,27],["Sergio Barcya","DF",74,25],["Adrian Bajramì","DF",74,24],["Denis Huseinbašiç","OS",74,25],["Tommy Marquése","OS",78,19]],[["Charlas","KL",72,32],["Tony Stratà","DF",71,26],["Mikel Vilanueva","DF",71,33],["Samù","OS",72,24],["Nuno Santus","OS",73,31],["Gustavo Silvà","FV",72,29],["Yeimar Mosquerà","DF",70,21]],[["Lazar Careviç","KL",70,27],["Mirko Topiç","OS",71,25],["Soriso","OS",71,23],["Georgios Koutsyas","FV",68,22]],[["Andrev","KL",71,25],["Jonathan Buatù","DF",70,32],["Pablo Felipè","OS",71,23],["Martín Fernándaz","OS",70,24],["Luís Estevas","OS",71,23],["Samuel Portugol","KL",67,32]],[["Gabriel Batistà","KL",70,28],["Sidney Limà","DF",70,26],["Adriano Firminò","OS",70,27],["Vinícius Lopas","FV",71,27]],[["Joel Roblas","KL",70,36],["Pedro Amarol","DF",70,29],["Jordan Holsgrovè","OS",71,27],["Yanis Begraouì","FV",71,25]],[["Caio Seccò","KL",69,27],["Dinis Pintò","DF",68,23],["Alanzinhò","OS",69,27],["Guilherme Schetine","FV",69,30]],[["Cezary Misztà","KL",69,24],["Andreas Ntoì","DF",68,23],["Ole Pohlman","OS",69,25],["Claiton","FV",70,30]],[["Patrick Sequeirà","KL",68,27],["Ricardo Batistà","DF",67,32],["Rafael Britò","OS",68,24],["Cassyano","FV",68,33],["Henrique Araújò","FV",65,24],["André Gomas","OS",65,33]],[["Nico Mantle","KL",68,26],["Tiago Esgayo","DF",67,31],["David Simãò","OS",68,36],["Trezzà","FV",68,29]],[["Matheus Mendas","KL",67,27],["Lincolne","OS",68,26],["Marezì","FV",67,28]],[["Renan Ribeirò","KL",67,35],["Fero","DF",67,29],["Rodrigo Pinhò","FV",67,35]],[["Lucas Françà","KL",67,29],["Witì","OS",67,29],["Jesús Ramíraz","FV",67,28]],[["Gonçalo Tabuaçò","KL",66,25],["Fábio Blancò","FV",67,22]],[["Domen Grile","KL",65,24],["André Clóvise","FV",66,28]],[["Matej Kováře","KL",79,26],["Ryan Flamingò","DF",78,23],["Armando Obispò","DF",76,27],["Jerdy Schoutan","OS",80,29],["Sergiño Destt","DF",79,25],["Mauro Júnyor","DF",76,27],["Guus Tile","OS",79,28],["Ivan Perišiç","OS",77,37],["Dennis Mane","OS",77,27],["Ricardo Pepì","FV",78,23],["Myron Boadù","FV",76,25],["Lutsharel Geertruidà","DF",77,26],["Sami Ouaisa","FV",77,22],["Filip Kostiç","DF",77,33],["Sven Mijnanse","OS",78,26],["Kodai Sanò","OS",74,23],["Sam Lammerse","FV",75,29]],[["Gernot Traunar","DF",77,34],["Tsuyoshi Watanabè","DF",76,29],["Givairo Reat","DF",77,20],["Sem Steijne","OS",77,24],["Anis Hadj Mousa","OS",78,24],["Raheem Sterlinge","OS",77,31],["Charles Vanhoute","OS",76,27],["Luka Ivanuşec","OS",76,27],["Tjark Ernstt","KL",76,23],["Julien Lópaz","OS",72,34],["Reiss Nelsun","FV",76,26],["Nacho Feri","FV",76,21],["Mika Mármul","DF",76,24]],[["Vítězslav Jaroş","KL",77,25],["Youri Baos","DF",76,23],["Lucas Rosà","DF",75,25],["Anton Gaaeì","DF",76,23],["Davy Klaasen","OS",76,33],["Kenneth Tailor","OS",77,24],["Steven Berghuise","OS",76,34],["Oliver Edvardsan","FV",75,27],["Marc-André ter Stegan","KL",82,34],["Thilo Kehrar","DF",78,29],["Caio Henriquè","DF",78,29],["Julian Brandtt","OS",81,30],["Sofyan Amrabatt","OS",75,29],["Simon Adingrà","OS",77,24],["Viktor Tsigankov","FV",75,28],["Daley Blint","DF",75,36],["Jofre Torents","DF",74,19],["Marcos Leonardò","FV",75,23],["Tolu Arokodarè","FV",75,25]],[["Rome-Jayden Ovusu-Oduro","KL",76,22],["Wouter Goas","DF",76,22],["Alexandre Penetrà","DF",76,25],["Mees de Wite","DF",75,28],["Peer Koopmeinerse","OS",75,26],["Jordy Clasye","OS",74,35],["Kees Smitt","OS",79,20],["Ibrahim Sadiqe","OS",76,26]],[["Lars Unnerstal","KL",74,35],["Mees Hilgerse","DF",75,25],["Bart van Rooije","DF",74,25],["Michel Vlop","OS",75,29],["Daan Rotse","OS",75,24],["Ricky van Wolfsvinkel","FV",72,37],["Ramiz Zerouki","OS",72,28],["Wout Weghorstt","FV",75,34]],[["Vasilios Barkos","KL",74,32],["Mike van der Hoorne","DF",74,33],["Nick Vyergever","DF",72,37],["Souffian El Karouanì","DF",75,25],["Jens Toornstrà","OS",72,37],["Can Bozdoğon","OS",74,25],["Yoann Catline","OS",75,24],["David Mine","FV",74,26],["Ángel Alarcóne","FV",72,21],["Kevin Paredas","DF",72,23]],[["Gonzalo Cretaz","KL",72,27],["Philippe Sandlar","DF",72,29],["Lasse Schönè","OS",70,40],["Tjaronn Cheri","OS",73,38],["Perr Schuurse","DF",70,26],["Emre More","FV",70,28],["Dušan Tadiç","OS",70,37],["Dennis Geigar","OS",70,27],["Ahmetcan Kaplon","DF",70,23],["Gabriel Bráse","DF",70,21]],[["Jari de Buser","KL",72,26],["Joris Kramar","DF",71,30],["Evert Lintorst","OS",71,30],["Mats Deijle","DF",71,29],["Victor Edvardsan","FV",72,29]],[["Andries Noppertt","KL",72,32],["Hristiyan Petruv","DF",70,23],["Luuk Brouvers","OS",71,28],["Levi Smanse","OS",71,24],["Jacob Trenskov","FV",71,25]],[["Nick Olije","KL",70,30],["Bruno Martins Indì","DF",69,34],["Joshua Kitolanò","OS",70,24],["Tobias Lauritsan","FV",71,28],["Casper Terhò","OS",67,23]],[["Etienne Vaesen","KL",70,31],["Marco Rentè","DF",69,28],["Tika de Jongè","OS",70,21],["Thom van Bergan","FV",70,23]],[["Tom de Graaf","KL",68,21],["Anselmo García MacNulti","DF",68,23],["Dylan Mbaio","OS",69,24]],[["Mattijs Branderhorstt","KL",68,32],["Shawn Adevoye","DF",68,23],["Paul Gladun","FV",68,34]],[["Stijn van Gasel","KL",68,30],["Arthur Zagrè","DF",67,25],["Noah Naujokse","OS",68,24]],[["Ronald Koeman Jr.e","KL",67,31],["Danny Bakkar","OS",67,30]],[["Luuk Koopmanse","KL",67,32],["Daryl van Myeghem","OS",67,37]],[["Thijs Jansan","KL",66,24],["Mees Bakkar","OS",66,22]],[["Thomas Didilon","KL",66,30],["Jesse Bosche","OS",66,25]],[["Simon Mignolett","KL",76,38],["Nordin Jakers","KL",75,29],["Joel Ordóñaz","DF",77,22],["Brandon Mechelè","DF",75,33],["Joaquin Seis","DF",74,21],["Hans Vanakan","OS",78,34],["Hugo Vetlesan","OS",76,26],["Carlos Forbse","OS",77,22],["Nicolò Tresoldì","FV",75,22],["Yann Sommar","KL",83,37]],[["Kevin Mac Alister","DF",74,29],["Ross Sikes","DF",73,27],["Anouar Ait El Hadje","OS",75,24],["Ousseynou Nyang","OS",74,25],["Kamiel Van de Pere","OS",74,27],["Promise Davit","FV",75,24],["Raul Florucze","FV",74,25]],[["Colin Coosemanse","KL",74,34],["Jan-Carlo Simiç","DF",74,21],["Lucas Hei","DF",73,27],["Ludwig Augustinson","DF",72,32],["Yari Verschaeran","OS",75,25],["Mats Ritse","OS",72,33],["Nathan De Cate","OS",74,18],["Mihajlo Cvetkoviç","FV",73,20],["Adrielson","DF",73,28],["Andrew Omobamidelè","DF",72,24],["Léo Pétrott","DF",72,29],["Giulian Byancone","DF",72,26],["Oliver Antmon","FV",74,24]],[["Hendrik Van Crombruggè","KL",74,33],["Matte Smetse","DF",73,22],["Joris Kaiembe","DF",73,31],["Bryan Heinen","OS",74,29],["Jarne Steukers","OS",74,24],["Junya Itò","OS",75,33],["Yira Sore","FV",73,26]],[["Davy Roaf","KL",73,32],["Siebe Van der Heiden","DF",72,27],["Mathias Delorgè","OS",72,21],["Momodou Sonkò","FV",73,21],["Max Deon","FV",72,22],["Christian Burges","DF",74,31]],[["Zeno Van den Bosche","DF",72,22],["Daam Foulun","DF",71,27],["Mauricio Benítaz","OS",72,21],["Vincent Jansen","FV",72,32],["Arthur Vermeeran","OS",77,21]],[["Matthieu Epolò","KL",72,21],["Ibe Hautekyet","DF",71,24],["Marlon Fosey","DF",71,27],["Léandre Kuavità","OS",72,20],["Adnane Abit","OS",71,22],["Timothé Nkadà","FV",71,27]],[["Ortwin De Wolfe","KL",71,29],["Bouke Boersmà","DF",70,28],["Rob Schoofse","OS",71,32],["Lion Lauberbache","FV",71,28]],[["Warlesun","KL",70,29],["Christiaan Ravich","DF",69,25],["Abdoulaye Kanoutée","OS",70,22],["Alan Mindà","FV",71,23]],[["Leo Kokubò","KL",70,25],["Shogo Taniguchì","DF",69,35],["Ryotaro Itò","OS",70,28],["Adriano Bertaccinì","FV",70,22]],[["Andreas Jungdol","KL",69,24],["Dogucan Haspolatt","OS",70,26],["Griffin Yov","FV",70,23]],[["Martin Delavalée","KL",69,27],["Aiham Ousoù","DF",69,26],["Parfait Guyagon","OS",70,25],["Antoine Bernyer","FV",69,29]],[["Tobe Leisen","KL",69,24],["Ewoud Pletinkx","DF",68,26],["Siebe Schrijverse","OS",68,30],["Youssef Mazize","OS",70,28],["Shin Yamadà","FV",66,26]],[["Brent Gabriële","KL",68,25],["Jelle Vosen","FV",67,37]],[["Tom Vandenberghè","KL",67,34],["Abdelkahar Kadrì","OS",68,26]],[["Marcos Peanò","KL",67,30],["Jordan Attah Kadirì","FV",67,25]],[["Sem Svinkels","KL",66,23]],[["Tarik Tisoudali","FV",66,32]],[["Cameron Carter-Vikers","DF",77,28],["Liam Scalas","DF",75,28],["Alistair Johnstun","DF",76,27],["Kieran Tyerney","DF",76,29],["Callum McGregur","OS",77,33],["Reo Hatatè","OS",77,28],["Benjamin Nigren","OS",76,25],["Luke McCovan","OS",73,29],["Jordan Lotombà","DF",74,27],["Kasper Høghe","FV",77,25],["Haissem Hasan","FV",74,24],["Mika Baor","OS",74,21],["Camilo Duráne","FV",74,23],["Joël van den Berge","DF",74,19]],[["John Soutar","DF",74,29],["Emmanuel Fernandaz","DF",73,25],["James Tavernyer","DF",74,34],["Max Aaronse","DF",73,26],["Nicolas Raskine","OS",75,25],["Connor Baron","OS",74,24],["Joe Rotwell","OS",73,31],["Djeidi Gasama","OS",74,22],["Bojan Myovski","FV",74,27],["Ivor Pandor","KL",72,26],["Dan Neile","OS",72,24],["James Penricè","DF",72,27],["Lawrence Shanklant","FV",71,30],["Cameron Devline","OS",69,28],["Vanja Dragojeviç","DF",74,20],["Ben Godfrei","DF",72,28],["Kosta Nedeljkoviç","DF",72,20],["Daisuke Yokotà","FV",72,26],["Kim Min-sù","DF",76,20],["Badredine Bouananì","FV",72,21]],[["Stuart Findlai","DF",69,31],["Michael Steinvender","DF",69,26]],[["Jack Milnè","DF",68,25],["Ante Palaversà","OS",69,26],["Kevin Nisbett","FV",70,29],["Marius Müler","KL",66,33],["Chris Caddan","DF",66,29]],[["Jordan Smit","KL",68,31],["Jack Iredalè","DF",68,30],["Josh Muligan","OS",69,24],["Martin Boile","OS",69,33]],[["Calum Wart","KL",67,26],["Stephen O'Donnel","DF",66,34],["Tawanda Masvanhise","FV",68,24]],[["Yevhen Kucherenkò","KL",67,27],["Ryan Straine","DF",66,29],["Zachary Sapsfort","FV",67,23]],[["Scott Baine","KL",66,34],["Brad Spencar","OS",66,29],["Ross MacIvar","FV",66,26],["Craig Sibbalt","OS",67,31]],[["Max Strijek","KL",66,29],["Brad Lions","OS",66,29],["Bruce Andersun","FV",66,27],["Mark O'Harà","OS",66,30]],[["Shamal Georgè","KL",65,28],["Jonah Aiunga","FV",66,29]],[["Jon McCraken","KL",65,26],["Simon Muray","FV",65,34]],[["Ross Sinclaire","KL",64,25],["Makenzie Kirke","FV",65,22]],[["Panagiotis Retsus","DF",75,27],["Lorenzo Pirolà","DF",75,24],["Santiago Hezzè","OS",76,24],["Dani Garcíà","OS",75,36],["Chiquinhò","OS",76,30],["Gelson Martinse","OS",77,31],["Ayoub El Kaabì","FV",78,32],["Gustavo Puertà","OS",78,25],["Stefan Ortegà","KL",74,33],["Manolis Salyakas","DF",74,30],["David Carmò","DF",74,27],["Kostas Fortounise","OS",74,33],["Remo Freular","OS",78,34],["Jota Silvà","FV",74,27],["Joel Rocà","FV",74,21],["Armando Gonzálaz","FV",74,23]],[["Jiří Pavlenkà","KL",76,34],["Giannis Michailidise","DF",74,26],["Rahman Babà","DF",72,32],["Soualiho Meïtée","OS",75,31],["Taisun","OS",73,38],["Andrija Živkoviç","OS",76,30],["Anestis Mytou","FV",72,22],["Fedor Chaluv","FV",75,28],["Baptiste Santamarya","OS",73,25],["Pantelis Chatzidyakos","DF",73,29],["Aritz Elustondò","DF",73,32],["Dimitris Gyannoulis","DF",73,31],["Taha Alì","FV",73,27],["Tom Louchett","OS",73,23],["Cherif Ndyaye","FV",73,30]],[["Thomas Strakoshà","KL",75,31],["Domagoj Vidà","DF",71,37],["Harold Moukoudì","DF",74,28],["Lazaros Rotà","DF",72,29],["Mijat Gaćinoviç","OS",74,31],["Petros Mantalus","OS",72,35],["Luka Joviç","FV",75,28],["Zinì","FV",73,24],["Kervin Arryaga","OS",72,25],["Kaan Kairinan","OS",73,27],["Oleksandr Zubkuv","FV",73,30],["Lovro Majar","OS",73,28],["Charalampos Lykogyannis","DF",73,33]],[["Erik Palmer-Brovn","DF",72,29],["Georgios Kyryakopoulos","DF",72,30],["Tonny Vilhenà","OS",72,31],["Adam Gnezda Čerine","OS",73,27],["Anass Zarouri","OS",74,25],["Tetêe","OS",74,26],["Aidon Shehù","OS",71,21],["Iñaki Peñà","KL",75,27],["Stefan de Vrije","DF",79,34],["Etienne Camarà","OS",72,23],["Victor Kristyansen","DF",72,23],["Rick van Drongelan","DF",72,27],["Levi Garcíà","FV",72,28]],[["Julián Cuestà","KL",70,35],["Fabyano","DF",70,30],["Monchù","OS",71,26],["Loren Moróne","FV",71,32],["Rafa Mire","FV",74,29],["Martin Honglà","OS",68,28],["Tom Dele-Bashirù","OS",68,26]],[["Nikos Papadopoulus","KL",67,35],["Jeisson Palacyos","DF",67,31],["Nicolás Fernándaz","OS",68,29]],[["Kyriakos Kivrakidise","KL",67,30],["Spyros Natsus","DF",67,27],["Dimitrios Stavropoulus","FV",68,29]],[["Nikolaos Christogeorgus","KL",67,26],["Ilias Chatziteodoridis","DF",67,29],["Thiago Nus","FV",68,26]],[["Dimitrios Tsyamis","KL",66,25],["Juan José Pereà","FV",67,25]],[["Leonidas Kalogeropoulus","KL",66,26],["Martín Rodríguaz","FV",67,29]],[["Kyriakos Tsiftsise","KL",66,30],["Fabricio Pedrozò","FV",67,30]],[],[["Giorgos Kambourise","KL",65,24]],[["Petros Zografus","KL",64,26],["Kenneth Vargos","FV",62,24]]];
 const TRF=["Emre","Burak","Kerem","Arda","Mert","Can","Oğuz","Yusuf","Hakan","Cenk","Ozan","Barış","Efe","Kaan","Berk","Ahmet","Onur","Serkan","Umut","Tolga","Volkan","Furkan","Enes","Halil","İrfan","Doğukan","Eren","Batuhan","Alper","Sinan"];
 const TRL=["Yılmaz","Kaya","Demir","Şahin","Çelik","Yıldız","Aydın","Öztürk","Arslan","Doğan","Kılıç","Aslan","Çetin","Kara","Koç","Kurt","Özdemir","Polat","Erdem","Güler","Tekin","Aksoy","Bulut","Ünal","Korkmaz","Akın","Tunç","Sarı","Bozkurt","Kocabaş"];
 const FRF=["Lucas","Mateo","Diego","Kevin","Jordan","Moussa","Ibrahim","Victor","Nikola","Marko","Leon","Hugo","Andre","Samuel","Pedro","Ivan","Tomas","Bruno","Elias","Rafael"];
 const FRL=["Mendes","Traoré","Diallo","Petrović","Novak","Rinaldi","Brandt","Jansen","Costa","Ferreyra","Kovač","Mbaye","Lindqvist","Dubois","Santos","Moreno","Koné","Varga","Okafor","Navarro"];
-const EXP={1:"Şampiyonluk",3:"İlk 3",4:"İlk 4",8:"İlk 8",15:"Ligde kalmak"};
+const NP={tr:[TRF,TRL],
+ en:[["James","Jack","Harry","Oliver","George","Charlie","Thomas","Lewis","Callum","Ryan","Jordan","Kyle","Liam","Connor","Sam"],["Smith","Jones","Taylor","Brown","Wilson","Evans","Walker","Wright","Robinson","Thompson","Hughes","Clarke","Lewis","Hall","Turner"]],
+ es:[["Pablo","Sergio","Javier","Álvaro","Iker","Carlos","Rubén","Adrián","Hugo","Mario","Raúl","Dani","Marcos","Unai","Jorge"],["García","Martínez","López","Sánchez","Pérez","Gómez","Fernández","Ruiz","Díaz","Moreno","Romero","Navarro","Torres","Gil","Ramos"]],
+ it:[["Marco","Luca","Andrea","Matteo","Lorenzo","Alessandro","Federico","Simone","Davide","Riccardo","Giacomo","Nicolò","Gabriele","Tommaso","Stefano"],["Rossi","Russo","Ferrari","Esposito","Bianchi","Romano","Colombo","Ricci","Marino","Greco","Bruno","Gallo","Conti","De Luca","Costa"]],
+ de:[["Lukas","Jonas","Leon","Felix","Maximilian","Niklas","Tim","Jan","Paul","Moritz","Tobias","Florian","Marvin","Kevin","Dennis"],["Müller","Schmidt","Schneider","Fischer","Weber","Meyer","Wagner","Becker","Hoffmann","Schulz","Koch","Richter","Klein","Wolf","Neumann"]],
+ fr:[["Lucas","Hugo","Théo","Nathan","Louis","Enzo","Mathis","Maxime","Antoine","Clément","Yanis","Kylian","Bastien","Julien","Romain"],["Martin","Bernard","Dubois","Thomas","Robert","Richard","Petit","Durand","Leroy","Moreau","Simon","Laurent","Lefebvre","Michel","Garcia"]],
+ pt:[["João","Pedro","Tiago","Rui","Diogo","Gonçalo","André","Bruno","Nuno","Miguel","Rafael","Ricardo","Hugo","Vítor","Fábio"],["Silva","Santos","Ferreira","Pereira","Oliveira","Costa","Rodrigues","Martins","Sousa","Fernandes","Gonçalves","Gomes","Lopes","Marques","Carvalho"]],
+ nl:[["Daan","Sem","Lucas","Milan","Levi","Thijs","Jesse","Bram","Ruben","Stijn","Lars","Niels","Joris","Wout","Kees"],["de Jong","Jansen","de Vries","van den Berg","Bakker","Visser","Smit","Meijer","de Boer","Mulder","Bos","Vos","Peters","Hendriks","Dekker"]],
+ gr:[["Giorgos","Dimitris","Nikos","Kostas","Giannis","Christos","Panagiotis","Vasilis","Thanasis","Stelios","Lefteris","Manolis","Petros","Michalis","Sotiris"],["Papadopoulos","Georgiou","Oikonomou","Pappas","Karagiannis","Nikolaidis","Vlachos","Dimitriou","Ioannou","Konstantinou","Athanasiou","Christodoulou","Makris","Antoniou","Kyriakou"]]};
 const POSN={KL:"Kaleci",DF:"Defans",OS:"Orta saha",FV:"Forvet"};
 const QUOTA={KL:2,DF:6,OS:6,FV:4}, NEED={KL:1,DF:4,OS:4,FV:2};
-const KEY="baskan_superlig_v4", DBKEY="baskan_kadro_v3";
+const KEY="baskan_avrupa_v1", DBKEY="baskan_kadro_avrupa_v2";
 const MONTHS=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const WD=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
-// Avrupa rakip havuzları [isim, güç]
-const POOL={
-UCL:[["Real Madrid",88],["Manchester City",87],["Bayern München",87],["Arsenal",87],["Paris Saint-Germain",87],["Barcelona",87],["Liverpool",86],["Inter",85],["Atlético Madrid",84],["Napoli",82],["Juventus",82],["Borussia Dortmund",82],["Manchester United",81],["Aston Villa",81],["Leipzig",81],["Stuttgart",80],["Benfica",80],["Sporting CP",80],["Roma",80],["Villarreal",80],["Porto",79],["PSV Eindhoven",79],["Real Betis",79],["Como",79],["Lille",79],["Feyenoord",78],["Lens",78],["Club Brugge",77],["Bodø/Glimt",76],["Shakhtar Donetsk",75],["Slavia Praha",75],["AEK Athens",74],["LASK",72],["Viking",70],["Sabah",69]],
-UEL:[["Tottenham",81],["Marseille",80],["Lazio",79],["Olympique Lyon",79],["Eintracht Frankfurt",79],["Fiorentina",78],["Real Sociedad",78],["Freiburg",78],["Ajax",78],["Sevilla",77],["Olympiacos",76],["AZ Alkmaar",76],["Braga",76],["Rangers",75],["Celtic",75],["PAOK",75],["Salzburg",75],["Crvena Zvezda",74],["Dinamo Zagreb",73],["Young Boys",73],["Midtjylland",73],["Ferencváros",72],["Utrecht",72],["Viktoria Plzeň",72],["Ludogorets",71],["FCSB",70],["Malmö",70]],
-UECL:[["Strasbourg",77],["Rayo Vallecano",76],["Mainz",75],["Sparta Praha",73],["Anderlecht",73],["Copenhagen",73],["Gent",72],["Legia Warszawa",71],["Lech Poznań",70],["Rapid Wien",70],["Brøndby",70],["Partizan",70],["Jagiellonia",69],["Hearts",68],["Omonia",68],["AEK Larnaca",68],["Rosenborg",68],["Slovan Bratislava",67],["Djurgården",67],["Lausanne",67],["Celje",66],["HJK",64],["Shamrock Rovers",64]]};
 const CNAME={UCL:"Şampiyonlar Ligi",UEL:"Avrupa Ligi",UECL:"Konferans Ligi"};
+const CSHORT={UCL:"ŞL",UEL:"AL",UECL:"KL"};
+const COMPS=["UCL","UEL","UECL"];
 const MONEY={UCL:{base:18.6,w:2.1,d:0.7,KPO:1,R16:11,QF:12.5,SF:15,F:18.5,win:6.5,PO:5},UEL:{base:4.3,w:0.45,d:0.15,KPO:0.3,R16:1.75,QF:2.5,SF:4,F:7,win:6,PO:0.5},UECL:{base:3.2,w:0.4,d:0.13,KPO:0.2,R16:0.8,QF:1.3,SF:2.5,F:4,win:3,PO:0.4}};
 const STG={PO:"Play-off",L:"Lig aşaması",KPO:"Son 16 play-off",R16:"Son 16",QF:"Çeyrek final",SF:"Yarı final",F:"Final"};
-const LOWER=[["Sakaryaspor",62],["Bandırmaspor",62],["Manisa FK",61],["Iğdır FK",61],["Esenler Erokspor",62],["Keçiörengücü",60],["Bodrum FK",63],["Sivasspor",63],["Antalyaspor",65],["Kayserispor",64],["Fatih Karagümrük",64],["Pendikspor",62],["Boluspor",60],["Ankaragücü",60],["Bursaspor",59],["Adana Demirspor",58]];
+// oyunda ligi olmayan ülkelerin kulüpleri (Avrupa kupalarında boş yerleri doldurur)
+const EXTRA=[["Bodø/Glimt",76],["Red Bull Salzburg",75],["Shakhtar Donetsk",75],["Slavia Praha",75],["Crvena Zvezda",74],["Young Boys",73],["Copenhagen",73],["Midtjylland",73],["Dinamo Zagreb",73],["Sparta Praha",73],["Sturm Graz",72],["Basel",72],["Viktoria Plzeň",72],["Qarabağ",72],["Ferencváros",72],["Legia Warszawa",71],["Ludogorets",71],["Maccabi Tel Aviv",71],["Dynamo Kyiv",71],["Pafos",71],["Rapid Wien",70],["LASK",70],["Lech Poznań",70],["Brøndby",70],["Molde",70],["Malmö",70],["Partizan",70],["FCSB",70],["Jagiellonia",69],["Raków Częstochowa",69],["Nordsjælland",69],["Brann",69],["Viking",69],["Servette",69],["Lugano",69],["Hajduk Split",69],["Maccabi Haifa",69],["Sabah",69],["Häcken",68],["Rosenborg",68],["Rijeka",68],["CFR Cluj",68],["APOEL",68],["Omonia",68],["AEK Larnaca",68],["Hapoel Be'er Sheva",68],["Baník Ostrava",68],["Djurgården",67],["Hammarby",67],["Lausanne",67],["Slovan Bratislava",67],["Universitatea Craiova",67],["Polissya",67],["Celje",66],["Olimpija",66],["Osijek",66],["TSC Bačka Topola",66],["Puskás Akadémia",66],["CSKA Sofia",66],["Levski Sofia",66],["Aris Limassol",66],["Kairat",66],["Maribor",65],["Zrinjski",65],["Astana",65],["Noah",64],["Sheriff",64],["HJK",64],["Shamrock Rovers",64],["Spartak Trnava",64],["Shkëndija",63],["Drita",62],["Breiðablik",62],["Víkingur",62],["KuPS",62],["Žalgiris",62],["RFS",62],["Dinamo Tbilisi",62],["Shelbourne",62],["Egnatia",61],["Flora",60],["Budućnost",60],["The New Saints",60],["Hamrun Spartans",59],["KÍ Klaksvík",59],["Larne",58],["Differdange",58],["Lincoln Red Imps",58],["Inter d'Escaldes",55],["Virtus",52]];
+const LOWERS={TUR:[["Sakaryaspor",62],["Bandırmaspor",62],["Manisa FK",61],["Iğdır FK",61],["Esenler Erokspor",62],["Keçiörengücü",60],["Bodrum FK",63],["Sivasspor",63],["Antalyaspor",65],["Kayserispor",64],["Fatih Karagümrük",64],["Pendikspor",62],["Boluspor",60],["Ankaragücü",60],["Bursaspor",59],["Adana Demirspor",58]],
+ ENG:[["Leicester City",72],["Southampton",72],["Burnley",71],["West Ham United",74],["Wolverhampton",73],["Sheffield United",68],["Middlesbrough",68],["Norwich City",67]],
+ ESP:[["Las Palmas",70],["Valladolid",69],["Leganés",69],["Mallorca",72],["Girona",73],["Real Zaragoza",65],["Sporting Gijón",66],["Real Oviedo",68]],
+ ITA:[["Empoli",70],["Hellas Verona",71],["Pisa",70],["Cremonese",70],["Palermo",68],["Sampdoria",66],["Bari",64],["Spezia",66]],
+ GER:[["Heidenheim",71],["St. Pauli",71],["Wolfsburg",74],["Holstein Kiel",69],["Hertha BSC",68],["Fortuna Düsseldorf",67],["Kaiserslautern",67],["Hannover 96",68]],
+ FRA:[["Nantes",72],["Montpellier",68],["Saint-Étienne",69],["Reims",70],["Metz",68],["Caen",64],["Bordeaux",62],["Guingamp",64]],
+ POR:[["Boavista",64],["Farense",63],["Chaves",62],["Tondela",63],["Leixões",60]],NED:[["Almere City",65],["RKC Waalwijk",65],["Roda JC",62],["Vitesse",61],["De Graafschap",62]],
+ BEL:[["Dender",63],["RWDM",62],["Eupen",61],["Lierse",60]],SCO:[["Ross County",62],["Livingston",62],["Partick Thistle",60],["Raith Rovers",58]],GRE:[["Lamia",61],["Panserraikos",60],["Ionikos",59],["Kallithea",58]]};
+
+// ---------- ligler ve kulüpler (Süper Lig + Avrupa) ----------
+const LGS=[{id:"TUR",n:"Süper Lig",c:"Türkiye",cup:"Türkiye Kupası",fed:"TFF",ref:"MHK",rel:3,np:"tr",al:[["UCL","L"],["UCL","PO"],["UEL","L"],["UEL","PO"],["UECL","PO"]],big:4},...LGX];
+TEAMS.forEach(t=>t[9]=0);TEAMS.push(...TEAMSX);NAMED.push(...NAMEDX);
+const LGT=LGS.map((l,li)=>TEAMS.map((t,i)=>i).filter(i=>TEAMS[i][9]===li));
 const INIT_EURO={0:["UCL","L"],1:["UCL","PO"],2:["UCL","PO"],3:["UEL","L"],4:["UECL","PO"]};
+function lgOfIdx(i){return TEAMS[i][9];}
+function isBig(i){const l=lgOfIdx(i);return LGT[l].indexOf(i)<LGS[l].big;}
+function expLabel(e){return e===1?"Şampiyonluk":e===3?"İlk 3":e===4?"İlk 4":e===8?"İlk 8":"Ligde kalmak";}
+function myLg(){return me().lg;}
+function LGme(){return LGS[myLg()];}
+function lgName(l){return LGS[l??myLg()].n;}
+function cupName(){return LGme().cup;}
+function fedName(){return LGme().fed;}
+function refName(){return LGme().ref;}
+function coachFor(i){if(i<18)return COACH[i];const np=LGS[lgOfIdx(i)].np;return[rname(np),clamp(Math.round((TEAMS[i][1]-62)/2.6),2,9)];}
 
 // ---------- yardımcılar ----------
 const KUR=55; // 1 € ≈ 55 TL (Aralık 2026)
 const tl=v=>Math.round(v).toLocaleString("tr-TR")+" TL";
-function pE(){return S.pt/KUR;}
+function isTR(){return S&&me().lg===0;}
+function pE(){return isTR()?S.pt/KUR:S.pt;}
+function priceTxt(v){return isTR()?tl(v):`${Math.round(v)} €`;}
 const R=Math.random, ri=(a,b)=>a+Math.floor(R()*(b-a+1)), pick=a=>a[Math.floor(R()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const r2=v=>Math.round(v*100)/100;
 const M=v=>(v<0?"-":"")+(Math.abs(v)>=10?Math.abs(v).toFixed(1):Math.abs(v).toFixed(2)).replace(".",",")+" M€";
@@ -275,14 +304,14 @@ let S=null, DB=null, tab="ana", uid=1, Q=[], auto=null, calM=null;
 const salFor=r=>r2(0.05*Math.exp((r-60)/6));
 const coachSal=r=>r2(0.1*Math.exp(r/2.2));
 function value(p){const f=p.a<=21?1.6:p.a<=24?1.4:p.a<=28?1.15:p.a<=30?0.9:p.a<=32?0.55:0.3;return Math.max(0.05,r2(salFor(p.r)*4.5*f));}
-function rname(){return R()<0.62?pick(TRF)+" "+pick(TRL):pick(FRF)+" "+pick(FRL);}
+function rname(np){const pool=NP[np||(S?LGme().np:"tr")]||NP.tr;return R()<0.62?pick(pool[0])+" "+pick(pool[1]):pick(FRF)+" "+pick(FRL);}
 function nid(){return S?++S.nid:++uid;}
-const blank=()=>({a:0,g:0,as:0,la:0,lg:0,las:0});
+const blank=()=>({a:0,g:0,as:0,la:0,lg:0,las:0,eg:0,ea:0,eas:0});
 function mkP(n,p,r,a,pot){r=clamp(Math.round(r),40,95);return{id:nid(),n,p,r,a,sal:salFor(r),pot:pot??(a<=21?ri(2,10):0),dl:0,st:blank(),car:{a:0,g:0,as:0}};}
-function genP(p,r,a){return mkP(rname(),p,r,a);}
-function fillSquad(sq,str){for(const p in QUOTA){let have=sq.filter(x=>x.p===p).length;
-  while(have<QUOTA[p]){sq.push(genP(p,have<NEED[p]?str+ri(-2,2):str+ri(-10,-3),have<NEED[p]?ri(23,31):ri(18,33)));have++;}}return sq;}
-function buildSquad(i){return fillSquad(NAMED[i].map(x=>mkP(x[0],x[1],x[2],x[3])),TEAMS[i][1]);}
+function genP(p,r,a,np){return mkP(rname(np),p,r,a);}
+function fillSquad(sq,str,np){for(const p in QUOTA){let have=sq.filter(x=>x.p===p).length;
+  while(have<QUOTA[p]){sq.push(genP(p,have<NEED[p]?str+ri(-2,2):str+ri(-10,-3),have<NEED[p]?ri(23,31):ri(18,33),np));have++;}}return sq;}
+function buildSquad(i){return fillSquad(NAMED[i].map(x=>mkP(x[0],x[1],x[2],x[3])),TEAMS[i][1],LGS[lgOfIdx(i)].np);}
 function xiOf(sq){const xi=[];for(const p in NEED){const l=sq.filter(x=>x.p===p).sort((a,b)=>b.r-a.r).slice(0,NEED[p]);xi.push(...l);for(let i=l.length;i<NEED[p];i++)xi.push({r:42,ph:1});}return xi;}
 function avgXI(sq){const xi=xiOf(sq);return xi.reduce((s,p)=>s+p.r,0)/xi.length;}
 function sqValue(sq){return sq.reduce((s,p)=>s+value(p),0);}
@@ -291,85 +320,197 @@ function mySq(){return me().sq;}
 function depth(sq){return sq.length<16?-(16-sq.length)*0.5:0;}
 function myStr(withBonus=true){return avgXI(mySq().filter(avail))+(S.coach.r-5)*0.5+depth(mySq())+(withBonus?S.bonus:0);}
 function strOf(i){return i===S.club?myStr():avgXI(S.teams[i].sq)+0.5+depth(S.teams[i].sq);}
-function table(){return S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);}
+function table(l){l=l??myLg();return S.teams.map((t,i)=>({...t,i})).filter(t=>t.lg===l).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);}
 function myPos(){return table().findIndex(t=>t.i===S.club)+1;}
+function lgSize(l){return LGT[l??myLg()].length;}
 function played(){const t=me();return t.w+t.d+t.l;}
 function wagesYr(){return mySq().reduce((s,p)=>s+p.sal,0)+S.coach.sal;}
 function inWin(n){const m=Mo(n),d=Da(n);return(m===6&&d>=22)||m===7||m===8||(m===9&&d<=4)||m===1||(m===2&&d<=5);}
 function windowOpen(){return inWin(S.day);}
 function intlBreak(n){const m=Mo(n),d=Da(n);return(m===9&&d>=21)||(m===10&&d<=6)||(m===11&&d>=9&&d<=17)||(m===3&&d>=22&&d<=30);}
 function news(t){S.news.unshift({d:S.day,t,fid:S.curF||undefined});S.news=S.news.slice(0,40);}
-let SLOT=1,pickMode=false;
+let SLOT=1,pickMode=false,pickLg=0;
 const skey=i=>`${KEY}_s${i}`;
-function save(){if(!S)return;S.slot=SLOT;try{localStorage.setItem(skey(SLOT),JSON.stringify(S));}catch(e){}}
-function migrateSaves(){try{const old=localStorage.getItem(KEY);if(old&&!localStorage.getItem(skey(1))){localStorage.setItem(skey(1),old);}if(old)localStorage.removeItem(KEY);}catch(e){}}
-function slotInfo(i){try{const raw=localStorage.getItem(skey(i));if(!raw)return null;const d=JSON.parse(raw);if(!d||d.day==null)return null;
-  return{club:d.teams[d.club].n,c1:d.teams[d.club].c1,c2:d.teams[d.club].c2,ab:d.teams[d.club].ab,day:d.day,y:d.y,tro:(d.trophies||[]).length,over:!!d.over,pos:d.teams?d.teams.map((t,k)=>({...t,k})).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)).findIndex(t=>t.k===d.club)+1:0,pl:d.teams[d.club].w+d.teams[d.club].d+d.teams[d.club].l};}catch(e){return null;}}
+function save(){if(!S)return;S.slot=SLOT;try{localStorage.setItem(skey(SLOT),JSON.stringify(S));S.saveErr=0;}catch(e){if(!S.saveErr){S.saveErr=1;setTimeout(()=>openModal(`<h2>Kayıt yapılamadı</h2><p>Telefonun tarayıcı hafızası dolu. Kullanmadığın bir kariyeri ana menüden silersen kayıt yeniden çalışır.</p><button class="btn pri" data-a="closeModal">Tamam</button>`),50);}}}
+function migrateSaves(){}
+function slotInfo(i){try{const raw=localStorage.getItem(skey(i));if(!raw)return null;const d=JSON.parse(raw);if(!d||d.day==null)return null;const t=d.teams[d.club];
+  const lt=d.teams.map((x,k)=>({...x,k})).filter(x=>x.lg===t.lg).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga));
+  return{club:t.n,c1:t.c1,c2:t.c2,ab:t.ab,lg:LGS[t.lg].n,day:d.day,y:d.y,tro:(d.trophies||[]).length,over:!!d.over,pos:lt.findIndex(x=>x.k===d.club)+1,pl:t.w+t.d+t.l};}catch(e){return null;}}
 function loadSlot(i){SLOT=+i;try{S=JSON.parse(localStorage.getItem(skey(SLOT)));}catch(e){S=null;}if(S&&S.day==null)S=null;if(S&&S.fx)S.fx.forEach(f=>{if(f.hid)f.hid=false;});
-  if(S){S.media??=50;S.inv??={};S.invNew??={};if(S.pt==null)S.pt=Math.round((S.price||20)*KUR/50)*50;S.tff??=60;S.heads??=[];S.ban??=0;}Q=[];calM=null;tab="ana";pickMode=false;render();scrollTo(0,0);}
+  if(S){S.media??=50;S.inv??={};S.invNew??={};S.tff??=60;S.heads??=[];S.ban??=0;}Q=[];calM=null;tab="ana";pickMode=false;render();scrollTo(0,0);}
 function newCareer(){const info=[1,2,3].map(slotInfo);const empty=[1,2,3].find(i=>!info[i-1]);
   if(empty&&!info.some(Boolean)){SLOT=empty;pickMode=true;render();scrollTo(0,0);return;}
   if(empty){openModal(`<h2>Yeni kariyer</h2><p>Yeni kariyer ${empty}. yuvada başlayacak. Diğer kayıtlı kariyerlerin silinmez, istediğin zaman onlara dönebilirsin.</p><div class="choices"><button class="btn pri" data-a="pickSlot" data-v="${empty}">Devam et, takım seç</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`);return;}
   openModal(`<h2>Yuvalar dolu</h2><p>3 kariyer yuvası da dolu. Yeni kariyer için birinin üzerine yazman gerekiyor. Hangisi silinsin?</p><div class="choices">${[1,2,3].map(i=>{const x=info[i-1];return`<button class="btn" data-a="overSlot" data-v="${i}">${i}. yuva: ${esc(x.club)} · ${fds(x.day)} ${Y(x.day)}</button>`;}).join("")}<button class="btn" data-a="closeModal">Vazgeç</button></div>`);}
 function overSlot(i){const x=slotInfo(+i);openModal(`<h2>Emin misin?</h2><p><b>${esc(x.club)}</b> kariyerin (${fd(x.day)}${x.tro?`, ${x.tro} kupa`:""}) kalıcı olarak silinecek.</p><div class="choices"><button class="btn red" data-a="pickSlot" data-v="${i}">Evet, sil ve yeni kariyer başlat</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`);}
 function delSlot(i){const x=slotInfo(+i);openModal(`<h2>Kariyeri sil</h2><p><b>${esc(x.club)}</b> kariyeri (${fd(x.day)}) kalıcı olarak silinecek. Emin misin?</p><div class="choices"><button class="btn red" data-a="delSlotDo" data-v="${i}">Evet, sil</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`);}
-function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB));}catch(e){}}
-function loadDB(){try{const d=JSON.parse(localStorage.getItem(DBKEY));if(Array.isArray(d)&&d.length===18)return d;}catch(e){}return null;}
-function ensureDB(){if(!DB)DB=loadDB()||TEAMS.map((t,i)=>buildSquad(i));return DB;}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB.map(sq=>sq.map(p=>[p.n,p.p,p.r,p.a]))));}catch(e){}}
+function loadDB(){try{const d=JSON.parse(localStorage.getItem(DBKEY));if(Array.isArray(d)&&d.length===TEAMS.length)return d.map(sq=>sq.map(x=>Array.isArray(x)?{n:x[0],p:x[1],r:x[2],a:x[3]}:x));}catch(e){}return null;}
+function ensureDB(){if(!DB){const b=loadDB();DB=b?b.map(sq=>sq.map(p=>mkP(p.n,p.p,p.r,p.a))):TEAMS.map((t,i)=>buildSquad(i));}return DB;}
 function formBonus(){return S.form.slice(-5).reduce((s,f)=>s+(f==="G"?0.03:f==="M"?-0.03:0),0);}
 function attendance(mult=1){const t=me();const demand=clamp((0.3+S.fan/130+formBonus())*mult,0.15,1.2);return Math.round(t.cap*clamp(demand*Math.pow(t.fair/pE(),0.8),0.1,1));}
 function pois(l){const L=Math.exp(-l);let k=0,p=1;do{k++;p*=R();}while(p>L);return k-1;}
 function simGoals(h,a,neutral){const d=(h-a+(neutral?0:3.5))/16;return[pois(1.3*Math.exp(d)),pois(1.1*Math.exp(-d))];}
 function makeFixtures(n){let ids=[...Array(n).keys()];const rounds=[];
   for(let r=0;r<n-1;r++){const rd=[];for(let i=0;i<n/2;i++){const a=ids[i],b=ids[n-1-i];rd.push((r+i)%2===0?[a,b]:[b,a]);}rounds.push(rd);ids=[ids[0],ids[n-1],...ids.slice(1,n-1)];}
-  rounds.sort(()=>R()-0.5);return rounds.concat(rounds.map(rd=>rd.map(([a,b])=>[b,a])));}
+  rounds.sort(()=>R()-0.5);const all=rounds.concat(rounds.map(rd=>rd.map(([a,b])=>[b,a])));return n<=12?all.concat(rounds.map(rd=>rd.map(x=>R()<0.5?x:[x[1],x[0]]))):all;}
 function fin(k,v){const m=Y(S.day)*100+Mo(S.day);if(!S.fin||S.fin.m!==m){S.prevFin=S.fin;S.fin={m,bilet:0,yayin:0,avrupa:0,kupa:0,maas:0,gider:0,transfer:0,yatirim:0,bagis:0,feda:0};}S.fin[k]=r2((S.fin[k]||0)+v);S.sf=S.sf||{};S.sf[k]=r2((S.sf[k]||0)+v);S.money=r2(S.money+v);}
 
 // ---------- takvim kurulumu ----------
-// lig haftaları: Cuma başlangıçlı, milli aralar ve devre arası atlanır
-function leagueFridays(y){
-  let d=DY(y,8,12);while(Wd(d)!==5)d++;const out=[];
+function leagueFridays(y,st){ // Süper Lig'in gerçek takvimi
+  let d=st||DY(y,8,12);while(Wd(d)!==5)d++;const s0=d;const out=[];
   while(out.length<34){const m=Mo(d),dd=Da(d);
     const skip=(m===9&&dd>=22)||(m===10&&dd<=8)||(m===11&&dd>=9&&dd<=19)||(m===12&&dd>=22)||(m===1&&dd<=14)||(m===3&&dd>=22);
     if(!skip)out.push(d);d+=7;}
+  if(out[33]>DY(y+1,5,22)&&s0>DY(y,7,25))return leagueFridays(y,s0-7);
   return out;
 }
+function nearWd(n,w){while(Wd(n)!==w)n++;return n;}
+// diğer ligler: hafta sonları (Cuma bazlı), gerekirse hafta içi turlar; kış arası lige göre değişir
+function leagueDays(l,y,rounds){
+  if(l===0)return leagueFridays(y).map(d=>({f:d}));
+  const id=LGS[l].id;let d=nearWd(DY(y,8,7),5);const end=DY(y+1,5,22);const c=[];
+  for(;d<=end;d+=7){const m=Mo(d),dd=Da(d);
+    const intl=(m===9&&dd>=22)||(m===10&&dd<=8)||(m===11&&dd>=9&&dd<=19)||(m===3&&dd>=22);
+    const wb=id==="ENG"?false:id==="GER"?((m===12&&dd>=22)||(m===1&&dd<=9)):((m===12&&dd>=24)||(m===1&&dd<=3));
+    if(!intl&&!wb)c.push(d);}
+  let out=c.map(f=>({f}));
+  if(out.length>rounds){const k=[];for(let i=0;i<rounds;i++)k.push(out[Math.round(i*(out.length-1)/(rounds-1))]);out=k;}
+  const mids=[nearWd(DY(y,10,28),3),nearWd(DY(y,12,16),3),nearWd(DY(y+1,1,6),3),nearWd(DY(y,12,30),3),nearWd(DY(y+1,2,3),3),nearWd(DY(y+1,5,12),3)];
+  let mi=0;while(out.length<rounds&&mi<mids.length){out.push({f:mids[mi++],mid:1});}
+  while(out.length<rounds)out.push({f:out[out.length-1].f+7});
+  return out.sort((a,b)=>a.f-b.f);
+}
 function wk(y,m,d){return monday(DY(y,m,d));}
-// Avrupa haftaları (2026-27 UEFA takvimine göre, sonraki yıllar aynı haftalara kaydırılır)
 function euroWeeks(y){const n=y+1;return{PO:[wk(y,8,18),wk(y,8,25)],L:[wk(y,9,8),wk(y,10,13),wk(y,10,20),wk(y,11,3),wk(y,11,24),wk(y,12,8),wk(n,1,19),wk(n,1,26)],
   KPO:[wk(n,2,16),wk(n,2,23)],R16:[wk(n,3,9),wk(n,3,16)],QF:[wk(n,4,6),wk(n,4,13)],SF:[wk(n,4,27),wk(n,5,4)],F:{UCL:DY(n,6,5),UEL:DY(n,5,26),UECL:DY(n,5,19)}};}
-function euroDay(comp,mon,i){return comp==="UCL"?mon+(i%2?2:1):mon+3;}
+function euroDay(c,mon,i){return c==="UCL"?mon+(i%2?2:1):mon+3;}
 function cupDates(y){const n=y+1;return{R4:wk(y,12,1)+2,R5:wk(y,12,22)+2,R16:wk(n,1,13)+2,QF:wk(n,2,10)+2,SF1:wk(n,3,3)+2,SF2:wk(n,4,21)+2,F:DY(n,5,29)};}
 
-function buildSeason(y,euro){
-  S.sfPrev=S.sf&&Object.keys(S.sf).length?S.sf:S.sfPrev;S.sf={};S.sfY=y;
-  const fr=leagueFridays(y);S.y=y;S.fix=makeFixtures(18);S.lgFri=fr;S.fx=S.fx?S.fx.filter(f=>f.d>=DY(y,6,1)&&f.y===y):[];
-  S.euro=euro?{comp:euro[0],stage:euro[1],pts:0,gp:0,alive:true,res:null,opp:[]}:null;
-  S.cup={alive:true,round:null,winner:null};
-  // Avrupa takvimi
-  if(S.euro)scheduleEuro(S.euro.stage);
-  // kupa: Avrupa'da oynayan 5. turdan, diğerleri 4. turdan girer
-  const cd=cupDates(y);S.cupD=cd;addCup(S.euro?"R5":"R4");
-  // lig: Perşembe Avrupa maçı varsa Pazar, yoksa Cumartesi/Pazar
-  S.lgDay=fr.map((f,r)=>{const thu=S.fx.some(x=>x.t==="E"&&x.d===f-1);return f+(thu?2:R()<0.5?1:2);});
-  S.fix.forEach((rd,r)=>{const [h,a]=rd.find(m=>m.includes(S.club));S.fx.push({y,d:S.lgDay[r],t:"L",r,h:h===S.club,oi:h===S.club?a:h,g:null});});
+function buildSeason(y,quals){
+  S.sfPrev=S.sf&&Object.keys(S.sf).length?S.sf:S.sfPrev;S.sf={};S.sfY=y;S.y=y;S.seEnd=0;
+  S.fx=S.fx?S.fx.filter(f=>f.y===y):[];
+  // tüm liglerin fikstürü
+  S.LF=LGS.map((L0,l)=>{const ids=shuffle(LGT[l].slice());const fx=makeFixtures(ids.length).map(rd=>rd.map(([a,b])=>[ids[a],ids[b]]));const days=leagueDays(l,y,fx.length);
+    return{fix:fx,days:days.map(x=>x.f+(x.mid?0:1)),mid:days.map(x=>!!x.mid)};});
+  // Avrupa
+  euroSetup(y,quals);
+  S.cup={alive:true,round:null,winner:null};const cd=cupDates(y);S.cupD=cd;addCup(S.euro?"R5":"R4");
+  // bizim lig maçlarımız: Perşembe Avrupa maçı varsa Pazar'a kayar
+  const ml=myLg(),LF=S.LF[ml];
+  LF.fix.forEach((rd,r)=>{const [h,a]=rd.find(m2=>m2.includes(S.club));let d=LF.days[r];
+    if(!LF.mid[r]){const fri=d-1;const thu=euroMine(fri-1);d=fri+(thu?2:R()<0.5?1:2);}
+    if(S.fx.some(x=>x.d===d))d=freeDay(d);S.fx.push({y,d,t:"L",r,h:h===S.club,oi:h===S.club?a:h,g:null});LF.days[r]=d;});
   S.fx.sort((a,b)=>a.d-b.d);
 }
-function poolOpp(comp,stage){const p=POOL[comp];const strong=stage==="SF"||stage==="F"||stage==="QF";
-  const c=strong?p.slice(0,Math.ceil(p.length/2)):p;let o;let n=0;do{o=pick(c);n++;}while(S.euro.opp.includes(o[0])&&n<20);S.euro.opp.push(o[0]);return{n:o[0],s:o[1]+ri(-1,1)};}
-function scheduleEuro(stage){
-  const e=S.euro,W=euroWeeks(S.y);
-  if(stage==="PO"){const o=poolOpp(e.comp,"PO");W.PO.forEach((w,i)=>S.fx.push({y:S.y,d:euroDay(e.comp==="UCL"?"UCL":"X",w,i),t:"E",comp:e.comp,stage:"PO",leg:i+1,h:i===1,on:o.n,os:o.s,g:null}));}
-  else if(stage==="L"){W.L.forEach((w,i)=>{const o=poolOpp(e.comp,"L");S.fx.push({y:S.y,d:i===7&&e.comp==="UCL"?w+2:euroDay(e.comp,w,i),t:"E",comp:e.comp,stage:"L",leg:i+1,h:i%2===0,on:o.n,os:o.s,g:null});});}
-  else if(stage==="F"){const o=poolOpp(e.comp,"F");S.fx.push({y:S.y,d:W.F[e.comp],t:"E",comp:e.comp,stage:"F",leg:1,h:false,neutral:true,on:o.n,os:o.s,g:null});}
-  else{const o=poolOpp(e.comp,stage);W[stage].forEach((w,i)=>S.fx.push({y:S.y,d:euroDay(e.comp,w,i),t:"E",comp:e.comp,stage,leg:i+1,h:i===1,on:o.n,os:o.s,g:null}));}
-  e.stage=stage;S.fx.sort((a,b)=>a.d-b.d);
+function euroMine(d){return S.fx.some(x=>x.t==="E"&&x.d===d);}
+
+// ---------- Avrupa kupaları (tüm maçlar simüle edilir) ----------
+function pidName(p){return p>=0?S.teams[p].n:S.ext[-p-1].n;}
+function pidStr(p){return p>=0?strOf(p):S.ext[-p-1].s;}
+function pidLg(p){return p>=0?LGS[S.teams[p].lg].c:"Diğer";}
+function addExt(x){S.ext.push({n:x[0],s:x[1]});return -S.ext.length;}
+function euroSetup(y,quals){
+  S.ext=[];const E={};COMPS.forEach(c=>E[c]={c,L:[],PO:[],m:[],lt:null,stage:"PO",seed:[],champ:null,done:{}});
+  quals.forEach(([p,c,s])=>{if(!E[c][s].includes(p))E[c][s].push(p);});
+  const used=new Set();const pool=shuffle(EXTRA.slice());
+  const filler=(lo,hi)=>{let x=pool.find(e=>!used.has(e[0])&&e[1]>=lo&&e[1]<=hi)||pool.find(e=>!used.has(e[0]));if(!x)x=[`Kulüp ${used.size+1}`,60];used.add(x[0]);return addExt(x);};
+  const uclT=36-E.UCL.L.length,uelT=Math.max(0,36-E.UEL.L.length-uclT),ueclT=Math.max(0,36-E.UECL.L.length-uelT);
+  const W=euroWeeks(y);
+  [["UCL",uclT,69,76],["UEL",uelT,65,72],["UECL",ueclT,52,69]].forEach(([c,t,lo,hi])=>{const e=E[c];
+    while(e.PO.length<2*t)e.PO.push(filler(lo,hi));
+    while(e.PO.length>2*t){const w=e.PO.sort((a,b)=>pidStr(b)-pidStr(a)).pop();const lower={UCL:"UEL",UEL:"UECL"}[c];if(lower)E[lower].L.push(w);}
+    const srt=[...e.PO].sort((a,b)=>pidStr(b)-pidStr(a));
+    for(let i=0;i<t;i++){const a=srt[i],b=srt[2*t-1-i];
+      e.m.push({st:"PO",leg:1,d:euroDay(c==="UCL"?"UCL":"X",W.PO[0],0),h:b,a,g:null});
+      e.m.push({st:"PO",leg:2,d:euroDay(c==="UCL"?"UCL":"X",W.PO[1],1),h:a,a:b,g:null});}
+    if(!t)e.stage="L";});
+  S.EU=E;
+  const mine=quals.find(q=>q[0]===S.club);
+  S.euro=mine?{comp:mine[1],stage:mine[2],pts:0,gp:0,alive:true,res:null}:null;
+  euroLinkMine();
+  if(COMPS.every(c=>!E[c].m.length))buildLeaguePhases();
 }
+// bizim Avrupa maçlarımızı takvime ekle
+function euroLinkMine(){COMPS.forEach(c=>{S.EU[c].m.forEach((m,k)=>{if(m.my)return;if(m.h!==S.club&&m.a!==S.club)return;m.my=1;
+  const opp=m.h===S.club?m.a:m.h;const o=opp>=0?{oi:opp}:{on:pidName(opp),os:S.ext[-opp-1].s};
+  S.fx.forEach(x=>{if(!x.g&&x.t!=="E"&&x.d===m.d)x.d+=1;});S.fx.push({y:S.y,d:m.d,t:"E",comp:c,stage:m.st,leg:m.leg,h:m.h===S.club&&!m.neutral,neutral:!!m.neutral,...o,ci:k,g:null});});});
+  S.fx.sort((a,b)=>a.d-b.d);}
+function euroPair(list){ // 8 maç günü, herkes 8 farklı rakip, 4 iç 4 dış saha
+  const n=list.length;for(let tries=0;tries<200;tries++){const opp=list.map(()=>new Set()),home=list.map(()=>0),rounds=[];let ok=true;
+    for(let r=0;r<8&&ok;r++){const free=shuffle([...Array(n).keys()]);const rd=[];
+      while(free.length){const a=free.shift();const j=free.findIndex(b=>!opp[a].has(b));if(j<0){ok=false;break;}const b=free.splice(j,1)[0];opp[a].add(b);opp[b].add(a);
+        const aH=home[a]<4&&(home[b]>=4||home[a]<=home[b]);if(aH){home[a]++;rd.push([a,b]);}else{home[b]++;rd.push([b,a]);}}
+      rounds.push(rd);}
+    if(ok)return rounds.map(rd=>rd.map(([a,b])=>[list[a],list[b]]));}
+  return null;}
+function buildLeaguePhases(){const W=euroWeeks(S.y);
+  COMPS.forEach(c=>{const e=S.EU[c];if(e.lt)return;
+    const used=new Set(Object.values(S.EU).flatMap(x=>x.L.concat(x.PO).filter(p=>p<0).map(p=>S.ext[-p-1].n)));
+    while(e.L.length<36){const x=shuffle(EXTRA.slice()).find(z=>!used.has(z[0]));used.add(x[0]);e.L.push(addExt(x));}
+    while(e.L.length>36){e.L.sort((a,b)=>pidStr(b)-pidStr(a)).pop();}
+    e.lt=e.L.map(p=>({p,pl:0,pts:0,w:0,d:0,l:0,gf:0,ga:0}));
+    const rounds=euroPair(e.L);rounds.forEach((rd,i)=>rd.forEach(([h,a])=>e.m.push({st:"L",leg:i+1,d:i===7&&c==="UCL"?W.L[7]+2:euroDay(c,W.L[i],i),h,a,g:null})));
+    e.stage="L";});
+  euroLinkMine();
+  if(S.euro&&S.euro.alive){S.euro.stage="L";news(`${CNAME[S.euro.comp]} lig aşaması kuraları çekildi: 8 maçlık fikstürümüz belli oldu.`);}
+}
+function euroSim(day){
+  COMPS.forEach(c=>{const e=S.EU[c];let any=false;
+    e.m.forEach(m=>{if(m.d!==day)return;any=true;if(m.g||m.my)return;
+      const g=simGoals(pidStr(m.h),pidStr(m.a),m.neutral);m.g=g;
+      if(m.h>=0)creditXI(xiOf(S.teams[m.h].sq).filter(p=>!p.ph),[],g[0],false,null,0,true);
+      if(m.a>=0)creditXI(xiOf(S.teams[m.a].sq).filter(p=>!p.ph),[],g[1],false,null,1,true);});
+    if(any)euroAdvance(c);});
+}
+function ltRow(e,p){return e.lt.find(t=>t.p===p);}
+function euroSorted(e){return[...(e.lt||[])].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);}
+function tieWinner(ms){ // iki ayaklı ya da tek maçlı eşleşme
+  const a=ms[0].a,b=ms[0].h;let ga=0,gb=0;ms.forEach(m=>{if(m.h===a){ga+=m.g[0];gb+=m.g[1];}else{gb+=m.g[0];ga+=m.g[1];}});
+  if(ga!==gb)return ga>gb?[a,b,ga,gb,false]:[b,a,gb,ga,false];const w=R()<0.5?a:b;return[w,w===a?b:a,Math.max(ga,gb),Math.min(ga,gb),true];}
+function euroAdvance(c){const e=S.EU[c],st=e.stage,W=euroWeeks(S.y);
+  // lig aşaması tablosu
+  if(st==="L"){e.m.filter(m=>m.st==="L"&&m.g&&!m.cnt).forEach(m=>{m.cnt=1;const H=ltRow(e,m.h),A=ltRow(e,m.a);
+    H.pl++;A.pl++;H.gf+=m.g[0];H.ga+=m.g[1];A.gf+=m.g[1];A.ga+=m.g[0];if(m.g[0]>m.g[1]){H.w++;H.pts+=3;A.l++;}else if(m.g[0]<m.g[1]){A.w++;A.pts+=3;H.l++;}else{H.d++;A.d++;H.pts++;A.pts++;}});}
+  const cur=e.m.filter(m=>m.st===st);if(!cur.length||cur.some(m=>!m.g)||e.done[st])return;
+  e.done[st]=1;const mine=S.euro&&S.euro.comp===c&&S.euro.alive;const mo=MONEY[c];
+  const ties=()=>{const g={};cur.forEach(m=>{const k=[m.h,m.a].sort((x,y)=>x-y).join("_");(g[k]=g[k]||[]).push(m);});return Object.values(g).map(tieWinner);};
+  if(st==="PO"){const lower={UCL:"UEL",UEL:"UECL"}[c];
+    ties().forEach(([w,l,gw,gl,pen])=>{e.L.push(w);if(lower)S.EU[lower].L.push(l);
+      if(w===S.club){fin("avrupa",mo.base);news(`${CNAME[c]} lig aşamasına kaldık! Katılım payı ${M(mo.base)}.${pen?" (penaltılarla)":""}`);S.fan=clamp(S.fan+4,0,100);}
+      if(l===S.club){fin("avrupa",mo.PO);S.fan=clamp(S.fan-5,0,100);if(lower){S.euro.comp=lower;fin("avrupa",MONEY[lower].base);news(`${CNAME[c]} play-off'unda elendik${pen?" (penaltılarla)":""}, ${CNAME[lower]} lig aşamasında devam ediyoruz.`);}else{S.euro.alive=false;S.euro.res="Play-off";news("Konferans Ligi play-off'unda elendik.");}}});
+    if(COMPS.every(x=>!S.EU[x].m.some(m=>m.st==="PO"&&!m.g)))buildLeaguePhases();return;}
+  if(st==="L"){const srt=euroSorted(e);e.seed=srt.slice(0,8).map(t=>t.p);const po=srt.slice(8,24).map(t=>t.p);
+    for(let i=0;i<8;i++){const hi=po[i],lo=po[15-i];e.m.push({st:"KPO",leg:1,d:euroDay(c,W.KPO[0],0),h:lo,a:hi,g:null});e.m.push({st:"KPO",leg:2,d:euroDay(c,W.KPO[1],1),h:hi,a:lo,g:null});}
+    e.stage="KPO";
+    if(mine){const rank=srt.findIndex(t=>t.p===S.club)+1;S.euro.rank=rank;
+      if(rank<=8){fin("avrupa",mo.R16);news(`${CNAME[c]} lig aşamasını ${rank}. sırada bitirdik, doğrudan son 16!`);}
+      else if(rank<=24){fin("avrupa",mo.KPO);news(`${CNAME[c]} lig aşaması ${rank}. sırada bitti, play-off oynayacağız.`);}
+      else{S.euro.alive=false;S.euro.res=`Lig aşaması (${rank}.)`;news(`${CNAME[c]} lig aşamasında ${rank}. olduk ve elendik.`);S.fan=clamp(S.fan-4,0,100);}}
+    euroLinkMine();return;}
+  const nx={KPO:"R16",R16:"QF",QF:"SF",SF:"F"}[st];const res=ties();const winners=res.map(x=>x[0]);
+  res.forEach(([w,l,gw,gl,pen])=>{if(l===S.club&&mine){S.euro.alive=false;S.euro.res=STG[st];news(`${CNAME[c]} macerası ${STG[st]} turunda bitti${pen?" (penaltılarla)":""}.`);}
+    if(w===S.club&&mine){if(st==="F"){S.euro.alive=false;S.euro.res="Şampiyon";fin("avrupa",mo.win);S.trophies.push(`${S.y}-${String(S.y+1).slice(2)} ${CNAME[c]}`);S.fan=100;S.kongre=clamp(S.kongre+25,0,100);news(`🏆 ${CNAME[c].toUpperCase()} ŞAMPİYONU OLDUK!`);head(`${CNAME[c]} şampiyonu: ${me().n}`,"Tarihi gece, kupa müzeye geliyor.");}
+      else{fin("avrupa",mo[nx]);S.fan=clamp(S.fan+4,0,100);news(`${CNAME[c]}: ${STG[nx]} turuna yükseldik!${pen?" (penaltılarla)":""}`);}}});
+  if(st==="F"){e.champ=winners[0];e.stage="END";if(winners[0]!==S.club)news(`${CNAME[c]} şampiyonu ${pidName(winners[0])} oldu.`);return;}
+  let pairs=[];
+  if(nx==="R16"){const s=shuffle(e.seed.slice());const w=shuffle(winners.slice());for(let i=0;i<8;i++)pairs.push([s[i],w[i]]);}
+  else{const w=shuffle(winners.slice());for(let i=0;i<w.length;i+=2)pairs.push([w[i],w[i+1]]);}
+  pairs.forEach(([hi,lo])=>{if(nx==="F")e.m.push({st:"F",leg:1,d:W.F[c],h:hi,a:lo,neutral:true,g:null});
+    else{e.m.push({st:nx,leg:1,d:euroDay(c,W[nx][0],0),h:lo,a:hi,g:null});e.m.push({st:nx,leg:2,d:euroDay(c,W[nx][1],1),h:hi,a:lo,g:null});}});
+  e.stage=nx;if(mine&&S.euro.alive)S.euro.stage=nx;euroLinkMine();
+}
+// sezon sonu: yeni sezonun Avrupa katılımcıları
+function computeQuals(){const q=[];LGS.forEach((L0,l)=>{const tb=table(l);L0.al.forEach((x,k)=>{if(tb[k])q.push([tb[k].i,x[0],x[1]]);});});return q;}
+function initialQuals(){const q=[];LGS.forEach((L0,l)=>{if(l===0){Object.entries(INIT_EURO).forEach(([i,x])=>q.push([+i,x[0],x[1]]));return;}
+  LGT[l].forEach((i,k)=>{const x=L0.al[k];if(x)q.push([i,x[0],x[1]]);});});return q;}
+
 function cupOpp(round){const deep=["QF","SF1","F","R16"].includes(round);
-  if(R()<(deep?0.75:0.35)){let o;do{o=ri(0,17);}while(o===S.club);return{oi:o};}
-  const l=pick(LOWER);return{on:l[0],os:l[1]};}
-function addCup(round){const d=S.cupD[round==="SF"?"SF1":round];const o=cupOpp(round);
-  if(round==="SF"){[S.cupD.SF1,S.cupD.SF2].forEach((dd,i)=>S.fx.push({y:S.y,d:dd,t:"K",stage:"SF",leg:i+1,h:i===1,...o,g:null}));}
+  if(R()<(deep?0.75:0.35)){const pool=LGT[myLg()].filter(i=>i!==S.club);return{oi:pick(pool)};}
+  const l=pick(LOWERS[LGme().id]||LOWERS.TUR);return{on:l[0],os:l[1]};}
+function freeDay(d){const busy=x=>S.fx.some(f=>f.d===x);if(!busy(d))return d;for(const k of[1,-1,2,-2]){if(!busy(d+k)&&!busy(d+k-1)&&!busy(d+k+1))return d+k;}return busy(d+1)?d+3:d+1;}
+function addCup(round){const d=freeDay(S.cupD[round==="SF"?"SF1":round]);const o=cupOpp(round);
+  if(round==="SF"){[S.cupD.SF1,S.cupD.SF2].forEach((dd,i)=>S.fx.push({y:S.y,d:freeDay(dd),t:"K",stage:"SF",leg:i+1,h:i===1,...o,g:null}));}
   else S.fx.push({y:S.y,d,t:"K",stage:round,leg:1,h:round==="F"?false:R()<0.5,neutral:round==="F",...o,g:null});
   S.cup.round=round;S.fx.sort((a,b)=>a.d-b.d);}
 
@@ -387,39 +528,43 @@ function develop(p,share,half){
 }
 function developAll(half){S.teams.forEach((t,i)=>{const games=Math.max(1,i===S.club?S.myGames:t.w+t.d+t.l);t.sq.forEach(p=>develop(p,Math.min(1,p.st.a/games),half));});}
 function aiRebuild(i,full){
-  const t=S.teams[i];const target=t.target;let sign=0;
+  const t=S.teams[i];const target=t.target;const np=LGS[t.lg].np;let sign=0;
   if(full){t.sq=t.sq.filter(p=>!(p.a>=36||(p.a>=34&&R()<0.4)));}
   while(avgXI(t.sq)<target-1&&sign<(full?4:2)){
     let worst=null,wp=null;
     for(const p in NEED){const l=t.sq.filter(x=>x.p===p).sort((a,b)=>b.r-a.r).slice(0,NEED[p]);const m=l.length<NEED[p]?42:l[l.length-1].r;if(worst===null||m<worst){worst=m;wp=p;}}
-    t.sq.push(genP(wp,target+ri(0,4),ri(22,29)));sign++;}
-  for(const p in QUOTA){let have=t.sq.filter(x=>x.p===p).length;while(have<QUOTA[p]){t.sq.push(genP(p,target-ri(6,11),ri(17,21)));have++;}}
+    t.sq.push(genP(wp,target+ri(0,4),ri(22,29),np));sign++;}
+  for(const p in QUOTA){let have=t.sq.filter(x=>x.p===p).length;while(have<QUOTA[p]){t.sq.push(genP(p,target-ri(6,11),ri(17,21),np));have++;}}
   while(t.sq.length>26){const w=[...t.sq].sort((a,b)=>a.r-b.r)[0];t.sq=t.sq.filter(x=>x!==w);}
 }
 function genMarket(){
   const out=[];const ref=myStr(false);
-  for(let i=0;i<12;i++){const r=Math.round(58+Math.pow(R(),1.5)*28);const pl=genP(pick(["KL","DF","DF","OS","OS","FV","FV"]),r,ri(18,33));
-    pl.from=pick(["Serbest","Avrupa'dan bir kulüp","Brezilya'dan bir kulüp","1. Lig'den bir kulüp","Avrupa'dan bir kulüp"]);pl.fi=-1;
+  for(let i=0;i<8;i++){const r=Math.round(58+Math.pow(R(),1.5)*26);const pl=genP(pick(["KL","DF","DF","OS","OS","FV","FV"]),r,ri(18,33));
+    pl.from=pick(["Serbest","Güney Amerika'dan bir kulüp","Alt ligden bir kulüp","Serbest"]);pl.fi=-1;
     pl.ask=pl.from==="Serbest"?0:r2(value(pl)*(1.05+R()*0.3));out.push(pl);}
-  S.teams.forEach((t,i)=>{if(i===S.club||t.sq.length<=17)return;
-    [...t.sq].sort(()=>R()-0.5).slice(0,R()<0.5?1:2).forEach(p=>out.push({...p,from:t.n,fi:i,ask:r2(value(p)*(BIG.includes(i)?1.35:1.15)*(1+R()*0.3))}));});
+  // kendi ligimizden ve Avrupa'dan satılık oyuncular
+  const others=shuffle(S.teams.map((t,i)=>i).filter(i=>i!==S.club&&S.teams[i].sq.length>17));
+  const dom=others.filter(i=>S.teams[i].lg===myLg()).slice(0,10),eu=others.filter(i=>S.teams[i].lg!==myLg()).slice(0,26);
+  dom.concat(eu).forEach(i=>{const t=S.teams[i];const p=pick(t.sq);const mult=(strOf(i)>ref+4?1.4:1.15)*(1+R()*0.3);
+    out.push({...p,from:t.n+(t.lg!==myLg()?` (${LGS[t.lg].c})`:""),fi:i,ask:r2(value(p)*mult)});});
   out.forEach(p=>p.wage=r2(salFor(p.r)*(p.r>ref+8?1.6:1.15)));
-  return out.sort((a,b)=>b.r-a.r).slice(0,30);
+  return out.sort((a,b)=>b.r-a.r).slice(0,40);
 }
 
 // ---------- yeni oyun ----------
 function newGame(i){
-  const base=loadDB();
-  S={club:i,nid:0,bonus:0,form:[],news:[],trophies:[],seasons:1,over:null,day:DY(2026,7,1),myGames:0,money:TEAMS[i][2],fan:65,kongre:65,pt:Math.round(TEAMS[i][4]*KUR/50)*50,offerCd:0,tff:60,heads:[],ban:0,media:50,inv:{},invNew:{}};
+  const base=loadDB();const T=TEAMS[i];
+  S={club:i,nid:0,bonus:0,form:[],news:[],trophies:[],seasons:1,over:null,day:DY(2026,7,1),myGames:0,money:T[2],fan:65,kongre:65,pt:0,offerCd:0,tff:60,heads:[],ban:0,media:50,inv:{},invNew:{}};
   S.pres={start:S.day,term:DY(2029,6,15)};
   S.teams=TEAMS.map((x,k)=>{const src=base?base[k]:null;
-    const sq=src?src.map(p=>mkP(p.n,p.p,p.r,p.a,p.pot)):buildSquad(k);
-    return{n:x[0],bud:x[2],cap:x[3],fair:x[4],exp:x[5],c1:x[6],c2:x[7],ab:x[8],target:x[1],sq,pts:0,w:0,d:0,l:0,gf:0,ga:0};});
-  S.coach={n:COACH[i][0],r:COACH[i][1]};S.coach.sal=coachSal(S.coach.r);
-  S.baseIncome=r2(wagesYr()*0.45+TEAMS[i][2]*0.04);
-  S.opex=r2(0.4*TEAMS[i][3]*TEAMS[i][4]*0.75*17/1e6+0.12*TEAMS[i][2]);
-  buildSeason(2026,INIT_EURO[i]||null);S.market=genMarket();
-  news(`${TEAMS[i][0]} başkanlığına seçildin. Görev süren 3 sezon; ilk olağan seçim Haziran 2029'da. Hedef: ${EXP[TEAMS[i][5]]}.`);
+    const sq=src?src.map(p=>mkP(p.n,p.p,p.r,p.a)):buildSquad(k);
+    return{n:x[0],bud:x[2],cap:x[3],fair:x[4],exp:x[5],c1:x[6],c2:x[7],ab:x[8],lg:x[9],target:x[1],sq,pts:0,w:0,d:0,l:0,gf:0,ga:0};});
+  S.pt=isTR()?Math.round(T[4]*KUR/50)*50:T[4];
+  const C0=coachFor(i);S.coach={n:C0[0],r:C0[1]};S.coach.sal=coachSal(S.coach.r);
+  S.baseIncome=r2(wagesYr()*0.45+T[2]*0.04);
+  S.opex=r2(0.4*T[3]*T[4]*0.75*17/1e6+0.12*T[2]);
+  buildSeason(2026,initialQuals());S.market=genMarket();
+  news(`${T[0]} başkanlığına seçildin. Görev süren 3 sezon; ilk olağan seçim Haziran 2029'da. Hedef: ${expLabel(T[5])}.`);
   if(S.euro)news(`Avrupa: ${CNAME[S.euro.comp]} · ${STG[S.euro.stage]} aşamasından başlıyoruz.`);
   news("Yaz transfer dönemi açık (4 Eylül'e kadar).");
   calM=null;save();tab="ana";render();Q=[windowModal("open")];nextQ();
@@ -431,6 +576,7 @@ function lgResult(x,y,g){const A=S.teams[x],B=S.teams[y];A.gf+=g[0];A.ga+=g[1];B
   if(g[0]>g[1]){A.w++;A.pts+=3;B.l++;}else if(g[0]<g[1]){B.w++;B.pts+=3;A.l++;}else{A.d++;B.d++;A.pts++;B.pts++;}}
 function oppName(f){return f.oi!=null?S.teams[f.oi].n:f.on;}
 function oppStr(f){return f.oi!=null?strOf(f.oi):f.os;}
+function playRound(l,r){S.LF[l].fix[r].forEach(([x,y])=>{if(x===S.club||y===S.club)return;const g=simGoals(strOf(x),strOf(y));credit(S.teams[x].sq,g[0],true);credit(S.teams[y].sq,g[1],true);lgResult(x,y,g);});}
 function playMine(f){
   if(played())S.prePos=myPos();f.fid=f.fid||(S.nid=(S.nid||0)+1);f.hid=true;S.curF=f.fid;
   const L=lineup(f);f.lu=L.xi.filter(p=>!p.ph).map(p=>p.n);f.subs=L.subs.map(p=>p.n);
@@ -439,23 +585,20 @@ function playMine(f){
   if(f.oi!=null&&S.rival&&S.rival[f.oi]){if(f.h)sMe+=1;else sOp+=1;delete S.rival[f.oi];f.hot=true;}
   const g0=f.neutral?simGoals(sMe,sOp,true):f.h?simGoals(sMe,sOp):simGoals(sOp,sMe).reverse();
   const my=g0[0],th=g0[1];f.g=[my,th];
-  const evs=[];creditXI(L.xi.filter(p=>!p.ph),L.subs,my,f.t==="L",evs,0);afterLineup(L);
-  if(f.oi!=null)credit(S.teams[f.oi].sq,th,f.t==="L",evs,1);else for(let k=0;k<th;k++)evs.push({m:ri(1,90),side:1,who:f.on});
+  const evs=[];creditXI(L.xi.filter(p=>!p.ph),L.subs,my,f.t==="L",evs,0,f.t==="E");afterLineup(L);
+  if(f.oi!=null)creditXI(xiOf(S.teams[f.oi].sq).filter(p=>!p.ph),[],th,f.t==="L",evs,1,f.t==="E");else for(let k=0;k<th;k++)evs.push({m:ri(1,90),side:1,who:f.on});
   evs.sort((a,b)=>a.m-b.m);f.ev=evs;S.myGames++;
   const res=my>th?"G":my<th?"M":"B";f.res=res;S.form.push(res);S.form=S.form.slice(-10);S.bonus=0;
-  if(f.t==="L"){
-    S.fix[f.r].forEach(([x,y])=>{if(x===S.club||y===S.club)return;const g=simGoals(strOf(x),strOf(y));credit(S.teams[x].sq,g[0],true);credit(S.teams[y].sq,g[1],true);lgResult(x,y,g);});
-    f.h?lgResult(S.club,f.oi,[my,th]):lgResult(f.oi,S.club,[th,my]);
-  }
-  // taraftar ve gelir
-  const derby=f.t==="L"&&BIG.includes(S.club)&&BIG.includes(f.oi);f.derby=derby;
+  if(f.t==="L"){playRound(myLg(),f.r);f.h?lgResult(S.club,f.oi,[my,th]):lgResult(f.oi,S.club,[th,my]);}
+  if(f.t==="E"){const cm=S.EU[f.comp].m[f.ci];cm.g=(f.h||f.neutral)?[my,th]:[th,my];
+    if(cm.h!==S.club&&f.neutral)cm.g=[th,my];}
+  const derby=f.t==="L"&&isBig(S.club)&&isBig(f.oi);f.derby=derby;
   const fav=sMe>sOp+3,und=sMe<sOp-3;let df=res==="G"?3+(und?3:0):res==="B"?(fav?-2:1):-4-(fav?3:0);
   if(derby)df*=2;if(f.t==="E")df=res==="G"?4+(und?3:0):res==="M"?-2:1;
   if(f.h&&!f.neutral){const mult=f.t==="E"?1.5:f.t==="K"?0.6:1;const att=attendance(mult);const p=f.t==="E"?pE()*1.6:pE();const b=r2(att*p/1e6);fin("bilet",b);f.att=att;if(f.t==="L"&&pE()>me().fair*1.3)df-=1.5;}
   S.fan=clamp(Math.round(S.fan+df),0,100);
-  if(f.t==="E"&&f.stage==="L")euroTableStep(f);
-  if(f.t==="E"){const mo=MONEY[f.comp];if(f.stage==="L"){if(res==="G")fin("avrupa",mo.w);else if(res==="B")fin("avrupa",mo.d);S.euro.pts+=res==="G"?3:res==="B"?1:0;S.euro.gp++;}}
-  const lab=f.t==="L"?`${f.r+1}. hafta`:f.t==="E"?`${CNAME[f.comp]} ${STG[f.stage]}${f.stage==="F"?"":` ${f.leg}. maç`}`:`Türkiye Kupası ${cupLabel(f.stage)}${f.stage==="SF"?` ${f.leg}. maç`:""}`;
+  if(f.t==="E"&&f.stage==="L"){const mo=MONEY[f.comp];if(res==="G")fin("avrupa",mo.w);else if(res==="B")fin("avrupa",mo.d);S.euro.pts+=res==="G"?3:res==="B"?1:0;S.euro.gp++;}
+  const lab=f.t==="L"?`${f.r+1}. hafta`:f.t==="E"?`${CNAME[f.comp]} ${STG[f.stage]}${f.stage==="F"?"":` ${f.leg}. maç`}`:`${cupName()} ${cupLabel(f.stage)}${f.stage==="SF"?` ${f.leg}. maç`:""}`;
   news(`${lab}: ${f.h||f.neutral?`${me().n} ${my}-${th} ${oppName(f)}`:`${oppName(f)} ${th}-${my} ${me().n}`}`);
   afterTie(f);
   if(f.ref)news(`${oppName(f)} maçında tartışmalı hakem kararları: federasyonla bozuk ilişkiler sahaya yansıyor.`);
@@ -463,47 +606,20 @@ function playMine(f){
   S.curF=0;
   return f;
 }
-function cupLabel(s){return({R4:"4. eleme turu",R5:"5. eleme turu",R16:"son 16",QF:"çeyrek final",SF:"yarı final",F:"final"})[s]||s;}
+function cupLabel(s){return({R4:"4. tur",R5:"5. tur",R16:"son 16",QF:"çeyrek final",SF:"yarı final",F:"final"})[s]||s;}
 function pens(){return R()<0.5;}
 function afterTie(f){
-  if(f.t==="K"){
-    if(f.stage==="SF"&&f.leg===1)return;
-    let win;
-    if(f.stage==="SF"){const l1=S.fx.find(x=>x.t==="K"&&x.stage==="SF"&&x.leg===1&&x.y===f.y);const a=l1.g[0]+f.g[0],b=l1.g[1]+f.g[1];win=a>b||(a===b&&pens());if(a===b)f.pen=win;}
-    else{win=f.g[0]>f.g[1]||(f.g[0]===f.g[1]&&pens());if(f.g[0]===f.g[1])f.pen=win;}
-    if(f.pen!=null)news(`Penaltılar: ${f.pen?"kazandık!":"kaybettik."}`);
-    const next={R4:"R16",R5:"R16",R16:"QF",QF:"SF",SF:"F"}[f.stage];
-    if(win){fin("kupa",{R4:0.15,R5:0.2,R16:0.4,QF:0.6,SF:1,F:3}[f.stage]);
-      if(f.stage==="F"){S.cup.alive=false;S.cup.winner=S.club;S.cup.wname=me().n;S.trophies.push(`${S.y}-${String(S.y+1).slice(2)} Türkiye Kupası`);S.fan=clamp(S.fan+12,0,100);S.kongre=clamp(S.kongre+8,0,100);news("🏆 TÜRKİYE KUPASI BİZİM!");head(`Türkiye Kupası sahibini buldu: ${me().n}`,"Final düdüğüyle birlikte kupa müzeye gidiyor.");}
-      else{addCup(next);news(`Kupada tur atladık: sıradaki tur ${cupLabel(next)}.`);}}
-    else{S.cup.alive=false;if(f.stage==="F"){S.cup.winner=f.oi!=null?f.oi:-1;S.cup.wname=oppName(f);}news(`Türkiye Kupası'na ${cupLabel(f.stage)} aşamasında veda ettik.`);S.fan=clamp(S.fan-(f.oi==null?6:2),0,100);}
-  }
-  if(f.t==="E"){
-    const e=S.euro,mo=MONEY[e.comp];
-    if(f.stage==="L"){if(f.leg<8)return;
-      const rank=euroRank();e.rank=rank;
-      if(rank<=8){fin("avrupa",mo.R16);news(`${CNAME[e.comp]} lig aşamasını ${rank}. sırada bitirdik, doğrudan son 16!`);scheduleEuro("R16");}
-      else if(rank<=24){fin("avrupa",mo.KPO);news(`${CNAME[e.comp]} lig aşaması ${rank}. sırada bitti, play-off oynayacağız.`);scheduleEuro("KPO");}
-      else{e.alive=false;e.res=`Lig aşaması (${rank}.)`;news(`${CNAME[e.comp]} lig aşamasında ${rank}. olduk ve elendik.`);S.fan=clamp(S.fan-4,0,100);}
-      return;}
-    if(f.leg===1&&f.stage!=="F")return;
-    let win;
-    if(f.stage==="F"){win=f.g[0]>f.g[1]||(f.g[0]===f.g[1]&&pens());}
-    else{const l1=S.fx.find(x=>x.t==="E"&&x.stage===f.stage&&x.leg===1&&x.y===f.y);const a=l1.g[0]+f.g[0],b=l1.g[1]+f.g[1];win=a>b||(a===b&&pens());if(a===b)news(`Toplam skor eşit, penaltılarda ${win?"kazandık":"kaybettik"}.`);}
-    const nx={PO:"L",KPO:"R16",R16:"QF",QF:"SF",SF:"F"}[f.stage];
-    if(win){
-      if(f.stage==="F"){e.alive=false;e.res="Şampiyon";fin("avrupa",mo.win);S.trophies.push(`${S.y}-${String(S.y+1).slice(2)} ${CNAME[e.comp]}`);S.fan=100;S.kongre=clamp(S.kongre+25,0,100);news(`🏆 ${CNAME[e.comp].toUpperCase()} ŞAMPİYONU OLDUK!`);head(`${CNAME[e.comp]} şampiyonu: ${me().n}`,"Kupa Türkiye yolunda.");return;}
-      if(f.stage==="PO"){fin("avrupa",mo.base);news(`${CNAME[e.comp]} lig aşamasına kaldık! Katılım payı ${M(mo.base)}.`);}
-      else{fin("avrupa",mo[nx]);news(`${CNAME[e.comp]}: ${STG[nx]} turuna yükseldik!`);}
-      S.fan=clamp(S.fan+4,0,100);scheduleEuro(nx);
-    }else{
-      if(f.stage==="PO"){fin("avrupa",mo.PO);const drop={UCL:"UEL",UEL:"UECL"}[e.comp];
-        if(drop){news(`${CNAME[e.comp]} play-off'unda elendik, ${CNAME[drop]} lig aşamasında devam ediyoruz.`);e.comp=drop;e.opp=[];fin("avrupa",MONEY[drop].base);scheduleEuro("L");}
-        else{e.alive=false;e.res="Play-off";news("Konferans Ligi play-off'unda elendik.");}
-        S.fan=clamp(S.fan-5,0,100);return;}
-      e.alive=false;e.res=STG[f.stage];news(`${CNAME[e.comp]} macerası ${STG[f.stage]} turunda bitti.`);
-    }
-  }
+  if(f.t!=="K")return;
+  if(f.stage==="SF"&&f.leg===1)return;
+  let win;
+  if(f.stage==="SF"){const l1=S.fx.find(x=>x.t==="K"&&x.stage==="SF"&&x.leg===1&&x.y===f.y);const a=l1.g[0]+f.g[0],b=l1.g[1]+f.g[1];win=a>b||(a===b&&pens());if(a===b)f.pen=win;}
+  else{win=f.g[0]>f.g[1]||(f.g[0]===f.g[1]&&pens());if(f.g[0]===f.g[1])f.pen=win;}
+  if(f.pen!=null)news(`Penaltılar: ${f.pen?"kazandık!":"kaybettik."}`);
+  const next={R4:"R16",R5:"R16",R16:"QF",QF:"SF",SF:"F"}[f.stage];
+  if(win){fin("kupa",{R4:0.15,R5:0.2,R16:0.4,QF:0.6,SF:1,F:3}[f.stage]);
+    if(f.stage==="F"){S.cup.alive=false;S.cup.winner=S.club;S.cup.wname=me().n;S.trophies.push(`${S.y}-${String(S.y+1).slice(2)} ${cupName()}`);S.fan=clamp(S.fan+12,0,100);S.kongre=clamp(S.kongre+8,0,100);news(`🏆 ${cupName().toUpperCase()} BİZİM!`);head(`${cupName()} sahibini buldu: ${me().n}`,"Final düdüğüyle birlikte kupa müzeye gidiyor.");}
+    else{addCup(next);news(`Kupada tur atladık: sıradaki tur ${cupLabel(next)}.`);}}
+  else{S.cup.alive=false;if(f.stage==="F"){S.cup.winner=f.oi!=null?f.oi:-1;S.cup.wname=oppName(f);}news(`${cupName()}'na ${cupLabel(f.stage)} aşamasında veda ettik.`);S.fan=clamp(S.fan-(f.oi==null?6:2),0,100);}
 }
 
 // gizli sonuçlar: maç izlenene kadar skor ve haber gösterilmez
@@ -516,18 +632,15 @@ function stepDay(){
   if(S.over||Q.length)return{stop:true};
   S.day++;const n=S.day,m=Mo(n),d=Da(n);
   if(d===1)calM=null;
-  // günlük finans
   fin("yayin",S.baseIncome/365);fin("maas",-wagesYr()/365);fin("gider",-(S.opex+invRun())/365);
   mySq().forEach(p=>{if(p.fat)p.fat=Math.max(0,p.fat-12);if(p.inj&&p.inj===n)news(`${p.n} sakatlığını atlattı, takıma döndü.`);});
   const out={matches:[],stop:false};
-  // takvim olayları
   if(m===6&&d===22){S.market=genMarket();news("Yaz transfer dönemi açıldı (4 Eylül'e kadar).");Q.push(windowModal("open"));}
   if((m===9&&d===1)||(m===2&&d===2))Q.push(windowModal("close"));
   if(m===9&&d===5){news("Yaz transfer dönemi kapandı.");S.teams.forEach((t,i)=>{if(i!==S.club)aiRebuild(i,false);});}
   if(m===1&&d===1){const b=avgXI(mySq());developAll(true);const df=avgXI(mySq())-b;S.market=genMarket();Q.push(windowModal("open"));news(`Devre arası form raporu: ilk 11 gücü ${df>=0?"+":""}${df.toFixed(1)}. Ara transfer dönemi açıldı (5 Şubat'a kadar).`);}
   if(m===2&&d===6){news("Ara transfer dönemi kapandı.");S.teams.forEach((t,i)=>{if(i!==S.club)aiRebuild(i,false);});}
-  if(n===S.lgFri[0]-1)news("Süper Lig yarın başlıyor!");
-  if(m===12&&d===22)news("Süper Lig devre arasına girdi.");
+  const myD=S.fx.filter(f=>f.t==="L").map(f=>f.d);if(n===Math.min(...myD)-1)news(`${lgName()} yarın başlıyor!`);
   if(intlBreak(n)&&!intlBreak(n-1))news("Milli maç arası başladı.");
   if(d===1){S.media=clamp(S.media+(S.media<50?2:S.media>50?-1:0),0,100);
     if(S.media>=70){const v=r2(0.08*k());fin("yayin",v);news(`Olumlu medya algısı sponsorlara yansıdı: +${M(v)}.`);}
@@ -535,14 +648,17 @@ function stepDay(){
   if(S.promise&&n>S.promise){S.promise=0;S.fan=clamp(S.fan-6,0,100);S.media=clamp(S.media-5,0,100);news("Başkanın transfer müjdesi boş çıktı, taraftar tepkili.");head("Müjde boşa çıktı","Taraftar beklediği transferi göremedi.");}
   if(d===1){S.tff=clamp(S.tff+(S.tff<60?2:0),0,100);mySq().forEach(p=>{if(p.sulk&&R()<0.5)p.sulk--;});}
   if(d===1&&n-S.pres.start>120&&played()>2){const ok=myPos()<=me().exp;const k0=S.kongre;S.kongre=clamp(S.kongre+(ok?3:-3)+(S.money<0?-3:0)+(S.fan>=70?1:S.fan<30?-2:0),0,100);if(Math.abs(S.kongre-k0)>=3)news(S.kongre>k0?"Kongre üyeleri gidişattan memnun.":"Kongrede homurdanmalar var.");}
-  // kupa finali (biz yoksak)
-  if(n===S.cupD.F&&S.cup.winner==null&&!S.fx.some(f=>f.t==="K"&&f.stage==="F"&&f.y===S.y)){const c=S.teams.map((t,i)=>i).filter(i=>i!==S.club);const w=c.map(i=>Math.pow(strOf(i)-55,3));let r=R()*w.reduce((a,b)=>a+b,0),k=0;while(r>w[k]){r-=w[k];k++;}S.cup.winner=c[k];S.cup.wname=S.teams[c[k]].n;news(`Türkiye Kupası'nı ${S.teams[c[k]].n} kazandı.`);}
-  // maçlar
+  // yerel kupa finali (biz yoksak)
+  if(n===S.cupD.F&&S.cup.winner==null&&!S.fx.some(f=>f.t==="K"&&f.stage==="F"&&f.y===S.y)){const c=LGT[myLg()].filter(i=>i!==S.club);const w=c.map(i=>Math.pow(Math.max(1,strOf(i)-55),3));let r=R()*w.reduce((a,b)=>a+b,0),k2=0;while(r>w[k2]){r-=w[k2];k2++;}S.cup.winner=c[k2];S.cup.wname=S.teams[c[k2]].n;news(`${cupName()}'nı ${S.teams[c[k2]].n} kazandı.`);}
+  // bizim maçlarımız
   dayEvents(n).forEach(f=>{if(!f.g){playMine(f);out.matches.push(f);}});
-  // sezon sonu
-  if(m===6&&d===10){Q.push(seasonEndModal);out.stop=true;}
+  // diğer liglerin maçları
+  S.LF.forEach((LF,l)=>{if(l===myLg())return;LF.days.forEach((dd,r)=>{if(dd===n)playRound(l,r);});});
+  // Avrupa kupalarındaki diğer maçlar ve tur atlamalar
+  euroSim(n);
+  if(m===5&&d===26)LGS.forEach((L0,l)=>{if(l===myLg())return;const t=table(l)[0];if(t)news(`${L0.c}: ${L0.n} şampiyonu ${t.n}.`);});
+  if(!S.seEnd&&n>=DY(S.y+1,6,10)&&!S.fx.some(f=>f.y===S.y&&!f.g)){S.seEnd=1;S.LF.forEach((LF,l)=>{if(l!==myLg())LF.days.forEach((dd,r)=>{if(dd>n)playRound(l,r);});});Q.push(seasonEndModal);out.stop=true;}
   if(m===6&&d===15&&n>=S.pres.term&&!S.electDone){Q.push(electionModal);out.stop=true;}
-  // başkan kararları
   if(!out.stop&&!S.over){
     S.offerCd=Math.max(0,S.offerCd-1);
     if(windowOpen()&&S.offerCd===0&&mySq().length>15&&R()<0.07){Q.push(incomingOffer);S.offerCd=4;}
@@ -695,11 +811,11 @@ function incomingOffer(){
   const cand=[...mySq()].sort((a,b)=>b.r-a.r).slice(0,14);
   const unhappy=cand.filter(p=>moodOf(p).m<45);
   const p=unhappy.length&&R()<0.5?pick(unhappy):R()<0.5?cand[ri(0,3)]:pick(cand);
-  const domestic=R()<0.5;let fi=-1,club;
-  if(domestic){const opts=S.teams.map((t,i)=>i).filter(i=>i!==S.club&&TEAMS[i][2]*2>=value(p));fi=opts.length?pick(opts):-1;}
-  const abroad=["Premier Lig'den bir kulüp","Suudi Arabistan'dan bir kulüp","Bundesliga'dan bir kulüp","İtalya'dan bir kulüp","İspanya'dan bir kulüp","Fransa'dan bir kulüp","MLS'ten bir kulüp"];
-  club=fi>=0?S.teams[fi].n:pick(abroad);
-  const big=fi<0?/Premier|İspanya|İtalya|Bundesliga/.test(club):BIG.includes(fi)&&!BIG.includes(S.club);
+  let fi=-1,club;
+  if(R()<0.85){const opts=S.teams.map((t,i)=>i).filter(i=>i!==S.club&&TEAMS[i][2]*2>=value(p)&&strOf(i)>=p.r-6);fi=opts.length?pick(opts):-1;}
+  const abroad=["Suudi Arabistan'dan bir kulüp","MLS'ten bir kulüp","Katar'dan bir kulüp","Brezilya'dan bir kulüp"];
+  club=fi>=0?S.teams[fi].n+(S.teams[fi].lg!==myLg()?` (${LGS[S.teams[fi].lg].c})`:""):pick(abroad);
+  const big=fi>=0&&strOf(fi)>myStr(false)+3;
   const md=moodOf(p);
   const wants=md.m<45||(big&&md.m<70&&R()<0.6)||(/Suudi/.test(club)&&p.a>=29&&R()<0.6);
   const stays=md.m>=70&&!big;
@@ -727,13 +843,13 @@ function incRej(){const {p,club,wants}=inc;if(wants)sulk(p);else S.fan=clamp(S.f
 function imp(f){
   if(f.t==="E")return f.stage==="L"?(f.leg>=7?2:1):3;
   if(f.t==="K")return f.stage==="F"?3:["QF","SF"].includes(f.stage)?2:1;
-  if(BIG.includes(S.club)&&BIG.includes(f.oi))return 3;
-  if(!BIG.includes(S.club)&&BIG.includes(f.oi))return 2;
+  if(isBig(S.club)&&isBig(f.oi))return 3;
+  if(!isBig(S.club)&&isBig(f.oi))return 2;
   if(played()>=4){const op=table().findIndex(t=>t.i===f.oi)+1;if(op<=4)return 2;}
-  if(f.r>=27&&(myPos()<=2||myPos()>=14))return 2;
+  if(f.r>=S.LF[myLg()].fix.length-7&&(myPos()<=2||myPos()>=lgSize()-4))return 2;
   return 1;
 }
-function impLabel(f){const i=imp(f);if(f.t==="L"&&BIG.includes(S.club)&&BIG.includes(f.oi))return"Derbi";if(f.t==="E")return i===3?"Avrupa'da kritik gece":"Avrupa gecesi";if(f.t==="K")return f.stage==="F"?"Kupa finali":"Kupa maçı";if(f.r>=27)return"Sezonun kader maçı";return"Büyük maç";}
+function impLabel(f){const i=imp(f);if(f.t==="L"&&isBig(S.club)&&isBig(f.oi))return"Derbi";if(f.t==="E")return i===3?"Avrupa'da kritik gece":"Avrupa gecesi";if(f.t==="K")return f.stage==="F"?"Kupa finali":"Kupa maçı";if(f.r>=S.LF[myLg()].fix.length-7)return"Sezonun kader maçı";return"Büyük maç";}
 let pre=null;
 function preMatch(f){
   const kk=k()*(f.t==="E"?1.5:1);
@@ -748,7 +864,7 @@ function preMatch(f){
   pool.push({l:"Hiçbir şey yapma, hoca bilir",c:0,b:0,t:"Teknik heyet hazırlıklarını olağan şekilde sürdürdü."});
   pre={f,opts:pool};
   openModal(`<div class="lbl2">${impLabel(f)} · ${WD[Wd(f.d)]}, ${fd(f.d)}</div><h2>${esc(oppName(f))} maçı öncesi</h2>
-   <p>${f.t==="L"?`Süper Lig ${f.r+1}. hafta`:f.t==="E"?`${CNAME[f.comp]} · ${STG[f.stage]}`:`Türkiye Kupası · ${cupLabel(f.stage)}`}, ${f.neutral?"tarafsız sahada":f.h?"iç sahada":"deplasmanda"}. Takım gücümüz ${myStr(false).toFixed(1)}, rakibin ${oppStr(f).toFixed(1)}. Teknik heyet senden destek bekliyor.</p>
+   <p>${f.t==="L"?`${lgName()} ${f.r+1}. hafta`:f.t==="E"?`${CNAME[f.comp]} · ${STG[f.stage]}`:`${cupName()} · ${cupLabel(f.stage)}`}, ${f.neutral?"tarafsız sahada":f.h?"iç sahada":"deplasmanda"}. Takım gücümüz ${myStr(false).toFixed(1)}, rakibin ${oppStr(f).toFixed(1)}. Teknik heyet senden destek bekliyor.</p>
    <div class="choices">${pool.map((o,i)=>`<button class="btn" data-a="preDo" data-v="${i}">${esc(o.l)}</button>`).join("")}</div>`);
 }
 function preDo(i){const o=pre.opts[+i];
@@ -773,7 +889,7 @@ function statement(f){
       {l:"Oyunculara yüklen: “Bu formayı hak etmeyen gider”",fan:2,kon:1,sulk:true,t:"Başkanın sözleri soyunma odasında rahatsızlık yarattı."},
       {l:f.leg===1&&f.stage!=="L"&&f.stage!=="F"?"Rakibi tebrik et, rövanşa odaklan":"Rakibi tebrik et, eksiklerimizi konuşalım",kon:3,fan:-1,t:"Başkan sakin bir açıklama yaptı, gözler sıradaki maça çevrildi."},
       {l:"Taraftardan özür dile",fan:2,kon:1,t:"Başkanın taraftardan özür dilemesi tribünlerde olumlu karşılandı."}];
-    if(nxL)opts.splice(1,0,{l:`TFF'den ${oppName(nxL)} maçının ertelenmesini iste`,tff:-2,delay:nxL,t:"Kulüp fikstür yoğunluğu gerekçesiyle erteleme talebinde bulundu."});
+    if(nxL)opts.splice(1,0,{l:`${fedName()}'den ${oppName(nxL)} maçının ertelenmesini iste`,tff:-2,delay:nxL,t:"Kulüp fikstür yoğunluğu gerekçesiyle erteleme talebinde bulundu."});
   }
   else if(banned){opts=[
     {l:"Basın sözcüsü sakin bir açıklama yapsın",tff:2,kon:1,t:"Kulüp sözcüsü kısa ve sakin bir açıklama yaptı."},
@@ -785,13 +901,13 @@ function statement(f){
     ...(f.derby?[{l:"“Yolumuz uzun, ayaklarımız yere bassın”",kon:3,fan:1,med:3,t:"Başkan galibiyete rağmen temkinli konuştu."},
       {l:`Nazik bir gönderme yap: “Sahada konuştuk”`,fan:5,med:-1,rival:f.oi,t:`Başkanın göndermesi ${O} cephesinde tepki çekti.`}]:[])];}
   else if(f.res==="B"){opts=[
-    {l:"Hakemin bazı kararlarını sorgula",fan:3,tff:-4,med:-1,fine:fine(0.1),t:"Başkan bazı pozisyonları sorguladı. PFDK sevk etti."},
+    {l:"Hakemin bazı kararlarını sorgula",fan:3,tff:-4,med:-1,fine:fine(0.1),t:"Başkan bazı pozisyonları sorguladı. Disiplin kuruluna sevk edildi."},
     {l:"Oyunculara güvendiğini söyle",kon:2,med:2,boost:true,t:"Başkan takıma güven tazeledi."},
     {l:"Rakibi tebrik et",kon:2,tff:2,med:3,t:"Başkan rakibi tebrik etti."},
     ...(f.derby?[{l:`Rakibe laf sok: “${O} bu puanı hakeme borçlu”`,fan:5,tff:-3,kon:-1,med:-2,rival:f.oi,t:`${O} cephesi açıklamaya cevap verdi, gerilim tırmanıyor.`}]:[])];}
   else{opts=[
-    {l:"Hakemin kararlarını eleştir",fan:4,tff:-7,med:-1,fine:fine(0.15),t:"Başkan hakemin kararlarını eleştirdi. PFDK sevk etti."},
-    {l:"MHK'ya sert çık: “Bu hakem atamaları tesadüf değil”",fan:6,tff:-12,kon:-1,med:-2,fine:fine(0.3),t:"Başkanın MHK açıklaması gündem oldu. PFDK para cezası verdi."},
+    {l:"Hakemin kararlarını eleştir",fan:4,tff:-7,med:-1,fine:fine(0.15),t:"Başkan hakemin kararlarını eleştirdi. Disiplin kuruluna sevk edildi."},
+    {l:`${refName()==="MHK"?"MHK'ya":"Hakem kuruluna"} sert çık: “Bu hakem atamaları tesadüf değil”`,fan:6,tff:-12,kon:-1,med:-2,fine:fine(0.3),t:"Başkanın hakem atamalarıyla ilgili açıklaması gündem oldu. Disiplin kurulu para cezası verdi."},
     {l:"Federasyona yüklen: “Bu ligde adalet yok”",fan:8,tff:-18,kon:-3,med:-4,fine:fine(0.45),ban:R()<0.4?ri(15,45):0,t:"Federasyon açıklamaya tepki gösterdi."},
     ...(f.oi!=null?[{l:`Rakibe yüklen: “${O} saha dışında kazandı”`,fan:5,tff:-3,rival:f.oi,kon:-1,med:-3,t:`${O} cephesi açıklamaya cevap verdi, gerilim tırmanıyor.`}]:[]),
     {l:"Oyunculara yüklen: “Bu formayı hak etmeyen gider”",fan:2,kon:1,sulk:true,t:"Başkanın sözleri soyunma odasında rahatsızlık yarattı."},
@@ -811,8 +927,8 @@ function stmDo(i){const o=stm.opts[+i],f=stm.f;let txt=o.t;
   if(o.uefa){fin("gider",-o.uefa);txt+=` UEFA cezası: ${M(o.uefa)}.`;}
   if(o.sulk)mySq().forEach(p=>{if(R()<0.2)p.sulk=(p.sulk||0)+1;});
   if(o.press)S.bonus-=0.5;
-  if(o.delay){const nx=o.delay;if(R()<0.4&&!S.fx.some(x=>x!==nx&&x.d===nx.d+1)){nx.d+=1;S.bonus+=1;txt+=` TFF talebi kabul etti: maç ${WD[Wd(nx.d)]} gününe (${fds(nx.d)}) alındı, takım dinlenmiş çıkacak.`;}else{S.bonus-=0.5;txt+=" TFF talebi reddetti, takım yorgun çıkacak.";}}
-  if(o.ban){S.ban=S.day+o.ban;txt+=` PFDK başkana ${o.ban} gün hak mahrumiyeti verdi.`;}
+  if(o.delay){const nx=o.delay;if(R()<0.4&&!S.fx.some(x=>x!==nx&&x.d===nx.d+1)){nx.d+=1;S.bonus+=1;txt+=` Federasyon talebi kabul etti: maç ${WD[Wd(nx.d)]} gününe (${fds(nx.d)}) alındı, takım dinlenmiş çıkacak.`;}else{S.bonus-=0.5;txt+=" TFF talebi reddetti, takım yorgun çıkacak.";}}
+  if(o.ban){S.ban=S.day+o.ban;txt+=` Disiplin kurulu başkana ${o.ban} gün hak mahrumiyeti verdi.`;}
   if(o.rival!=null){S.rival=S.rival||{};S.rival[o.rival]=(S.rival[o.rival]||0)+1;txt+=" Bir sonraki karşılaşmada iki takım da ekstra hırslı olacak.";}
   news(txt);
   if(o.tff<=-12||o.ban)head(o.ban?`Başkana ${o.ban} gün hak mahrumiyeti`:`${me().n} Başkanı'ndan sert açıklama`,o.ban?"Federasyonu hedef alan sözler cezasız kalmadı.":"Hakem ve federasyon tartışması yeniden alevlendi.");
@@ -820,32 +936,22 @@ function stmDo(i){const o=stm.opts[+i],f=stm.f;let txt=o.t;
   save();openModal(`<h2>Açıklama</h2><p>${esc(txt)}</p><button class="btn pri" data-a="nextQ">Tamam</button>`);}
 
 // ---------- sezon sonu, mali kongre, seçim ----------
-function nextEuroFor(pos,cupW){
-  const myCup=cupW===S.club;
-  if(pos===1)return["UCL","L"];if(pos===2)return["UCL","PO"];
-  if(myCup)return["UEL","L"];
-  const cupTop=cupW!=null&&table().findIndex(t=>t.i===cupW)<2;
-  if(pos===3)return cupTop||cupW==null?["UEL","L"]:["UEL","PO"];
-  if(pos===4)return cupTop?["UEL","PO"]:["UECL","PO"];
-  if(pos===5&&cupTop)return["UECL","PO"];
-  return null;
-}
 function seasonEndModal(){
   const pos=myPos(),t=me(),tb=table();const champ=tb[0];
-  const prize=r2((19-pos)*0.25*clamp(t.bud/10,0.6,2)+(pos===1?3:0));fin("yayin",prize);
-  const met=pos<=t.exp;if(pos===1)S.trophies.push(`${S.y}-${String(S.y+1).slice(2)} Süper Lig`);
-  if(pos>=16){gameOver(`${pos}. sırada bitirdin ve takım küme düştü. Tribünler hesabı başkandan sordu.`);return;}
+  const prize=r2((lgSize()+1-pos)*0.25*clamp(t.bud/10,0.6,2)+(pos===1?3:0));fin("yayin",prize);
+  const met=pos<=t.exp;if(pos===1)S.trophies.push(`${S.y}-${String(S.y+1).slice(2)} ${lgName()}`);
+  if(pos>lgSize()-LGme().rel){gameOver(`${pos}. sırada bitirdin ve takım küme düştü. Tribünler hesabı başkandan sordu.`);return;}
   S.fan=clamp(S.fan+(met?10:-10),0,100);S.kongre=clamp(S.kongre+(met?8:-10),0,100);
-  S.nextEuro=nextEuroFor(pos,S.cup.winner);
+  S.nextQuals=computeQuals();const nq=S.nextQuals.find(q=>q[0]===S.club);S.nextEuro=nq?[nq[1],nq[2]]:null;
   const ibraP=clamp((S.kongre/100)+(met?0.2:-0.15)+(S.money<0?-0.2:0.05),0.05,0.98);const ibra=R()<ibraP;S.ibra=ibra;
   const iv=invSeason();const hi=snapshotSeason(pos);
-  const ts=[...S.teams.flatMap(x=>x.sq.map(p=>({p,t:x.n})))].sort((a,b)=>b.p.st.lg-a.p.st.lg)[0];
+  const ts=[...S.teams.filter(x=>x.lg===myLg()).flatMap(x=>x.sq.map(p=>({p,t:x.n})))].sort((a,b)=>b.p.st.lg-a.p.st.lg)[0];
   const mine=[...mySq()].sort((a,b)=>b.st.g-a.st.g)[0];
   openModal(`<div class="lbl2">Sezon raporu · ${fd(S.day)}</div><h2>${S.y}-${String(S.y+1).slice(2)} sezonu bitti</h2>
-   <div class="kv"><span>Süper Lig şampiyonu</span><b>${esc(champ.n)}</b></div>
-   <div class="kv"><span>Bizim sıramız</span><b>${pos}. (hedef: ${EXP[t.exp]} ${met?"✓":"✗"})</b></div>
-   <div class="kv"><span>Türkiye Kupası</span><b>${S.cup.wname?esc(S.cup.wname):"–"}</b></div>
-   <div class="kv"><span>Avrupa</span><b>${S.euro?`${CNAME[S.euro.comp]}: ${esc(S.euro.res||"–")}`:"Yoktu"}</b></div>
+   <div class="kv"><span>${lgName()} şampiyonu</span><b>${esc(champ.n)}</b></div>
+   <div class="kv"><span>Bizim sıramız</span><b>${pos}. (hedef: ${expLabel(t.exp)} ${met?"✓":"✗"})</b></div>
+   <div class="kv"><span>${cupName()}</span><b>${S.cup.wname?esc(S.cup.wname):"–"}</b></div>
+   <div class="kv"><span>Avrupa</span><b>${S.euro?`${CNAME[S.euro.comp]}: ${esc(S.euro.res||"–")}`:"Yoktu"}</b></div><div class="kv"><span>Avrupa şampiyonları</span><b>${COMPS.map(c=>S.EU[c].champ!=null?`${CSHORT[c]}: ${esc(pidName(S.EU[c].champ))}`:"").filter(Boolean).join("<br>")||"–"}</b></div>
    <div class="kv"><span>Gol kralı</span><b>${ts?`${esc(ts.p.n)} (${esc(ts.t)}) ${ts.p.st.lg}`:"–"}</b></div>
    <div class="kv"><span>Takımımızın golcüsü</span><b>${mine?`${esc(mine.n)} ${mine.st.g} gol`:"–"}</b></div>
    <div class="kv"><span>Lig ödülü</span><b class="pos-num">+${M(prize)}</b></div>${iv.tot?`<div class="kv"><span>Yatırım gelirleri<br><small class="mut">${esc(iv.lines.join(", "))}</small></span><b class="pos-num">+${M(iv.tot)}</b></div>`:""}
@@ -877,8 +983,9 @@ function seasonRoll(){
   if(up.length)news("Gelişenler: "+up.map(p=>`${p.n} (+${p.dl})`).join(", "));
   const df=avgXI(mySq())-before;news(`Yaz raporu: yaşlanma ve süre etkisiyle ilk 11 gücü ${df>=0?"+":""}${df.toFixed(1)} değişti.`);
   S.teams.forEach((t,i)=>{t.pts=t.w=t.d=t.l=t.gf=t.ga=0;if(i!==S.club){t.target=clamp(Math.round(t.target+(TEAMS[i][1]-t.target)*0.4+ri(-1,1)),60,86);aiRebuild(i,true);}});
+  S._q=S.nextQuals||computeQuals();
   S.seasons++;S.form=[];S.myGames=0;
-  buildSeason(S.y+1,S.nextEuro);
+  buildSeason(S.y+1,S._q);
   if(S.euro)news(`Yeni sezonda Avrupa: ${CNAME[S.euro.comp]} · ${STG[S.euro.stage]}.`);
   save();nextQ();
 }
@@ -914,7 +1021,7 @@ function playerOpen(id){
   const p=mySq().find(x=>x.id===+id);if(!p)return;const w=windowOpen();
   openModal(`<h2>${esc(p.n)}</h2><p class="mut">${POSN[p.p]} · ${p.r} güç · ${p.a} yaş${p.pot>=7&&p.a<=21?" · yüksek potansiyel":""}</p>
    <div class="kv"><span>Bu sezon (tüm kulvarlar)</span><b>${p.st.a} maç · ${p.st.g} gol · ${p.st.as} asist</b></div>
-   <div class="kv"><span>Bu sezon (Süper Lig)</span><b>${p.st.la} maç · ${p.st.lg} gol</b></div>
+   <div class="kv"><span>Bu sezon (${esc(lgName())})</span><b>${p.st.la} maç · ${p.st.lg} gol</b></div><div class="kv"><span>Bu sezon (Avrupa)</span><b>${p.st.ea||0} maç · ${p.st.eg||0} gol · ${p.st.eas||0} asist</b></div>
    <div class="kv"><span>Kariyer (oyunda)</span><b>${p.car.a} maç · ${p.car.g} gol · ${p.car.as} asist</b></div>
    <div class="kv"><span>Gidişat</span><b>${trend(p)}</b></div>
    <div class="kv"><span>Memnuniyet</span><b>${moodTag(p)}</b></div><p class="mut">${esc(moodOf(p).why.join(", "))}.</p>
@@ -976,7 +1083,7 @@ function teamView(ti){ti=+ti;const t=S.teams[ti];
    <div class="choices" style="margin-top:10px"><button class="btn" data-a="edit" data-v="g:${ti}:new">+ Oyuncu ekle</button><button class="btn" data-a="closeModal">Kapat</button></div>`);}
 function editorHome(){ensureDB();closeModal();$("nav").hidden=true;
   $("app").innerHTML=`<div class="hero"><h1>KADRO EDİTÖRÜ</h1><p>Burada yaptığın değişiklikler yeni başlayan kariyerlerde kullanılır.</p></div>
-   <div class="card"><div class="pick">${TEAMS.map((x,i)=>`<button data-a="dbTeam" data-v="${i}"><div class="crest" style="background:${x[6]};color:${x[7]};border-color:${x[7]}">${esc(x[8].slice(0,3))}</div><div class="grow"><b>${esc(x[0])}</b><br><small class="mut">${DB[i].length} oyuncu · ilk 11 gücü ${avgXI(DB[i]).toFixed(1)}</small></div></button>`).join("")}</div></div>
+   <div class="card"><div class="seg">${LGS.map((x,l)=>`<button class="${l===pickLg?"on":""}" data-a="edLg" data-v="${l}">${esc(x.id)}</button>`).join("")}</div><div class="pick">${TEAMS.map((x,i)=>x[9]!==pickLg?"":`<button data-a="dbTeam" data-v="${i}"><div class="crest" style="background:${x[6]};color:${x[7]};border-color:${x[7]}">${esc(x[8].slice(0,3))}</div><div class="grow"><b>${esc(x[0])}</b><br><small class="mut">${DB[i].length} oyuncu · ilk 11 gücü ${avgXI(DB[i]).toFixed(1)}</small></div></button>`).join("")}</div></div>
    <div class="card"><h2>Paylaş</h2><p class="mut">Kadro paketini kopyalayıp arkadaşına gönderebilir, onunkini yapıştırabilirsin.</p>
     <div class="row"><button class="btn" data-a="dbExport">Paketi kopyala</button><button class="btn" data-a="dbImport">Paket yapıştır</button></div>
     <div class="row" style="margin-top:8px"><button class="btn red" data-a="dbReset">Varsayılan kadrolara dön</button></div></div>
@@ -990,7 +1097,7 @@ function dbExport(){const pack=JSON.stringify(ensureDB().map(sq=>sq.map(p=>[p.n,
 function copyPack(){const t=$("pk");t.select();try{navigator.clipboard.writeText(t.value).then(()=>$("cpmsg").textContent="Kopyalandı.",()=>$("cpmsg").textContent="Metin seçildi, uzun basıp kopyala.");}catch(e){$("cpmsg").textContent="Metin seçildi, uzun basıp kopyala.";}}
 function dbImport(){openModal(`<h2>Paket yapıştır</h2><p class="mut" id="immsg">Arkadaşının gönderdiği kadro paketini buraya yapıştır. Mevcut editör kadroların değişir.</p><textarea id="pk" placeholder="[[[&quot;İsim&quot;,&quot;KL&quot;,80,28],...],...]"></textarea>
    <div class="choices" style="margin-top:10px"><button class="btn" data-a="doImport">Yükle</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`);}
-function doImport(){try{const d=JSON.parse($("pk").value);if(!Array.isArray(d)||d.length!==18)throw 0;
+function doImport(){try{const d=JSON.parse($("pk").value);if(!Array.isArray(d)||d.length!==TEAMS.length)throw 0;
     DB=d.map(sq=>{if(!Array.isArray(sq)||sq.length<11||sq.length>35)throw 0;return sq.map(x=>{const [n,p,r,a]=x;if(typeof n!=="string"||!POSN[p]||!(+r>=40&&+r<=95)||!(+a>=15&&+a<=40))throw 0;return mkP(n.slice(0,40),p,+r,+a);});});
     saveDB();editorHome();}catch(e){$("immsg").textContent="Paket okunamadı. Metnin tamamını yapıştırdığından emin ol.";}}
 function dbReset(){openModal(`<h2>Emin misin?</h2><p>Editörde yaptığın tüm değişiklikler silinir.</p><div class="choices"><button class="btn red" data-a="dbResetDo">Evet, sıfırla</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`);}
@@ -1023,12 +1130,12 @@ function render(){
 function startScreen(){migrateSaves();const db=loadDB();
   if(pickMode)return`<div class="hero"><h1>YENİ KARİYER</h1><p>${SLOT}. yuva · Kariyer 1 Temmuz 2026'da başlar. Büyük kulüpte para çok, sabır az.</p></div>
   <button class="btn wide" data-a="pickBack" style="margin-bottom:12px">‹ Geri</button>
-  <div class="card"><h2>Kulübünü seç</h2><div class="pick">${TEAMS.map((x,i)=>`<button data-a="pickClub" data-v="${i}"><div class="crest" style="background:${x[6]};color:${x[7]};border-color:${x[7]}">${esc(x[8].slice(0,3))}</div><div class="grow"><b>${esc(x[0])}</b><br><small class="mut">Bütçe ${M(x[2])} · Güç ${x[1]} · Hedef: ${EXP[x[5]]}${INIT_EURO[i]?` · ${CNAME[INIT_EURO[i][0]]}`:""}</small></div></button>`).join("")}</div></div>
+  <div class="card"><h2>Kulübünü seç</h2><div class="seg">${LGS.map((x,l)=>`<button class="${l===pickLg?"on":""}" data-a="pickLg" data-v="${l}">${esc(x.id)}</button>`).join("")}</div><p class="mut">${esc(LGS[pickLg].n)} · ${esc(LGS[pickLg].c)}</p><div class="pick">${TEAMS.map((x,i)=>x[9]!==pickLg?"":`<button data-a="pickClub" data-v="${i}"><div class="crest" style="background:${x[6]};color:${x[7]};border-color:${x[7]}">${esc(x[8].slice(0,3))}</div><div class="grow"><b>${esc(x[0])}</b><br><small class="mut">Bütçe ${M(x[2])} · Güç ${x[1]} · Hedef: ${expLabel(x[5])}${(()=>{const q=initialQuals().find(z=>z[0]===i);return q?` · ${CNAME[q[1]]}`:"";})()}</small></div></button>`).join("")}</div></div>
   <p class="mut" style="text-align:center">Kadrolar 2026-27 sezonuna göredir. Oyuncu ve hoca isimleri gerçek kişilere benzetilmiş kurgusal isimlerdir; editörden değiştirebilirsin.</p>`;
   const info=[1,2,3].map(slotInfo);
-  return`<div class="hero"><h1>BAŞKAN</h1><p>Süper Lig'de bir kulübün başına geç. Transfer yap, hocayı seç, taraftarı ve kongreyi idare et, seçimi kazan.</p></div>
+  return`<div class="hero"><h1>BAŞKAN</h1><p>Süper Lig'de ya da Avrupa'nın 10 büyük liginden birinde bir kulübün başına geç. Transfer yap, hocayı seç, taraftarı ve kongreyi idare et, seçimi kazan.</p></div>
   <div class="card"><h2>Kariyerlerin</h2>${[1,2,3].map(i=>{const x=info[i-1];if(!x)return`<div class="slot empty"><span class="mut">${i}. yuva · boş</span></div>`;
-    return`<div class="slot"><div class="crest" style="background:${x.c1};color:${x.c2};border-color:${x.c2}">${esc(x.ab.slice(0,3))}</div><div class="grow"><b>${esc(x.club)}</b><br><small class="mut">${fd(x.day)} · ${x.y}-${String(x.y+1).slice(2)}${x.pl?` · ligde ${x.pos}.`:""}${x.tro?` · ${x.tro} kupa`:""}${x.over?" · görev bitti":""}</small></div>
+    return`<div class="slot"><div class="crest" style="background:${x.c1};color:${x.c2};border-color:${x.c2}">${esc(x.ab.slice(0,3))}</div><div class="grow"><b>${esc(x.club)}</b><br><small class="mut">${esc(x.lg)} · ${fd(x.day)} · ${x.y}-${String(x.y+1).slice(2)}${x.pl?` · ligde ${x.pos}.`:""}${x.tro?` · ${x.tro} kupa`:""}${x.over?" · görev bitti":""}</small></div>
       <div class="sbtn"><button class="btn go" data-a="loadSlot" data-v="${i}">Devam</button><button class="btn red" data-a="delSlot" data-v="${i}" aria-label="Sil">Sil</button></div></div>`;}).join("")}
   <button class="btn pri" data-a="newCareer" style="margin-top:10px">+ Yeni kariyer</button></div>
   <button class="btn wide" data-a="editor" style="margin-bottom:14px">Kadro editörü${db?" · düzenlenmiş kadrolar aktif":""}</button>`;}
@@ -1067,7 +1174,7 @@ function homeTab(){
 }
 function dayInfo(n){n=+n;const fx=dayEvents(n);
   const rows=fx.map(f=>`<div class="kv"><span>${fxTitle(f)}<br><small class="mut">${f.h||f.neutral?`${esc(me().n)} – ${esc(oppName(f))}`:`${esc(oppName(f))} – ${esc(me().n)}`}</small></span><b>${seen(f)?(f.h||f.neutral?`${f.g[0]}-${f.g[1]}`:`${f.g[1]}-${f.g[0]}`):"oynanmadı"}</b></div>`).join("");
-  const extra=[inWin(n)?"Transfer dönemi açık":"",intlBreak(n)?"Milli maç arası":"",S.lgFri.includes(n)?`Süper Lig ${S.lgFri.indexOf(n)+1}. hafta başlıyor`:""].filter(Boolean);
+  const extra=[inWin(n)?"Transfer dönemi açık":"",intlBreak(n)?"Milli maç arası":"",(S.fx.find(f=>f.t==="L"&&f.d===n)?`${lgName()} ${S.fx.find(f=>f.t==="L"&&f.d===n).r+1}. hafta`:"")].filter(Boolean);
   openModal(`<h2>${WD[Wd(n)]}, ${fd(n)}</h2>${rows||'<p class="mut">Bu gün bizim maçımız yok.</p>'}${extra.map(e=>`<p class="mut">${e}</p>`).join("")}<button class="btn pri" data-a="closeModal">Kapat</button>`);}
 function squadTab(){
   const xi=new Set(xiOf(mySq()).filter(p=>!p.ph).map(p=>p.id));const old=mySq().filter(p=>p.a>=31&&xi.has(p.id)).length;
@@ -1085,19 +1192,39 @@ function marketTab(){
   const row=p=>`<div class="pl" data-a="buy" data-v="${p.id}" role="button" tabindex="0"><div class="pos ${p.p}">${p.p}</div><div class="rt">${p.r}</div><div class="nm"><b>${esc(p.n)}</b><small>${p.a} yaş · ${esc(p.from)} · ${p.ask?M(p.ask):"bedelsiz"}</small></div><span class="mut">›</span></div>`;
   return`<div class="card"><h2>${windowOpen()?"Transfer listesi":"Transfer dönemi kapalı"}</h2><p class="mut">${windowOpen()?`Kasa: ${M(S.money)}. Oyuncuya dokun, pazarlık başlasın. Ligden aldığın oyuncu rakibi zayıflatır. Bu dönemde oyuncularına da teklif gelebilir.`:"Yaz dönemi 22 Haziran – 4 Eylül, ara dönem 1 Ocak – 5 Şubat. Listede izlediğin oyuncular var."}</p>${S.market.map(row).join("")}</div>`;
 }
+let lgView=null,euView=null;
 function leagueTab(){
-  const tb=table();
-  const scorers=S.teams.flatMap((t,i)=>t.sq.map(p=>({p,t,i}))).filter(x=>x.p.st.lg>0).sort((a,b)=>b.p.st.lg-a.p.st.lg||b.p.st.as-a.p.st.as).slice(0,10);
+  const lv=lgView??myLg();const tb=table(lv);const L0=LGS[lv];const sz=tb.length;
+  const lgPl=S.teams.filter(t=>t.lg===lv).flatMap(t=>t.sq.map(p=>({p,t})));
+  const scorers=lgPl.filter(x=>x.p.st.lg>0).sort((a,b)=>b.p.st.lg-a.p.st.lg||(b.p.st.las||0)-(a.p.st.las||0)).slice(0,10);
+  const assists=lgPl.filter(x=>(x.p.st.las||0)>0).sort((a,b)=>b.p.st.las-a.p.st.las).slice(0,10);
   const e=S.euro;const cupF=S.fx.filter(f=>f.t==="K"&&f.y===S.y);const euF=S.fx.filter(f=>f.t==="E"&&f.y===S.y);
+  const ev=euView??(e?e.comp:"UCL");const E=S.EU[ev];const eus=euroScorers(ev);
+  const nEu=L0.al.length;
   const fxRow=f=>`<div class="kv"><span>${fds(f.d)} · ${f.t==="E"?STG[f.stage]+(f.stage==="F"?"":` ${f.leg}`):cupLabel(f.stage)+(f.stage==="SF"?` ${f.leg}`:"")}<br><small class="mut">${f.h?"İç saha":f.neutral?"Tarafsız":"Deplasman"} · ${esc(oppName(f))}</small></span><b>${seen(f)?`<span class="${f.res==="G"?"up":f.res==="M"?"dn":""}">${f.g[0]}-${f.g[1]}</span>`:"–"}</b></div>`;
-  return`<div class="card"><h2>Süper Lig</h2><p class="mut">Takıma dokunup kadrosunu gör ve düzenle.</p><div class="scroll"><table><thead><tr><th>#</th><th class="l">Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>
-  ${tb.map((t,i)=>`<tr data-a="${t.i===S.club?"tab":"team"}" data-v="${t.i===S.club?"kadro":t.i}" class="${t.i===S.club?"me":""} ${i>=15?"rel":i<5?"top4":""}"><td>${i+1}</td><td class="l">${esc(t.n)}</td><td>${t.w+t.d+t.l}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga>0?"+":""}${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join("")}</tbody></table></div>
-  <p class="mut">Yeşil: Avrupa · Kırmızı: küme düşme hattı</p></div>
-  <div class="card"><h2>Asist krallığı</h2>${(()=>{const a2=S.teams.flatMap(t=>t.sq.map(p=>({p,t}))).filter(x=>(x.p.st.las||0)>0).sort((a,b)=>b.p.st.las-a.p.st.las).slice(0,10);return a2.length?a2.map((x,k)=>`<div class="kv"><span>${k+1}. ${esc(x.p.n)} <small class="mut">${esc(x.t.n)}</small></span><b>${x.p.st.las} asist</b></div>`).join(""):'<p class="mut">Henüz asist yok.</p>';})()}</div>
-  <div class="card"><h2>Gol krallığı</h2>${scorers.length?scorers.map((x,k)=>`<div class="kv"><span>${k+1}. ${esc(x.p.n)} <small class="mut">${esc(x.t.n)}</small></span><b>${x.p.st.lg} gol</b></div>`).join(""):'<p class="mut">Lig henüz başlamadı.</p>'}</div>
-  <div class="card"><h2>${e?esc(CNAME[e.comp]):"Avrupa"}</h2>${e?`<p class="mut">${e.alive?`Devam ediyoruz · ${STG[e.stage]}${e.stage==="L"?` · ${e.pts} puan (${e.gp} maç)`:""}`:`Sonuç: ${esc(e.res||"–")}`}</p>${euF.map(fxRow).join("")}${e.lt?`<h3 class="sh">Lig aşaması tablosu${e.stage==="L"&&e.alive?" (anlık)":""}</h3>${euroTableHTML(e.lt)}`:""}`:'<p class="mut">Bu sezon Avrupa kupalarında yokuz. Ligi ilk 5\'te bitir ya da kupayı kazan.</p>'}</div>
-  ${S.hist&&S.hist.length?`<div class="card"><h2>Geçmiş sezonlar</h2>${S.hist.map((h,i)=>`<button class="btn wide" style="margin-bottom:6px" data-a="histView" data-v="${i}">${h.y}-${String(h.y+1).slice(2)} · ${esc(h.club)} ${h.pos}.${h.tro.length?" 🏆":""}</button>`).join("")}</div>`:""}<div class="card"><h2>Ziraat Türkiye Kupası</h2><p class="mut">${S.cup.wname?`Şampiyon: ${esc(S.cup.wname)}`:S.cup.alive?`Kupaya ${cupLabel(cupF[0]?cupF[0].stage:"R4")} ile katılıyoruz. Yarı final hariç tüm turlar tek maç.`:"Kupaya veda ettik."}</p>${cupF.map(fxRow).join("")}</div>`;
+  const lgSel=`<div class="seg">${LGS.map((x,l)=>`<button class="${l===lv?"on":""}" data-a="lgView" data-v="${l}">${esc(x.id)}</button>`).join("")}</div>`;
+  const euSel=`<div class="seg">${COMPS.map(c=>`<button class="${c===ev?"on":""}" data-a="euView" data-v="${c}">${CSHORT[c]}</button>`).join("")}</div>`;
+  const hid=hiddenIds();
+  return`<div class="card"><h2>${esc(L0.n)} <small class="mut">${esc(L0.c)}</small></h2>${lgSel}<p class="mut">Takıma dokunup kadrosunu gör${lv===myLg()?" ve düzenle":""}.</p><div class="scroll"><table><thead><tr><th>#</th><th class="l">Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>
+  ${tb.map((t,i)=>`<tr data-a="${t.i===S.club?"tab":"team"}" data-v="${t.i===S.club?"kadro":t.i}" class="${t.i===S.club?"me":""} ${i>=sz-L0.rel?"rel":i<nEu?"top4":""}"><td>${i+1}</td><td class="l">${esc(t.n)}</td><td>${t.w+t.d+t.l}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga>0?"+":""}${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join("")}</tbody></table></div>
+  <p class="mut">Yeşil: gelecek sezon Avrupa · Kırmızı: küme düşme hattı</p></div>
+  <div class="card"><h2>Gol krallığı · ${esc(L0.id)}</h2>${scorers.length?scorers.map((x,k)=>`<div class="kv"><span>${k+1}. ${esc(x.p.n)} <small class="mut">${esc(x.t.n)}</small></span><b>${x.p.st.lg} gol</b></div>`).join(""):'<p class="mut">Lig henüz başlamadı.</p>'}</div>
+  <div class="card"><h2>Asist krallığı · ${esc(L0.id)}</h2>${assists.length?assists.map((x,k)=>`<div class="kv"><span>${k+1}. ${esc(x.p.n)} <small class="mut">${esc(x.t.n)}</small></span><b>${x.p.st.las} asist</b></div>`).join(""):'<p class="mut">Henüz asist yok.</p>'}</div>
+  <div class="card"><h2>Avrupa kupaları</h2>${euSel}
+   ${e&&e.comp===ev?`<p class="mut">${e.alive?`Devam ediyoruz · ${STG[e.stage]}${e.stage==="L"?` · ${e.pts} puan (${e.gp} maç)`:""}`:`Sonuç: ${esc(e.res||"–")}`}</p>${euF.filter(f=>f.comp===ev).map(fxRow).join("")}`:e?`<p class="mut">Biz ${esc(CNAME[e.comp])}'ndeyiz. Burada ${esc(CNAME[ev])} izleniyor.</p>`:'<p class="mut">Bu sezon Avrupa kupalarında yokuz, diğer kulüpleri izleyebilirsin.</p>'}
+   ${E.champ!=null?`<div class="board" style="margin:10px 0"><div class="lbl">ŞAMPİYON</div><div class="score" style="font-size:24px">${esc(pidName(E.champ))}</div></div>`:""}
+   ${E.lt?`<h3 class="sh">Lig aşaması</h3>${euroTableHTML(ev)}`:`<p class="mut">Lig aşaması play-off turundan sonra kurulacak.</p>`}
+   ${(()=>{const k=koHTMLsafe(ev,hid);return k?`<h3 class="sh">Eleme turları</h3>${k}`:"";})()}
+   <h3 class="sh">Gol krallığı · ${CSHORT[ev]}</h3>${eus.length?eus.map((x,k)=>`<div class="kv"><span>${k+1}. ${esc(x.p.n)} <small class="mut">${esc(x.t.n)}</small></span><b>${x.p.st.eg} gol${x.p.st.eas?` · ${x.p.st.eas} asist`:""}</b></div>`).join(""):'<p class="mut">Henüz gol yok.</p>'}</div>
+  ${S.hist&&S.hist.length?`<div class="card"><h2>Geçmiş sezonlar</h2>${S.hist.map((h,i)=>`<button class="btn wide" style="margin-bottom:6px" data-a="histView" data-v="${i}">${h.y}-${String(h.y+1).slice(2)} · ${esc(h.club)} ${h.pos}.${h.tro.length?" 🏆":""}</button>`).join("")}</div>`:""}<div class="card"><h2>${esc(cupName())}</h2><p class="mut">${S.cup.wname?`Şampiyon: ${esc(S.cup.wname)}`:S.cup.alive?`Kupaya ${cupLabel(cupF[0]?cupF[0].stage:"R4")} ile katılıyoruz. Yarı final hariç tüm turlar tek maç.`:"Kupaya veda ettik."}</p>${cupF.map(fxRow).join("")}</div>`;
 }
+// eleme turları: bizim izlenmemiş maçımızın skoru gizli kalır
+function koHTMLsafe(c,hid){const e=S.EU[c];const hidM=new Set(S.fx.filter(f=>f.t==="E"&&f.comp===c&&hid.has(f.fid)).map(f=>f.ci));
+  const out=[];["PO","KPO","R16","QF","SF","F"].forEach(st=>{const ms=e.m.map((m,k)=>({...m,k})).filter(m=>m.st===st);if(!ms.length)return;
+  const g={};ms.forEach(m=>{const k=[m.h,m.a].sort((x,y)=>x-y).join("_");(g[k]=g[k]||[]).push(m);});
+  const rows=Object.values(g).map(t=>{const a=t[0].h,b=t[0].a;const vis=t.filter(m=>m.g&&!hidM.has(m.k));const done=vis.length===t.length;let sa=0,sb=0;vis.forEach(m=>{if(m.h===a){sa+=m.g[0];sb+=m.g[1];}else{sb+=m.g[0];sa+=m.g[1];}});
+    const mine=a===S.club||b===S.club;return`<div class="kv${mine?" mine":""}"><span>${mine?"<b>":""}${esc(pidName(a))} – ${esc(pidName(b))}${mine?"</b>":""}</span><b>${vis.length?`${sa}-${sb}${done?"":" (devam)"}`:fds(t[0].d)}</b></div>`;}).join("");
+  out.push(`<h3 class="sh">${STG[st]}</h3>${rows}`);});return out.join("");}
 function finRows(f){if(!f)return"";const r=(l,v)=>v?`<div class="kv"><span>${l}</span><b class="${v>=0?"pos-num":"neg-num"}">${v>=0?"+":""}${M(v)}</b></div>`:"";
   return r("Bilet",f.bilet)+r("Yayın, sponsor, ödül",f.yayin)+r("Avrupa gelirleri",f.avrupa)+r("Kupa gelirleri",f.kupa)+r("Yatırım gelirleri",f.yatirim)+r("İş insanlarının desteği",f.bagis)+r("Taraftara FEDA kampanyası",f.feda)+r("Transfer",f.transfer)+r("Maaşlar",f.maas)+r("İşletme ve diğer giderler",f.gider);}
 function finTab(){
@@ -1153,12 +1280,12 @@ function lineup(f){
 function lineupStr(L){const xi=L.xi;const base=xi.reduce((s,p)=>s+p.r-Math.max(0,(p.fat||0)-60)/8-(L.oop&&L.oop.has(p.id)?p.oopPen:0),0)/xi.length;
   const sb=L.subs.length?L.subs.reduce((s,p)=>s+p.r,0)/L.subs.length:base;return base+(sb-base)*0.08;}
 function wPick(pool,ex){const w=[];pool.forEach(([p,m])=>{if(p===ex)return;const b=ex?(p.p==="OS"?4:p.p==="FV"?2:p.p==="DF"?1:0):(p.p==="FV"?6:p.p==="OS"?3:p.p==="DF"?1:0);for(let i=0;i<b*m;i++)w.push(p);});return w.length?pick(w):null;}
-function creditXI(xi,subs,n,league,evs,side){
-  xi.forEach(p=>{p.st.a++;p.car.a++;if(league)p.st.la++;});
-  subs.forEach(p=>{p.st.a++;p.car.a++;p.st.sub=(p.st.sub||0)+1;if(league)p.st.la++;});
+function creditXI(xi,subs,n,league,evs,side,eu){
+  xi.forEach(p=>{p.st.a++;p.car.a++;if(league)p.st.la++;if(eu)p.st.ea=(p.st.ea||0)+1;});
+  subs.forEach(p=>{p.st.a++;p.car.a++;p.st.sub=(p.st.sub||0)+1;if(league)p.st.la++;if(eu)p.st.ea=(p.st.ea||0)+1;});
   const pool=xi.map(p=>[p,2]).concat(subs.map(p=>[p,1]));
-  for(let k=0;k<n;k++){const s=wPick(pool);if(!s)continue;s.st.g++;s.car.g++;if(league)s.st.lg++;
-    let a=null;if(R()<0.75){a=wPick(pool,s);if(a){a.st.as++;a.car.as++;if(league)a.st.las=(a.st.las||0)+1;}}
+  for(let k=0;k<n;k++){const s=wPick(pool);if(!s)continue;s.st.g++;s.car.g++;if(league)s.st.lg++;if(eu)s.st.eg=(s.st.eg||0)+1;
+    let a=null;if(R()<0.75){a=wPick(pool,s);if(a){a.st.as++;a.car.as++;if(league)a.st.las=(a.st.las||0)+1;if(eu)a.st.eas=(a.st.eas||0)+1;}}
     if(evs)evs.push({m:subs.includes(s)?ri(60,90):ri(1,90),side,who:s.n,as:a?a.n:null});}
 }
 function afterLineup(L){
@@ -1287,29 +1414,28 @@ function feda(){if(S.fedaCd>S.day||!fedaOk())return;const k1=clamp(me().bud/20,0
   news(txt);head(`${me().n} taraftarından FEDA desteği`,`Kampanyada ${M(amt)} toplandı.`);save();
   openModal(`<h2>Taraftara FEDA</h2><p>${esc(txt)}</p><p class="mut">Kampanya en erken ${fd(S.fedaCd)} tarihinden sonra tekrarlanabilir. Her tekrar taraftarın ilgisini biraz azaltır.</p><button class="btn pri" data-a="closeModal">Tamam</button>`);render();}
 
-// ---------- Avrupa lig aşaması tablosu ----------
-const EXTRA=[["Union SG",74],["Genk",73],["Twente",73],["Maccabi Tel Aviv",71],["Molde",70],["Häcken",69],["Slovan Liberec",68],["Sturm Graz",72],["Basel",72],["Servette",69],["Panathinaikos",73],["Qarabağ",72],["Pafos",71],["Rijeka",68],["Kairat",66],["Olimpija",66],["Zrinjski",65],["Noah",64],["Breiðablik",62],["Dinamo Kyiv",71]];
-function euroTableStep(f){const e=S.euro;
-  if(!e.lt||e.ltComp!==e.comp){const others=POOL[e.comp].map(x=>({n:x[0],s:x[1]}));let k2=0;while(others.length<35){const x=EXTRA[k2++%EXTRA.length];others.push({n:x[0],s:x[1]+(e.comp==="UCL"?4:2)});}
-    e.lt=[{n:me().n,me:1,s:0},...others.slice(0,35)].map(t=>({...t,p:0,pts:0,w:0,d:0,l:0,gf:0,ga:0}));e.ltComp=e.comp;}
-  const avg=e.lt.filter(t=>!t.me).reduce((a,t)=>a+t.s,0)/35;
-  e.lt.forEach(t=>{let g;if(t.me)g=f.g;else if(t.n===f.on)g=[f.g[1],f.g[0]];else{const d=(t.s-avg)/16;g=[pois(1.25*Math.exp(d)),pois(1.25*Math.exp(-d))];}
-    t.p++;t.gf+=g[0];t.ga+=g[1];if(g[0]>g[1]){t.w++;t.pts+=3;}else if(g[0]===g[1]){t.d++;t.pts++;}else t.l++;});
-}
-function euroSorted(){return[...(S.euro.lt||[])].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);}
-function euroRank(){return euroSorted().findIndex(t=>t.me)+1;}
-function euroTableHTML(lt,compact){if(!lt||!lt.length)return"";const srt=[...lt].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
-  return`<div class="scroll"><table><thead><tr><th>#</th><th class="l">Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>${srt.map((t,i)=>`<tr class="${t.me?"me":""} ${i<8?"top4":i<24?"mid":"rel"}"><td>${i+1}</td><td class="l">${esc(t.n)}</td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga>0?"+":""}${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join("")}</tbody></table></div><p class="mut">Yeşil: doğrudan son 16 · Sarı: play-off · Kırmızı: elendi</p>`;}
+// ---------- Avrupa tabloları ----------
+function euroTableHTML(c){const e=S.EU&&S.EU[c];if(!e||!e.lt)return"";const srt=euroSorted(e);
+  return`<div class="scroll"><table><thead><tr><th>#</th><th class="l">Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>${srt.map((t,i)=>`<tr class="${t.p===S.club?"me":""} ${i<8?"top4":i<24?"mid":"rel"}"><td>${i+1}</td><td class="l">${esc(pidName(t.p))} <small class="mut">${esc(pidLg(t.p))}</small></td><td>${t.pl}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga>0?"+":""}${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join("")}</tbody></table></div><p class="mut">Yeşil: doğrudan son 16 · Sarı: play-off · Kırmızı: elendi</p>`;}
+function snapTable(lt){return lt.map(t=>({n:pidName(t.p),me:t.p===S.club,lg:pidLg(t.p),pl:t.pl,w:t.w,d:t.d,l:t.l,gf:t.gf,ga:t.ga,pts:t.pts}));}
+function snapTableHTML(rows){if(!rows)return"";return`<div class="scroll"><table><thead><tr><th>#</th><th class="l">Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>${rows.map((t,i)=>`<tr class="${t.me?"me":""} ${i<8?"top4":i<24?"mid":"rel"}"><td>${i+1}</td><td class="l">${esc(t.n)} <small class="mut">${esc(t.lg)}</small></td><td>${t.pl}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga>0?"+":""}${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join("")}</tbody></table></div>`;}
+function koHTML(c){const e=S.EU[c];const out=[];["PO","KPO","R16","QF","SF","F"].forEach(st=>{const ms=e.m.filter(m=>m.st===st);if(!ms.length)return;
+  const g={};ms.forEach(m=>{const k=[m.h,m.a].sort((x,y)=>x-y).join("_");(g[k]=g[k]||[]).push(m);});
+  const rows=Object.values(g).map(t=>{const a=t[0].h,b=t[0].a;const done=t.every(m=>m.g);let sa=0,sb=0;t.forEach(m=>{if(!m.g)return;if(m.h===a){sa+=m.g[0];sb+=m.g[1];}else{sb+=m.g[0];sa+=m.g[1];}});
+    const mine=a===S.club||b===S.club;return`<div class="kv ${mine?"mine":""}"><span>${esc(pidName(a))} – ${esc(pidName(b))}</span><b>${t.some(m=>m.g)?`${sa}-${sb}${done?"":" (devam)"}`:fds(t[0].d)}</b></div>`;}).join("");
+  out.push(`<h3 class="sh">${STG[st]}</h3>${rows}`);});return out.join("");}
+function euroScorers(c){const ids=new Set((S.EU[c].lt||[]).map(t=>t.p).concat(S.EU[c].m.flatMap(m=>[m.h,m.a])).filter(p=>p>=0));
+  return[...ids].flatMap(i=>S.teams[i].sq.map(p=>({p,t:S.teams[i]}))).filter(x=>(x.p.st.eg||0)>0).sort((a,b)=>b.p.st.eg-a.p.st.eg||(b.p.st.eas||0)-(a.p.st.eas||0)).slice(0,10);}
 
 // ---------- sezon özeti ----------
 function snapshotSeason(pos){
-  const all=S.teams.flatMap(t=>t.sq.map(p=>({n:p.n,t:t.n,me:t===me(),g:p.st.lg,as:p.st.las||0,a:p.st.la})));
+  const all=S.teams.filter(t=>t.lg===myLg()).flatMap(t=>t.sq.map(p=>({n:p.n,t:t.n,me:t===me(),g:p.st.lg,as:p.st.las||0,a:p.st.la})));
   const h={y:S.y,pos,club:me().n,
     table:table().map(t=>({n:t.n,me:t.i===S.club,w:t.w,d:t.d,l:t.l,gf:t.gf,ga:t.ga,pts:t.pts})),
     sc:all.filter(x=>x.g>0).sort((a,b)=>b.g-a.g||b.as-a.as).slice(0,10),
     asl:all.filter(x=>x.as>0).sort((a,b)=>b.as-a.as||b.g-a.g).slice(0,10),
     mine:mySq().filter(p=>p.st.a).map(p=>({n:p.n,p:p.p,a:p.st.a,g:p.st.g,as:p.st.as,r:p.r})).sort((a,b)=>b.g-a.g||b.as-a.as||b.a-a.a),
-    euro:S.euro?{comp:S.euro.comp,res:S.euro.res||STG[S.euro.stage],rank:S.euro.rank||null,lt:S.euro.lt||null}:null,
+    euro:S.euro?{comp:S.euro.comp,res:S.euro.res||STG[S.euro.stage],rank:S.euro.rank||null,lt:S.EU[S.euro.comp].lt?snapTable(euroSorted(S.EU[S.euro.comp])):null}:null,lgn:lgName(),cupn:cupName(),champs:COMPS.map(c=>S.EU[c].champ!=null?`${CNAME[c]}: ${pidName(S.EU[c].champ)}`:"").filter(Boolean),others:LGS.map((L0,l)=>l===myLg()?null:`${L0.n}: ${table(l)[0].n}`).filter(Boolean),
     cup:S.cup.wname||"-",cupMe:S.fx.filter(f=>f.t==="K"&&f.y===S.y&&f.g).map(f=>`${cupLabel(f.stage)}: ${f.g[0]}-${f.g[1]} ${oppName(f)}`),
     net:r2(netOf(S.sf)),tro:S.trophies.filter(t=>t.startsWith(`${S.y}-`))};
   S.hist=S.hist||[];S.hist.push(h);return S.hist.length-1;
@@ -1320,12 +1446,12 @@ function summaryHTML(h){
   return`<div class="lbl2">${h.y}-${String(h.y+1).slice(2)} sezon özeti</div><h2>${esc(h.club)} · ${h.pos}. sıra</h2>
    ${h.tro.length?`<p class="up">🏆 ${h.tro.map(esc).join(" · ")}</p>`:""}
    <div class="kv"><span>Sezon finansal sonucu</span><b class="${h.net>=0?"pos-num":"neg-num"}">${h.net>=0?"+":""}${M(h.net)}</b></div>
-   <h3 class="sh">Süper Lig final tablosu</h3><div class="scroll"><table><thead><tr><th>#</th><th class="l">Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>${lt}</tbody></table></div>
+   <h3 class="sh">${esc(h.lgn||"Süper Lig")} final tablosu</h3><div class="scroll"><table><thead><tr><th>#</th><th class="l">Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>${lt}</tbody></table></div>
    <h3 class="sh">Gol krallığı</h3>${king(h.sc,"g","gol")}
    <h3 class="sh">Asist krallığı</h3>${king(h.asl,"as","asist")}
    <h3 class="sh">Takımımızın istatistikleri</h3>${h.mine.length?`<div class="scroll"><table><thead><tr><th class="l">Oyuncu</th><th>Maç</th><th>Gol</th><th>Asist</th></tr></thead><tbody>${h.mine.map(p=>`<tr><td class="l">${esc(p.n)}</td><td>${p.a}</td><td><b>${p.g}</b></td><td>${p.as}</td></tr>`).join("")}</tbody></table></div>`:""}
-   <h3 class="sh">Avrupa</h3>${h.euro?`<p>${CNAME[h.euro.comp]}: <b>${esc(h.euro.res||"-")}</b>${h.euro.rank?` · lig aşamasında ${h.euro.rank}. sıra`:""}</p>${euroTableHTML(h.euro.lt)}`:'<p class="mut">Avrupa kupalarında yer almadık.</p>'}
-   <h3 class="sh">Türkiye Kupası</h3><p>Şampiyon: <b>${esc(h.cup)}</b></p>${h.cupMe.map(x=>`<p class="mut">${esc(x)}</p>`).join("")}`;
+   <h3 class="sh">Avrupa</h3>${h.euro?`<p>${CNAME[h.euro.comp]}: <b>${esc(h.euro.res||"-")}</b>${h.euro.rank?` · lig aşamasında ${h.euro.rank}. sıra`:""}</p>${snapTableHTML(h.euro.lt)}`:'<p class="mut">Avrupa kupalarında yer almadık.</p>'}${h.champs&&h.champs.length?`<p class="mut">${h.champs.map(esc).join(" · ")}</p>`:""}${h.others?`<h3 class="sh">Diğer ligler</h3>${h.others.map(x=>`<p class="mut">${esc(x)}</p>`).join("")}`:""}
+   <h3 class="sh">${esc(h.cupn||"Türkiye Kupası")}</h3><p>Şampiyon: <b>${esc(h.cup)}</b></p>${h.cupMe.map(x=>`<p class="mut">${esc(x)}</p>`).join("")}`;
 }
 let seHTML="";
 function sumView(i){const h=S.hist[+i];openModal(summaryHTML(h)+`<div class="choices" style="margin-top:12px">${seHTML&&+i===S.hist.length-1&&!$("modal").dataset.free?`<button class="btn pri" data-a="seBack">Sezon raporuna dön</button>`:`<button class="btn pri" data-a="closeModal">Kapat</button>`}</div>`);}
@@ -1333,6 +1459,7 @@ function sumView(i){const h=S.hist[+i];openModal(summaryHTML(h)+`<div class="cho
 const ACT={
   tab:v=>{closeModal();tab=v;render();scrollTo(0,0);},
   pickClub:v=>{pickMode=false;newGame(+v);},
+  lgView:v=>{lgView=+v;render();}, edLg:v=>{pickLg=+v;editorHome();}, euView:v=>{euView=v;render();}, pickLg:v=>{pickLg=+v;render();},
   loadSlot, newCareer, overSlot, delSlot, pickSlot:i=>{SLOT=+i;pickMode=true;closeModal();S=null;render();scrollTo(0,0);}, pickBack:()=>{pickMode=false;render();},
   delSlotDo:i=>{try{localStorage.removeItem(skey(+i));}catch(e){}closeModal();render();},
   menu:()=>{stopAuto();save();S=null;Q=[];pickMode=false;closeModal();render();scrollTo(0,0);},
@@ -1353,9 +1480,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".p
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal"&&!lockedModal())closeModal();});
 function lockedModal(){return !!$("mbox").querySelector('[data-a="choose"],[data-a="seBack"],[data-a="goMarket"],[data-a="coachNo"],[data-a="runMatch"],[data-a="preDo"],[data-a="stmDo"],[data-a="nextQ"],[data-a="incAcc"],[data-a="seasonRoll"],[data-a="extraElection"],[data-a="loseElection"],#e_n,#mcont');}
 render();
-window.__show=showMatch;window.__mood=moodOf;window.__stmt=statement;window.__B={get S(){return S;},ACT,newGame,stepDay,get Q(){return Q;},clearQ:()=>{Q=[];closeModal();},myStr,table,avgXI,sqValue,nextQ};
+window.__show=showMatch;window.__mood=moodOf;window.__stmt=statement;window.__B={get S(){return S;},ACT,newGame,stepDay,TEAMS,LGS,myPos,pidName,seasonEndModal,seasonRoll,get Q(){return Q;},clearQ:()=>{Q=[];closeModal();},myStr,table,avgXI,sqValue,nextQ};
 }
 </script>
-<script>if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
 </body>
 </html>
