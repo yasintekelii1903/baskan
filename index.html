@@ -1415,27 +1415,29 @@ function edit(v){
     <div class="fld"><label for="e_r">Güç (40-95)</label><input id="e_r" type="number" inputmode="numeric" min="40" max="95" value="${p?p.r:70}"></div>
     <div class="fld"><label for="e_a">Yaş</label><input id="e_a" type="number" inputmode="numeric" min="15" max="40" value="${p?p.a:24}"></div></div>
    <p class="mut">${edRule(ctx,+ti,p)}</p><p class="mut" id="e_msg"></p>
-   <div class="choices"><button class="btn" data-a="editSave">Kaydet</button>${p?`<button class="btn red" data-a="editDel">Kadrodan sil</button>`:""}<button class="btn" data-a="${ctx==="d"?"dbTeam":"closeModal"}" data-v="${ti}">Vazgeç</button></div>`);
+   <div class="choices"><button class="btn" data-a="editSave">Kaydet</button>${p&&!(ctx==="g"&&S&&+ti!==S.club)?`<button class="btn red" data-a="editDel">Kadrodan sil</button>`:""}<button class="btn" data-a="${ctx==="d"?"dbTeam":"closeModal"}" data-v="${ti}">Vazgeç</button></div>`);
 }
-function teamCap(ctx,ti){return Math.round(avgXI(sqOf(ctx,ti).filter(x=>!x.ph)));}
+function teamAvg(ctx,ti){return Math.round(avgXI(sqOf(ctx,ti).filter(x=>!x.ph)));}
+function teamCap(ctx,ti){return Math.min(95,teamAvg(ctx,ti)+5);}
 function madeCount(ctx,ti){const sq=sqOf(ctx,ti);return sq.filter(x=>x.cr).length+(ctx==="g"&&S&&S.made?(S.made[ti]||0):0);}
-function edRule(ctx,ti,p){const cap=teamCap(ctx,ti);return p?`Güç en fazla ${Math.max(cap,p.r)} olabilir (takım ortalaması ${cap}). ${ctx==="g"?"Kariyerde yaş düşürülemez.":""}`:`Yeni oyuncunun gücü en fazla takım ortalaması kadar olabilir: ${cap}. Bu takıma en fazla 2 oyuncu oluşturulabilir (kalan hak: ${Math.max(0,2-madeCount(ctx,ti))}).`;}
-function editSave(){const n=$("e_n").value.trim().slice(0,40),pp=$("e_p").value,r=+$("e_r").value,a=+$("e_a").value;
+function edRule(ctx,ti,p){if(ctx==="g"&&S&&ti!==S.club)return"Rakip takım: sadece isim ve mevki düzeltilebilir.";const cap=teamCap(ctx,ti);return p?`Güç en fazla ${Math.max(cap,p.r)} olabilir (takım ortalaması ${teamAvg(ctx,ti)} + 5). ${ctx==="g"?"Kariyerde yaş düşürülemez.":""}`:`Yeni oyuncunun gücü en fazla takım ortalamasının 5 puan üstü olabilir: ${cap} (ortalama ${teamAvg(ctx,ti)}). Bu takıma en fazla 2 oyuncu oluşturulabilir (kalan hak: ${Math.max(0,2-madeCount(ctx,ti))}).`;}
+function editSave(){if(edCtx.ctx==="g"&&edCtx.ti!==S.club){if(edCtx.pid==="new")return $("e_msg").textContent="Rakip takımlara oyuncu eklenemez.";}
+const n=$("e_n").value.trim().slice(0,40),pp=$("e_p").value,r=+$("e_r").value,a=+$("e_a").value;
   if(!n)return $("e_msg").textContent="İsim boş olamaz.";if(!(r>=40&&r<=95))return $("e_msg").textContent="Güç 40 ile 95 arasında olmalı.";if(!(a>=15&&a<=40))return $("e_msg").textContent="Yaş 15 ile 40 arasında olmalı.";
   const sq=sqOf(edCtx.ctx,edCtx.ti);const cap=teamCap(edCtx.ctx,edCtx.ti);
   if(edCtx.pid==="new"){if(madeCount(edCtx.ctx,edCtx.ti)>=2)return $("e_msg").textContent="Bu takıma en fazla 2 oyuncu oluşturulabilir.";
-    if(r>cap)return $("e_msg").textContent=`Yeni oyuncu en fazla ${cap} güçte olabilir (takım ortalaması).`;
+    if(r>cap)return $("e_msg").textContent=`Yeni oyuncu en fazla ${cap} güçte olabilir (takım ortalaması + 5).`;
     const np=mkP(n,pp,r,a);np.cr=1;if(edCtx.ctx==="g"){np.ce=S.y+3;np.yrs=0;}sq.push(np);}
-  else{const p=sq.find(x=>x.id===+edCtx.pid);if(r>Math.max(cap,p.r))return $("e_msg").textContent=`Güç en fazla ${Math.max(cap,p.r)} olabilir.`;
+  else{const p=sq.find(x=>x.id===+edCtx.pid);if(edCtx.ctx==="g"&&edCtx.ti!==S.club&&(r!==p.r||a!==p.a))return $("e_msg").textContent="Rakip oyuncuların gücü ve yaşı değiştirilemez, sadece isim ve mevki düzeltilebilir.";if(r>Math.max(cap,p.r))return $("e_msg").textContent=`Güç en fazla ${Math.max(cap,p.r)} olabilir.`;
     if(edCtx.ctx==="g"&&a<p.a)return $("e_msg").textContent="Kariyer sırasında oyuncunun yaşı düşürülemez.";Object.assign(p,{n,p:pp,r:Math.round(r),a:Math.round(a)});if(edCtx.ctx==="g")p.sal=salFor(p.r);}afterEdit();}
-function editDel(){const sq=sqOf(edCtx.ctx,edCtx.ti),i=sq.findIndex(x=>x.id===+edCtx.pid);if(sq.length<=12)return $("e_msg").textContent="Kadroda en az 12 oyuncu kalmalı.";if(edCtx.ctx==="g"&&sq[i]&&sq[i].cr){S.made=S.made||{};S.made[edCtx.ti]=(S.made[edCtx.ti]||0)+1;}sq.splice(i,1);afterEdit();}
+function editDel(){if(edCtx.ctx==="g"&&edCtx.ti!==S.club)return $("e_msg").textContent="Rakip takımdan oyuncu silinemez.";const sq=sqOf(edCtx.ctx,edCtx.ti),i=sq.findIndex(x=>x.id===+edCtx.pid);if(sq.length<=12)return $("e_msg").textContent="Kadroda en az 12 oyuncu kalmalı.";if(edCtx.ctx==="g"&&sq[i]&&sq[i].cr){S.made=S.made||{};S.made[edCtx.ti]=(S.made[edCtx.ti]||0)+1;}sq.splice(i,1);afterEdit();}
 function afterEdit(){if(edCtx.ctx==="d"){saveDB();dbTeam(edCtx.ti);}else{save();closeModal();render();if(edCtx.ti!==S.club)teamView(edCtx.ti);}}
 function squadList(sq,act,ctx,ti,extra){const ord={KL:0,DF:1,OS:2,FV:3};
   return[...sq].sort((a,b)=>ord[a.p]-ord[b.p]||b.r-a.r).map(p=>`<div class="pl" data-a="${act}" data-v="${act==="edit"?`${ctx}:${ti}:${p.id}`:p.id}" role="button" tabindex="0"><div class="pos ${p.p}">${p.p}</div><div class="rt">${p.r}</div><div class="nm"><b>${esc(p.n)}</b><small>${p.a} yaş${extra?extra(p):""}</small></div><span class="mut">›</span></div>`).join("");}
 function teamView(ti){ti=+ti;const t=S.teams[ti];
-  openModal(`<h2>${esc(t.n)}</h2><p class="mut">İlk 11 gücü ${avgXI(t.sq).toFixed(1)} · kadro değeri ${M(sqValue(t.sq))} · ${t.sq.length} oyuncu. Oyuncuya dokunup düzenleyebilirsin.</p>
+  openModal(`<h2>${esc(t.n)}</h2><p class="mut">İlk 11 gücü ${avgXI(t.sq).toFixed(1)} · kadro değeri ${M(sqValue(t.sq))} · ${t.sq.length} oyuncu. Oyuncuya dokunup ismini ya da mevkisini düzeltebilirsin.</p>
    ${squadList(t.sq,"edit","g",ti,p=>` · ${p.st.la} maç · ${p.st.lg} gol`)}
-   <div class="choices" style="margin-top:10px"><button class="btn" data-a="edit" data-v="g:${ti}:new">+ Oyuncu ekle</button><button class="btn" data-a="closeModal">Kapat</button></div>`);}
+   <div class="choices" style="margin-top:10px"><button class="btn" data-a="closeModal">Kapat</button></div>`);}
 function editorHome(){ensureDB();closeModal();$("nav").hidden=true;
   $("app").innerHTML=`<div class="hero"><h1>KADRO EDİTÖRÜ</h1><p>Burada yaptığın değişiklikler yeni başlayan kariyerlerde kullanılır.</p></div>
    <div class="card"><div class="seg">${LGS.map((x,l)=>`<button class="${l===pickLg?"on":""}" data-a="edLg" data-v="${l}">${esc(x.id)}</button>`).join("")}</div><div class="pick">${TEAMS.map((x,i)=>x[9]!==pickLg?"":`<button data-a="dbTeam" data-v="${i}"><div class="crest" style="background:${x[6]};color:${x[7]};border-color:${x[7]}">${esc(x[8].slice(0,3))}</div><div class="grow"><b>${esc(x[0])}</b><br><small class="mut">${DB[i].length} oyuncu · ilk 11 gücü ${avgXI(DB[i]).toFixed(1)}</small></div></button>`).join("")}</div></div>
@@ -1545,20 +1547,22 @@ function squadTab(){
    ${onLoan().length?`<div class="card"><h2>Kiralıktakiler (${onLoan().length})</h2><p class="mut">Sezon sonunda kadroya dönerler. Orada süre alan gençler gelişir.</p>${onLoan().map(({p,i})=>`<div class="kv"><span>${esc(p.n)} <small class="mut">${p.p} · ${p.r} · ${esc(tName(i))}</small></span><b>${p.st.a} maç · ${p.st.g} gol · ${p.st.as} asist</b></div>`).join("")}</div>`:""}
    <div class="card"><h2>Sezon istatistikleri</h2>${sc.length?`<div class="scroll"><table><thead><tr><th class="l">Oyuncu</th><th>Maç</th><th>Gol</th><th>Asist</th><th>Lig golü</th></tr></thead><tbody>${sc.map(p=>`<tr><td class="l">${esc(p.n)}</td><td>${p.st.a}</td><td><b>${p.st.g}</b></td><td>${p.st.as}</td><td>${p.st.lg}</td></tr>`).join("")}</tbody></table></div>`:'<p class="mut">Henüz resmi maç oynanmadı.</p>'}</div>`;
 }
-let scP="",scMin=80;
+let scP="",scMin=80,scSort="r";
 function scoutRun(pos,min){const ref=myStr(false);const out=[];
-  S.teams.forEach((t,i)=>{if(i===S.club)return;const xi=new Set(xiOf(t.sq).map(x=>x.id));t.sq.forEach(p=>{if(p.loan!=null||p.r<min||(pos&&p.p!==pos))return;out.push({p,i,key:xi.has(p.id)});});});
-  out.sort((a,b)=>b.p.r-a.p.r);const res=out.slice(0,14).map(({p,i,key})=>{const t=S.teams[i];
+  S.teams.forEach((t,i)=>{if(i===S.club)return;const xi=new Set(xiOf(t.sq).map(x=>x.id));t.sq.forEach(p=>{if(p.loan!=null||p.r<min||p.r>(min>=90?100:min+9)||(pos&&p.p!==pos))return;out.push({p,i,key:xi.has(p.id)});});});
+  out.sort((a,b)=>scSort==="c"?value(a.p)-value(b.p):scSort==="a"?(a.p.a-b.p.a||b.p.r-a.p.r):(b.p.r-a.p.r||a.p.a-b.p.a));const res=out.slice(0,40).map(({p,i,key})=>{const t=S.teams[i];
     const mult=(strOf(i)>ref+3?1.45:1.15)+(key?0.25:0)+R()*0.2;const e={...p,from:t.n+(t.lg!==myLg()?` (${LGS[t.lg].c})`:""),fi:i,ask:r2(value(p)*mult)};e.wage=r2(salFor(p.r)*(p.r>ref+8?1.6:1.15));return e;});
   res.forEach(e=>{if(!S.market.some(x=>x.id===e.id))S.market.push(e);});S.scoutIds=res.map(e=>e.id);return res;}
 function scout(v){const [p,m]=String(v).split(":");if(p!=="_")scP=p==="*"?"":p;if(m)scMin=+m;scoutRun(scP,scMin);save();render();}
+function scoutSort(v){scSort=v;scoutRun(scP,scMin);save();render();}
 function marketTab(){
   const row=p=>`<div class="pl" data-a="buy" data-v="${p.id}" role="button" tabindex="0"><div class="pos ${p.p}">${p.p}</div><div class="rt">${p.r}</div><div class="nm"><b>${esc(p.n)}</b><small>${p.a} yaş · ${esc(p.from)} · ${p.ask?M(p.ask):"bedelsiz"}</small></div><span class="mut">›</span></div>`;
   const res=(S.scoutIds||[]).map(id=>S.market.find(x=>x.id===id)).filter(Boolean);
   const scoutCard=`<div class="card"><h2>🔍 Oyuncu ara</h2><p class="mut">Tüm liglerdeki kulüplerin kadrolarında mevkiye ve güce göre ara. Büyük kulüpler ve ilk 11 oyuncuları daha pahalıdır; çok yüksek güçteki yıldızlar küçük kulüplere gelmek istemeyebilir.</p>
    <div class="seg">${[["*","Hepsi"],["KL","KL"],["DF","DF"],["OS","OS"],["FV","FV"]].map(([k,l])=>`<button class="${(scP||"*")===k?"on":""}" data-a="scout" data-v="${k}:">${l}</button>`).join("")}</div>
-   <div class="seg">${[70,75,80,85,88,90].map(m=>`<button class="${scMin===m?"on":""}" data-a="scout" data-v="_:${m}">${m}+</button>`).join("")}</div>
-   ${res.length?res.map(row).join(""):'<p class="mut">Mevki ve en düşük gücü seç, sonuçlar burada listelenir.</p>'}</div>`;
+   <div class="seg">${[60,70,80,90].map(m=>`<button class="${scMin===m?"on":""}" data-a="scout" data-v="_:${m}">${m>=90?"90+":`${m}-${m+9}`}</button>`).join("")}</div>
+   <div class="seg">${[["r","En güçlü"],["c","En ucuz"],["a","En genç"]].map(([k,l])=>`<button class="${scSort===k?"on":""}" data-a="scoutSort" data-v="${k}">${l}</button>`).join("")}</div>
+   ${res.length?`<p class="mut">${res.length} oyuncu bulundu.</p>`+[...res].sort((a,b)=>scSort==="c"?(a.ask-b.ask):scSort==="a"?(a.a-b.a||b.r-a.r):(b.r-a.r)).map(row).join(""):'<p class="mut">Mevki ve en düşük gücü seç, sonuçlar burada listelenir.</p>'}</div>`;
   return`${scoutCard}<div class="card"><h2>${windowOpen()?"Transfer listesi":"Transfer dönemi kapalı"}</h2><p class="mut">${windowOpen()?`Kasa: ${M(S.money)}. Oyuncuya dokun, pazarlık başlasın. Ligden aldığın oyuncu rakibi zayıflatır. Bu dönemde oyuncularına da teklif gelebilir.`:"Yaz dönemi 22 Haziran – 4 Eylül, ara dönem 1 Ocak – 5 Şubat. Listede izlediğin oyuncular var."}</p>${S.market.map(row).join("")}</div>`;
 }
 let lgView=null,euView=null;
@@ -1837,7 +1841,7 @@ const ACT={
   oneDay, toNext:toNextMatch, startAuto, stopAuto:()=>{stopAuto();render();},
   calNav:v=>{calM.m+=+v;if(calM.m<1){calM.m=12;calM.y--;}if(calM.m>12){calM.m=1;calM.y++;}render();},
   dayInfo, sumView, seBack:()=>openModal(seHTML), histView:i=>{seHTML="";sumView(i);}, bizAsk, feda, nextQ, talkOpen, talkDo, invBuy:k2=>invBuy(k2), pressOpen, pressDo, coachNo, coachYouth, goMarket:()=>{tab="transfer";Q=Q.filter(f=>f.name!=="windowModalF");nextQ();scrollTo(0,0);}, buyFromCoach:id=>{tab="transfer";offerOpen(id);}, runMatch:()=>runMatch(false), runMatchFast:()=>runMatch(true), choose, preDo, stmDo, incAcc, incMore, incRej, seasonRoll, extraElection, loseElection,
-  closeModal:()=>{closeModal();if(Q.length)nextQ();}, buy:offerOpen, offer, player:playerOpen, sellAsk, sellDo, release, loanAsk, loanDo, sponsTake, sponsHold, scout, incThink, coachThink, pendOpen, pendLater, projStart, renewOpen, renewDo, captOn, jobTake, jobStay, restartAt, preRoll,
+  closeModal:()=>{closeModal();if(Q.length)nextQ();}, buy:offerOpen, offer, player:playerOpen, sellAsk, sellDo, release, loanAsk, loanDo, scoutSort, sponsTake, sponsHold, scout, incThink, coachThink, pendOpen, pendLater, projStart, renewOpen, renewDo, captOn, jobTake, jobStay, restartAt, preRoll,
   coach:coachOpen, hire, team:teamView,
   edit, editSave, editDel, editor:editorHome, dbTeam, edDone:()=>editorHome(),
   dbExport, copyPack, dbImport, doImport, dbReset, dbResetDo, home:()=>{S=null;render();},
