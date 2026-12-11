@@ -247,7 +247,7 @@ const NP={tr:[TRF,TRL],
  gr:[["Giorgos","Dimitris","Nikos","Kostas","Giannis","Christos","Panagiotis","Vasilis","Thanasis","Stelios","Lefteris","Manolis","Petros","Michalis","Sotiris"],["Papadopoulos","Georgiou","Oikonomou","Pappas","Karagiannis","Nikolaidis","Vlachos","Dimitriou","Ioannou","Konstantinou","Athanasiou","Christodoulou","Makris","Antoniou","Kyriakou"]]};
 const POSN={KL:"Kaleci",DF:"Defans",OS:"Orta saha",FV:"Forvet"};
 const QUOTA={KL:2,DF:6,OS:6,FV:4}, NEED={KL:1,DF:4,OS:4,FV:2};
-const KEY="baskan_avrupa_v1", DBKEY="baskan_kadro_avrupa_v2";
+const KEY="baskan_avrupa_v1", DBKEY="baskan_kadro_avrupa_v3";
 const MONTHS=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const WD=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
 const CNAME={UCL:"Şampiyonlar Ligi",UEL:"Avrupa Ligi",UECL:"Konferans Ligi"};
@@ -1359,7 +1359,7 @@ function playerOpen(id){
    <div class="kv"><span>Kulüpte</span><b>${p.yrs||0} sezon${isLegend(p)?" · ⭐ efsane":""}${S.capt===p.id?" · Kaptan":""}${p.wk?" · 🌟 harika çocuk":""}</b></div>
    <p class="mut" id="negmsg">${w?"Ne yapmak istersin?":"Transfer dönemi kapalı, satış ya da kiralama yapılamaz."}</p>
    <div class="choices" id="negbtn">${w?`<button class="btn" data-a="sellAsk" data-v="${p.id}">Satış listesine koy</button><button class="btn" data-a="loanAsk" data-v="${p.id}">Kiralık gönder (sezon sonuna kadar)</button><button class="btn red" data-a="release" data-v="${p.id}">Sözleşmeyi fesh et (${M(r2(p.sal*0.5))})</button>`:""}
-   ${moodOf(p).m>=70?"":p.talk>S.day-14?`<p class="mut">Bu oyuncuyla yakın zamanda görüştün.</p>`:`<button class="btn" data-a="talkOpen" data-v="${p.id}">Oyuncuyla konuş</button>`}${p.ce-(S.y+1)<=2?`<button class="btn" data-a="renewOpen" data-v="${p.id}">Sözleşme uzat</button>`:""}${S.capt===p.id?"":`<button class="btn" data-a="captOn" data-v="${p.id}">Kaptan yap</button>`}<button class="btn" data-a="edit" data-v="g:${S.club}:${p.id}">Düzenle (isim, mevki, güç, yaş)</button><button class="btn" data-a="closeModal">Kapat</button></div>`);
+   ${moodOf(p).m>=70?"":p.talk>S.day-14?`<p class="mut">Bu oyuncuyla yakın zamanda görüştün.</p>`:`<button class="btn" data-a="talkOpen" data-v="${p.id}">Oyuncuyla konuş</button>`}${p.ce-(S.y+1)<=2?`<button class="btn" data-a="renewOpen" data-v="${p.id}">Sözleşme uzat</button>`:""}${S.capt===p.id?"":`<button class="btn" data-a="captOn" data-v="${p.id}">Kaptan yap</button>`}<button class="btn" data-a="closeModal">Kapat</button></div>`);
 }
 function trend(p){const g=Math.max(1,S.myGames);
   if(p.a>=32)return'<span class="dn">Yaşlanıyor ▼</span>';
@@ -1409,6 +1409,11 @@ function sqOf(ctx,ti){return ctx==="d"?ensureDB()[ti]:S.teams[ti].sq;}
 let edCtx=null;
 function edit(v){
   const [ctx,ti,pid]=v.split(":");const sq=sqOf(ctx,+ti);const p=pid==="new"?null:sq.find(x=>x.id===+pid);edCtx={ctx,ti:+ti,pid};
+  if(p){const own=ctx==="d"||(S&&+ti===S.club);openModal(`<h2>${esc(p.n)}</h2><p class="mut">${esc(TEAMS[+ti][0])}</p>
+    <div class="kv"><span>Mevki</span><b>${POSN[p.p]}</b></div><div class="kv"><span>Güç</span><b>${p.r}</b></div><div class="kv"><span>Yaş</span><b>${p.a}</b></div>
+    <p class="mut">Oyunun gerçekçiliği için mevcut oyuncuların ismi, gücü, yaşı ve mevkisi değiştirilemez. Her takıma yalnızca 2 yeni oyuncu eklenebilir.</p><p class="mut" id="e_msg"></p>
+    <div class="choices">${p.cr&&own?`<button class="btn red" data-a="editDel">Eklediğim oyuncuyu sil</button>`:""}<button class="btn" data-a="${ctx==="d"?"dbTeamBack":"closeModal"}">Geri</button></div>`);return;}
+  if(ctx==="g"&&S&&+ti!==S.club)return toast("Rakip takımlara oyuncu eklenemez.");
   openModal(`<h2>${p?"Oyuncuyu düzenle":"Yeni oyuncu"}</h2><p class="mut">${esc(TEAMS[+ti][0])}${ctx==="d"?" · kadro veritabanı":" · bu kariyer"}</p>
    <div class="fld"><label for="e_n">İsim</label><input id="e_n" maxlength="40" value="${p?esc(p.n):""}" placeholder="Oyuncu adı"></div>
    <div class="two"><div class="fld"><label for="e_p">Mevki</label><select id="e_p">${Object.keys(POSN).map(k=>`<option value="${k}" ${p&&p.p===k?"selected":""}>${POSN[k]}</option>`).join("")}</select></div>
@@ -1430,19 +1435,18 @@ const n=$("e_n").value.trim().slice(0,40),pp=$("e_p").value,r=+$("e_r").value,a=
     const np=mkP(n,pp,r,a);np.cr=1;if(edCtx.ctx==="g"){np.ce=S.y+3;np.yrs=0;}sq.push(np);}
   else{const p=sq.find(x=>x.id===+edCtx.pid);if(edCtx.ctx==="g"&&edCtx.ti!==S.club&&(r!==p.r||a!==p.a))return $("e_msg").textContent="Rakip oyuncuların gücü ve yaşı değiştirilemez, sadece isim ve mevki düzeltilebilir.";if(r>Math.max(cap,p.r))return $("e_msg").textContent=`Güç en fazla ${Math.max(cap,p.r)} olabilir.`;
     if(edCtx.ctx==="g"&&a<p.a)return $("e_msg").textContent="Kariyer sırasında oyuncunun yaşı düşürülemez.";Object.assign(p,{n,p:pp,r:Math.round(r),a:Math.round(a)});if(edCtx.ctx==="g")p.sal=salFor(p.r);}afterEdit();}
-function editDel(){if(edCtx.ctx==="g"&&edCtx.ti!==S.club)return $("e_msg").textContent="Rakip takımdan oyuncu silinemez.";const sq=sqOf(edCtx.ctx,edCtx.ti),i=sq.findIndex(x=>x.id===+edCtx.pid);if(sq.length<=12)return $("e_msg").textContent="Kadroda en az 12 oyuncu kalmalı.";if(edCtx.ctx==="g"&&sq[i]&&sq[i].cr){S.made=S.made||{};S.made[edCtx.ti]=(S.made[edCtx.ti]||0)+1;}sq.splice(i,1);afterEdit();}
+function editDel(){if(edCtx.ctx==="g"&&edCtx.ti!==S.club)return $("e_msg").textContent="Rakip takımdan oyuncu silinemez.";const sq=sqOf(edCtx.ctx,edCtx.ti),i=sq.findIndex(x=>x.id===+edCtx.pid);if(!sq[i]||!sq[i].cr)return $("e_msg").textContent="Sadece senin eklediğin oyuncular silinebilir.";if(sq.length<=12)return $("e_msg").textContent="Kadroda en az 12 oyuncu kalmalı.";if(edCtx.ctx==="g"&&sq[i]&&sq[i].cr){S.made=S.made||{};S.made[edCtx.ti]=(S.made[edCtx.ti]||0)+1;}sq.splice(i,1);afterEdit();}
 function afterEdit(){if(edCtx.ctx==="d"){saveDB();dbTeam(edCtx.ti);}else{save();closeModal();render();if(edCtx.ti!==S.club)teamView(edCtx.ti);}}
 function squadList(sq,act,ctx,ti,extra){const ord={KL:0,DF:1,OS:2,FV:3};
   return[...sq].sort((a,b)=>ord[a.p]-ord[b.p]||b.r-a.r).map(p=>`<div class="pl" data-a="${act}" data-v="${act==="edit"?`${ctx}:${ti}:${p.id}`:p.id}" role="button" tabindex="0"><div class="pos ${p.p}">${p.p}</div><div class="rt">${p.r}</div><div class="nm"><b>${esc(p.n)}</b><small>${p.a} yaş${extra?extra(p):""}</small></div><span class="mut">›</span></div>`).join("");}
 function teamView(ti){ti=+ti;const t=S.teams[ti];
-  openModal(`<h2>${esc(t.n)}</h2><p class="mut">İlk 11 gücü ${avgXI(t.sq).toFixed(1)} · kadro değeri ${M(sqValue(t.sq))} · ${t.sq.length} oyuncu. Oyuncuya dokunup ismini ya da mevkisini düzeltebilirsin.</p>
+  openModal(`<h2>${esc(t.n)}</h2><p class="mut">İlk 11 gücü ${avgXI(t.sq).toFixed(1)} · kadro değeri ${M(sqValue(t.sq))} · ${t.sq.length} oyuncu.</p>
    ${squadList(t.sq,"edit","g",ti,p=>` · ${p.st.la} maç · ${p.st.lg} gol`)}
    <div class="choices" style="margin-top:10px"><button class="btn" data-a="closeModal">Kapat</button></div>`);}
 function editorHome(){ensureDB();closeModal();$("nav").hidden=true;
-  $("app").innerHTML=`<div class="hero"><h1>KADRO EDİTÖRÜ</h1><p>Burada yaptığın değişiklikler yeni başlayan kariyerlerde kullanılır.</p></div>
+  $("app").innerHTML=`<div class="hero"><h1>KADRO EDİTÖRÜ</h1><p>Buraya eklediğin oyuncular yeni başlayan kariyerlerde kullanılır.</p></div>
    <div class="card"><div class="seg">${LGS.map((x,l)=>`<button class="${l===pickLg?"on":""}" data-a="edLg" data-v="${l}">${esc(x.id)}</button>`).join("")}</div><div class="pick">${TEAMS.map((x,i)=>x[9]!==pickLg?"":`<button data-a="dbTeam" data-v="${i}"><div class="crest" style="background:${x[6]};color:${x[7]};border-color:${x[7]}">${esc(x[8].slice(0,3))}</div><div class="grow"><b>${esc(x[0])}</b><br><small class="mut">${DB[i].length} oyuncu · ilk 11 gücü ${avgXI(DB[i]).toFixed(1)}</small></div></button>`).join("")}</div></div>
-   <div class="card"><h2>Paylaş</h2><p class="mut">Kadro paketini kopyalayıp arkadaşına gönderebilir, onunkini yapıştırabilirsin.</p>
-    <div class="row"><button class="btn" data-a="dbExport">Paketi kopyala</button><button class="btn" data-a="dbImport">Paket yapıştır</button></div>
+   <div class="card"><h2>Kurallar</h2><p class="mut">Gerçekçilik için mevcut oyuncular değiştirilemez. Her takıma, takım ortalamasının en fazla 5 puan üstünde güçte 2 yeni oyuncu eklenebilir.</p>
     <div class="row" style="margin-top:8px"><button class="btn red" data-a="dbReset">Varsayılan kadrolara dön</button></div></div>
    <button class="btn pri" data-a="home">Ana menüye dön</button>`;scrollTo(0,0);}
 function dbTeam(ti){ti=+ti;const sq=ensureDB()[ti];
@@ -1454,7 +1458,7 @@ function dbExport(){const pack=JSON.stringify(ensureDB().map(sq=>sq.map(p=>[p.n,
 function copyPack(){const t=$("pk");t.select();try{navigator.clipboard.writeText(t.value).then(()=>$("cpmsg").textContent="Kopyalandı.",()=>$("cpmsg").textContent="Metin seçildi, uzun basıp kopyala.");}catch(e){$("cpmsg").textContent="Metin seçildi, uzun basıp kopyala.";}}
 function dbImport(){openModal(`<h2>Paket yapıştır</h2><p class="mut" id="immsg">Arkadaşının gönderdiği kadro paketini buraya yapıştır. Mevcut editör kadroların değişir.</p><textarea id="pk" placeholder="[[[&quot;İsim&quot;,&quot;KL&quot;,80,28],...],...]"></textarea>
    <div class="choices" style="margin-top:10px"><button class="btn" data-a="doImport">Yükle</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`);}
-function doImport(){try{const d=JSON.parse($("pk").value);if(!Array.isArray(d)||d.length!==TEAMS.length)throw 0;
+function doImport(){return;try{const d=JSON.parse($("pk").value);if(!Array.isArray(d)||d.length!==TEAMS.length)throw 0;
     DB=d.map(sq=>{if(!Array.isArray(sq)||sq.length<11||sq.length>35)throw 0;return sq.map(x=>{const [n,p,r,a]=x;if(typeof n!=="string"||!POSN[p]||!(+r>=40&&+r<=95)||!(+a>=15&&+a<=40))throw 0;return mkP(n.slice(0,40),p,+r,+a);});});
     saveDB();editorHome();}catch(e){$("immsg").textContent="Paket okunamadı. Metnin tamamını yapıştırdığından emin ol.";}}
 function dbReset(){openModal(`<h2>Emin misin?</h2><p>Editörde yaptığın tüm değişiklikler silinir.</p><div class="choices"><button class="btn red" data-a="dbResetDo">Evet, sıfırla</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`);}
@@ -1543,7 +1547,7 @@ function squadTab(){
    <div class="card"><h2>Kadro (${mySq().length})</h2><p class="mut">İlk 11 (4-4-2) her maç hocanın tercihine göre seçilir: yorgun oyuncular dinlendirilir, maç içinde 3-5 oyuncu değişikliği yapılır. Kupada yedekler daha çok forma giyer. Yıllık maaş yükü ${M(wagesYr())}.</p>
    <p class="mut">Süre alan gençler gelişir, 30 yaş üstü düşer, kenarda kalan herkes körelir. Güçler devre arasında ve sezon sonunda güncellenir.${old>=4?` <b style="color:var(--warn)">İlk 11'de ${old} oyuncu 31 yaş ve üstünde.</b>`:""}${mySq().length<16?` <b style="color:var(--bad)">Kadro çok dar: yorgunluk yüzünden güç ${depth(mySq())}.</b>`:""}</p>
    ${squadList(mySq(),"player","g",S.club,p=>`${p.inj>S.day?` · <span class="dn">Sakat ${p.inj-S.day}g</span>`:""} · ${moodTag(p)} · ${p.st.a} maç · ${p.st.g} gol · ${p.st.as} asist${p.dl?` <span class="${p.dl>0?"up":"dn"}">${p.dl>0?"▲+":"▼"}${p.dl}</span>`:""}${xi.has(p.id)?' <span class="tag on">İlk 11</span>':""}${p.pot>=7&&p.a<=21?' <span class="tag">cevher</span>':""}${S.capt===p.id?' <span class="tag on">Kaptan</span>':""}${p.wk?' <span class="tag">🌟</span>':""}${isLegend(p)?' <span class="tag">⭐ efsane</span>':""}${p.ce<=S.y+1?' <span class="tag" style="color:var(--bad)">sözleşme bitiyor</span>':""}`)}
-   <div style="margin-top:10px"><button class="btn wide" data-a="edit" data-v="g:${S.club}:new">+ Oyuncu ekle (editör)</button></div></div>
+   <div style="margin-top:10px"><button class="btn wide" data-a="edit" data-v="g:${S.club}:new">+ Yeni oyuncu ekle (en fazla 2)</button></div></div>
    ${onLoan().length?`<div class="card"><h2>Kiralıktakiler (${onLoan().length})</h2><p class="mut">Sezon sonunda kadroya dönerler. Orada süre alan gençler gelişir.</p>${onLoan().map(({p,i})=>`<div class="kv"><span>${esc(p.n)} <small class="mut">${p.p} · ${p.r} · ${esc(tName(i))}</small></span><b>${p.st.a} maç · ${p.st.g} gol · ${p.st.as} asist</b></div>`).join("")}</div>`:""}
    <div class="card"><h2>Sezon istatistikleri</h2>${sc.length?`<div class="scroll"><table><thead><tr><th class="l">Oyuncu</th><th>Maç</th><th>Gol</th><th>Asist</th><th>Lig golü</th></tr></thead><tbody>${sc.map(p=>`<tr><td class="l">${esc(p.n)}</td><td>${p.st.a}</td><td><b>${p.st.g}</b></td><td>${p.st.as}</td><td>${p.st.lg}</td></tr>`).join("")}</tbody></table></div>`:'<p class="mut">Henüz resmi maç oynanmadı.</p>'}</div>`;
 }
@@ -1844,7 +1848,7 @@ const ACT={
   closeModal:()=>{closeModal();if(Q.length)nextQ();}, buy:offerOpen, offer, player:playerOpen, sellAsk, sellDo, release, loanAsk, loanDo, scoutSort, sponsTake, sponsHold, scout, incThink, coachThink, pendOpen, pendLater, projStart, renewOpen, renewDo, captOn, jobTake, jobStay, restartAt, preRoll,
   coach:coachOpen, hire, team:teamView,
   edit, editSave, editDel, editor:editorHome, dbTeam, edDone:()=>editorHome(),
-  dbExport, copyPack, dbImport, doImport, dbReset, dbResetDo, home:()=>{S=null;render();},
+  dbExport, copyPack, dbImport, doImport, dbTeamBack:()=>dbTeam(edCtx.ti), dbReset, dbResetDo, home:()=>{S=null;render();},
   price:v=>{S.pt=clamp(S.pt+(+v),100,15000);save();render();},
   resetAsk:()=>openModal(`<h2>Emin misin?</h2><p>Kayıtlı kariyer silinecek. Kadro editöründeki değişiklikler kalır.</p><div class="choices"><button class="btn red" data-a="reset">Evet, sıfırla</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`),
   reset:()=>{stopAuto();try{localStorage.removeItem(skey(SLOT));}catch(e){}pickMode=false;S=null;Q=[];closeModal();render();}
