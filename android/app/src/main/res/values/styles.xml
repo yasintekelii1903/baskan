@@ -1,5 +1,5 @@
 <resources>
-    <color name="zemin">#07140d</color>
+    <color name="zemin">#161a20</color>
     <style name="Oyun" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/zemin</item>
         <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27" xmlns:tools="http://schemas.android.com/tools">shortEdges</item>

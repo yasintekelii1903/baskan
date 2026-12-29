@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true); // yalnızca otomatik deneme için
         web = new WebView(this);
-        web.setBackgroundColor(Color.rgb(7, 20, 13));
+        web.setBackgroundColor(Color.rgb(22, 26, 32));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setLongClickable(false);
         web.setHapticFeedbackEnabled(false);
